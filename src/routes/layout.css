@@ -1,0 +1,276 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+/*
+ * The palette is the TUI's: one cyan accent on near-black, slate greys for everything
+ * secondary, and no fill behind text so the page reads like paper.
+ */
+@theme {
+	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	--color-paper: #fbfbfa;
+	--color-ink: #171717;
+	--color-accent: #38bdf8;
+	--color-line: #e4e4e1;
+	--color-line-dark: #2c3038;
+	--color-muted: #59626e;
+	--color-muted-dark: #a5b4c8;
+}
+
+@layer base {
+	html {
+		background: var(--color-paper);
+		color: var(--color-ink);
+		font-family: var(--font-sans);
+		line-height: 1.65;
+		-webkit-text-size-adjust: 100%;
+		text-rendering: optimizeLegibility;
+	}
+	/* The page is a column, so that on a short page the footer sits at the bottom of the window. */
+	body {
+		display: flex;
+		flex-direction: column;
+		min-height: 100dvh;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	main {
+		flex: 1;
+	}
+	::selection {
+		background: color-mix(in oklab, var(--color-accent) 32%, transparent);
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+}
+
+@layer components {
+	/* A small mono caption, as in the TUI's status deck. */
+	.label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	/* The page column. */
+	.wrap {
+		margin-inline: auto;
+		width: 100%;
+		max-width: 64rem;
+		padding-inline: 1.25rem;
+	}
+	@media (min-width: 40rem) {
+		.wrap {
+			padding-inline: 2rem;
+		}
+	}
+
+	/* A text link: a quiet underline that turns to the accent. */
+	.link {
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, currentcolor 28%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	.link:hover {
+		text-decoration-color: var(--color-accent);
+	}
+
+	/*
+	 * Rendered Markdown and hand-written lists. A grid with one text column on the left and
+	 * a gutter on the right, so a wide block, like a diagram, can take the whole page column
+	 * while paragraphs keep their measure. fit-content, not min(68ch, 100%): a percentage
+	 * makes a paragraph of bare text collapse to its narrowest width.
+	 */
+	.prose {
+		display: grid;
+		grid-template-columns: fit-content(68ch) 1fr;
+		font-size: 1.0625rem;
+	}
+	.prose > * {
+		grid-column: 1;
+	}
+	.prose > pre {
+		grid-column: 1 / -1;
+	}
+	.prose > * + * {
+		margin-block-start: 1em;
+	}
+	.prose h2 {
+		margin-block-start: 2.4em;
+		font-size: 1.25rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+	}
+	.prose h3 {
+		margin-block-start: 1.8em;
+		font-size: 1.0625rem;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+	.prose h2 + *,
+	.prose h3 + * {
+		margin-block-start: 0.6em;
+	}
+	.prose :is(ul, ol),
+	:is(ul, ol).prose {
+		padding-inline-start: 1.5rem;
+	}
+	.prose ul,
+	ul.prose {
+		list-style: disc;
+	}
+	.prose ol,
+	ol.prose {
+		list-style: decimal;
+	}
+	.prose li + li {
+		margin-block-start: 0.5em;
+	}
+	.prose li::marker {
+		color: var(--color-muted);
+	}
+	.prose a {
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, currentcolor 28%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	.prose a:hover {
+		text-decoration-color: var(--color-accent);
+	}
+	.prose code {
+		font-family: var(--font-mono);
+		font-size: 0.86em;
+		padding: 0.12em 0.36em;
+		border-radius: 3px;
+		background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+	}
+	/*
+	 * A code block scrolls sideways when it is wider than the page. The shadows sit on the
+	 * edges of the block, and the white gradients travel with the content and cover the
+	 * shadow on whichever side has nothing more to show.
+	 */
+	.prose pre {
+		padding: 1rem 1.25rem;
+		overflow-x: auto;
+		border: 1px solid var(--color-line);
+		border-radius: 4px;
+		background:
+			linear-gradient(to right, #fff 45%, transparent) left center / 3rem 100% no-repeat local,
+			linear-gradient(to left, #fff 45%, transparent) right center / 3rem 100% no-repeat local,
+			radial-gradient(farthest-side at 0 50%, rgb(23 23 23 / 0.2), transparent) left center /
+				0.875rem 100% no-repeat scroll,
+			radial-gradient(farthest-side at 100% 50%, rgb(23 23 23 / 0.2), transparent) right center /
+				0.875rem 100% no-repeat scroll,
+			#fff;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.6;
+	}
+	.prose pre code {
+		padding: 0;
+		background: none;
+		font-size: inherit;
+	}
+	.prose blockquote {
+		padding-inline-start: 1.25rem;
+		border-inline-start: 2px solid var(--color-accent);
+		color: var(--color-muted);
+	}
+	.prose hr {
+		margin-block: 2.5em;
+		border: 0;
+		border-top: 1px solid var(--color-line);
+	}
+	.prose img {
+		max-width: 100%;
+		height: auto;
+	}
+	/* A write-up that opens with an italic paragraph means it as its standfirst. */
+	.prose > p:first-child:has(> em:only-child) {
+		font-size: 1.2rem;
+		line-height: 1.5;
+		color: var(--color-muted);
+	}
+
+	/* One job or project on the résumé. */
+	.entry + .entry {
+		margin-block-start: 2.25rem;
+	}
+	.entry-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1.5rem;
+	}
+	.entry-title {
+		font-size: 1.0625rem;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+	.entry-title .org {
+		margin-inline-start: 0.35em;
+		font-weight: 400;
+		color: var(--color-muted);
+	}
+	.entry-when {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+	.entry-stack {
+		margin-block-start: 0.75rem;
+		font-size: 0.875rem;
+		color: var(--color-muted);
+	}
+	/* Bullets inside an entry sit closer together than prose paragraphs. */
+	.entry .prose > * + * {
+		margin-block-start: 0.4em;
+	}
+
+	/* A list of links with a date or a label on the left. */
+	.item-list > * + * {
+		border-top: 1px solid var(--color-line);
+	}
+	.item {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.15rem 1.5rem;
+		padding-block: 0.9rem;
+	}
+	@media (min-width: 40rem) {
+		.item {
+			grid-template-columns: 9rem 1fr;
+		}
+	}
+}
+
+@media print {
+	html {
+		background: #fff;
+		font-size: 11pt;
+	}
+	header,
+	footer,
+	.no-print {
+		display: none !important;
+	}
+	.entry + .entry {
+		margin-block-start: 1.25rem;
+	}
+	a {
+		color: inherit;
+	}
+}
