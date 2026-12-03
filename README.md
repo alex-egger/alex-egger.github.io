@@ -36,7 +36,9 @@ exports its metadata from a module script:
 ```
 
 A note becomes `/notes/slug/`, and is picked up by the notes index, the feed and the sitemap.
-For a box-drawing diagram, put it in a fenced code block so the whitespace survives.
+For a pipeline, use `PipelineDiagram.svelte`: a list of stages that runs across the page on a wide
+screen and down a rule on a phone. A small box-drawing diagram can still go in a fenced code block,
+so the whitespace survives.
 
 ## Publish
 

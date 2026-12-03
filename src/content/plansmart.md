@@ -7,6 +7,11 @@
 	};
 </script>
 
+<script>
+	// The pipeline in "Why it was hard", as a diagram.
+	import PipelineDiagram from '#lib/components/PipelineDiagram.svelte';
+</script>
+
 *PlanSmart was a GovTech platform for reviewing building plans with AI. I was the founding
 engineer, and for most of its life the only one. The code belongs to the company, so this is the
 story without it: no code, no prompts, no customer details.*
@@ -51,12 +56,7 @@ finding wrong. It cannot quietly delete one.
 That last rule came from an incident, and it was the right call. The system flags, a human
 decides.
 
-```
-upload ─► context ─► PDF map-reduce ─► 49 expert analyses ─► synthesis ─► validators ─► report
-          (per project)  (per page:       (tiered bands:       (merge +     (annotate,     (page
-                          tiled vision,    15 / 44 / 47 / 49)   QA passes)   never drop)     references)
-                          cached)
-```
+<PipelineDiagram />
 
 ## What going live taught me
 
