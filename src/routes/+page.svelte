@@ -73,11 +73,12 @@
 
 	<Row label="Before">
 		<div class="prose">
-			<p>
-				<strong>PlanSmart</strong>, a GovTech platform for AI-assisted building plan review, where
-				I was the founding engineer. The code is proprietary. The architecture isn’t a secret, and
-				the failures that shaped it certainly aren’t.
-			</p>
+				<p>
+					<strong>PlanSmart</strong>, which gave building-plan reviewers a first pass: hundreds of
+					pages of drawings in, a compliance report out, every finding tied to its page. I was the
+					founding engineer, and for most of its life the only one. The code belongs to the
+					company. The story doesn’t need it.
+				</p>
 			<p><a class="link" href="/plansmart/">How PlanSmart worked →</a></p>
 		</div>
 	</Row>

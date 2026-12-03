@@ -2,26 +2,54 @@
 	export const metadata = {
 		title: 'How PlanSmart worked',
 		description:
-			'The architecture of an AI plan-review platform, and what running it taught me. No code, no prompts, no customer details.',
+			"What it took to build an AI plan-review platform as its only engineer: what it was for, why it was hard, what went wrong, and what I'd do differently. No code, no prompts, no customer details.",
 		date: '2026-12-02'
 	};
 </script>
 
-*PlanSmart was a GovTech platform for AI-assisted building plan review. I was the founding
-engineer and, for most of its life, the only engineer. The code belongs to the company. This
-is a description of the architecture and of what running it taught me — no code, no prompts,
-no customer details.*
+*PlanSmart was a GovTech platform for reviewing building plans with AI. I was the founding
+engineer, and for most of its life the only one. The code belongs to the company, so this is the
+story without it: no code, no prompts, no customer details.*
 
-## The problem
+## What it was for
 
-A commercial construction project submits a plan set: often hundreds of pages of drawings
-and specifications. A reviewer checks it against the building code. That takes hours to days
-of skilled attention, and it happens again for every revision.
+A commercial construction project starts with a plan set: hundreds of pages of drawings and
+specifications. Someone has to check all of it against the building code before a permit is
+issued. That is hours to days of skilled attention, and it doesn't happen once. Plans get
+revised, and the whole set gets checked again.
 
-PlanSmart let someone drag in a plan set and get back a structured compliance report, with
-every finding tied to the page it came from.
+PlanSmart let a reviewer drop a plan set on a page and get back a compliance report. Every
+finding pointed at the page it came from, so checking one is a matter of turning to that page,
+not hunting through the drawings. A report with page numbers is something a reviewer can argue
+with, which is the point: it is easy to trust a finding you can check, and easy to dismiss one you
+can't.
 
-## The shape of it
+It was built to assist, not to replace. The first read, the part where you turn every page and
+hope you didn't miss anything, is the part nobody is good at for eight hours a day. That is the
+part the machine did. The reviewer made every call after that.
+
+## Why it was hard
+
+A plan set is not a document. It is a stack of drawings where the line you need is a dimension
+in a detail bubble a quarter of an inch tall, on a page somebody scanned sideways. So each page
+is rendered at up to four times zoom, cut into overlapping tiles, and read tile by tile by a
+vision model. That is the expensive step, and nothing gets read twice: what the model saw on a
+page is stored, keyed by the page's content, and every later pass reuses it.
+
+One read is not a review either. The analysis was split into forty-nine narrow jobs, things like
+egress, occupancy and structural notes, each doing exactly one thing. How many run depends on the
+tier: fifteen for a fast pass, all forty-nine for a full review.
+
+Then there is the model. It goes wrong in two consistent ways: it reports things that are not on
+the page, and it quietly loses things that are. So nothing went into a report on a model's word.
+Forty-nine passes over one page produce a pile of overlapping findings. They get merged and
+cleaned up by text similarity, with extra cross-checks at the higher tiers, and what is left goes
+to validators. They re-do the arithmetic on every sum, cross-check a separate pass that reads the
+stamps, and pin each finding to a real page number from a closed list. A validator can mark a
+finding wrong. It cannot quietly delete one.
+
+That last rule came from an incident, and it was the right call. The system flags, a human
+decides.
 
 ```
 upload ─► context ─► PDF map-reduce ─► 49 expert analyses ─► synthesis ─► validators ─► report
@@ -30,66 +58,57 @@ upload ─► context ─► PDF map-reduce ─► 49 expert analyses ─► syn
                           cached)
 ```
 
-- **Map-reduce over pages.** Each page is rendered at up to 4× zoom and tiled, up to 5×5 with
-  overlap, when it is large. A vision model reads each tile into a typed per-page extraction.
-  Reading a page is the expensive step, so extractions are cached per project and keyed by
-  content: re-running an analysis never re-reads a PDF.
-- **Experts.** Forty-nine narrow analyses — egress, occupancy, structural notes, and so on —
-  each a prompt with one job, run in parallel under a concurrency limit. Tiers decide how many
-  run: 15 for a fast pass, all 49 for a full review.
-- **Synthesis.** Findings are merged and de-duplicated by text similarity, with extra
-  cross-validation passes at the higher tiers.
-- **Validators that annotate but never drop.** They check arithmetic on written sums,
-  cross-check a separate stamp-reading pass, and resolve every finding to a real page number
-  drawn from a closed list. They can flag and correct a reference, but they cannot silently
-  delete a finding. That rule came from an incident, and it was right: the system flags, a
-  human decides.
+## What going live taught me
 
-## The parts that made it real
+None of this came from reading. Each one came from something going wrong.
 
-- **A job queue in Postgres.** `FOR UPDATE SKIP LOCKED`, a lease, a heartbeat, a poll. No
-  broker to operate; Redis was optional and only for rate limits.
-- **Tenancy and billing as first-class.** Organizations, roles, a per-member permission
-  catalog. Stripe subscriptions plus a prepaid credit wallet charged per page by tier, with an
-  estimate-then-charge lockstep and idempotent webhooks.
-- **Retrieval kept simple.** Tenant-uploaded constraint documents in one vector collection per
-  organization.
-- **A test gate with teeth.** ruff, mypy, pyright, pytest with coverage floors (higher on the
-  money paths), svelte-check, vitest, and Playwright end to end — about 4,300 API tests across
-  roughly 105k lines of non-test Python, 59 tables, 116 migrations, and a 112-route SvelteKit
-  front end.
-- **Boring deploys.** Docker Compose behind Caddy on one host, and a deploy script that backs
-  up, runs migrations, checks parity, cuts over, and keeps the previous image for rollback.
+Some model responses ran to 65,536 tokens, about a dollar a page. Vision output has a cap now,
+retries on structured output are bounded and never retry on truncation, and the chat agent got a
+recursion limit.
 
-**Stack:** FastAPI, LangGraph, Postgres, ChromaDB, PyMuPDF, SvelteKit, Stripe, Docker, Caddy.
+A context build once hung for 21 hours. The wall-clock budgets are named constants now, and they
+are checked at import time, so a set of budgets that cannot work fails to start instead of
+hanging.
 
-## What production taught me
+"Cheaper" is a measurement, not a feeling. I built a harness that replays the production
+extraction path over sample pages and scores cost per page, first-try schema rate and numeric
+recall. Swapping models became something you measure first.
 
-Each of these came from something that actually went wrong.
+Reading a page is the expensive step, so it should happen once. Signed, content-keyed extractions
+turned a re-run from "read every page again" into "use what you already paid for."
 
-- **Outputs need caps.** Some model responses ran to 65,536 tokens at about a dollar a page.
-  Vision output got a token cap, structured-output retries were bounded and never retried on
-  truncation, and the chat agent got a recursion limit.
-- **Write the timeouts down and check them.** A context build once hung for 21 hours. The
-  wall-clock budgets became named constants, and their consistency is checked at import time:
-  an impossible set of budgets fails to start.
-- **"Cheaper" is a measurement.** I built a bake-off harness that replays the production
-  extraction path over sample pages and scores cost per page, first-try schema rate, numeric
-  recall, and tag overlap. Swapping models became a measured decision.
-- **Cache the expensive thing.** Signed, content-keyed extractions turned a re-run from
-  "re-read every page" into "reuse what you already paid for."
-- **Don't bill for your own failures.** Deterministic failures were never charged to the
-  customer.
+And if the pipeline failed, the customer was never charged for it. Our bugs came out of our
+margin.
 
 ## What I'd do differently
 
-- **The rulebook should be data.** Compliance analysis leaned on the model's own knowledge of
-  the code plus a small set of hand-written jurisdiction overlays. The first thing I would
-  build properly is the code library itself, as versioned, citable data per jurisdiction.
-- **Tenancy belonged in the database.** Isolation was enforced in application code, in
-  hundreds of places that each had to remember the organization filter. One forgotten filter is
-  a cross-tenant leak. I would push that into row-level security.
-- **Quality needed ground truth.** Our accuracy proxy was agreement with the incumbent model,
-  which measures change rather than correctness.
-- **Fewer knobs.** Hundreds of configuration flags meant real behaviour depended on an
-  environment file nobody could hold in their head.
+If I built it again, the rulebook would come first. Compliance analysis leaned on the model's own
+knowledge of the code, plus a small set of hand-written overlays for each jurisdiction. It should
+have been a versioned, citable library of requirements per jurisdiction. The requirements are the
+part that has to be right, and the model should be reading them, not recalling them.
+
+Tenancy belonged in the database. Isolation lived in application code, in hundreds of places that
+each had to remember the organization filter. One forgotten filter is a cross-tenant leak.
+Row-level security would have removed that whole category of mistake, and I would push for it
+early next time.
+
+We never had ground truth for accuracy. The proxy was agreement with the model we started with,
+which tells you what changed, not what is correct. That is worth something. It is not the same as
+knowing.
+
+And there were too many knobs. Hundreds of configuration flags meant the system's real behavior
+depended on an environment file nobody could hold in their head.
+
+## By the numbers
+
+For most of its life I was the only engineer. About 105k lines of non-test Python, 59 tables,
+116 migrations, a 112-route SvelteKit front end and around 4,300 API tests, behind a gate of ruff,
+mypy, pyright, pytest with coverage floors on the money paths, and Playwright end to end. I hired
+and onboarded the second engineer.
+
+The unglamorous parts were real too, and none of them were optional: a job queue in Postgres with
+a lease and a heartbeat, organizations and per-member permissions, Stripe subscriptions with a
+prepaid wallet charged per page, and deploys that kept the previous image around so a bad one
+could be rolled back.
+
+Stack: FastAPI, LangGraph, Postgres, ChromaDB, PyMuPDF, SvelteKit, Stripe, Docker, Caddy.
