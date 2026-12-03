@@ -114,24 +114,26 @@
 	<meta property="og:description" content={description} />
 </svelte:head>
 
-<section class="wrap border-b border-line py-10 sm:py-14">
-	<p class="label text-muted">Résumé</p>
-	<h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">{site.name}</h1>
-	<p class="mt-4">
-		Kansas City Metro
-		<span aria-hidden="true"> · </span>
-		<a class="link" href="mailto:{site.email}">{site.email}</a>
-		<span aria-hidden="true"> · </span>
-		<a class="link" href={site.github}>github.com/alex-egger</a>
-	</p>
-	<p class="label mt-3 text-muted">
-		U.S. Citizen · Eligible for DoD Security Clearance · Open to Relocation
-	</p>
-	<p class="no-print label mt-6 flex flex-wrap gap-x-6 gap-y-2">
-		<a class="link" href="/alexander-egger-resume.pdf" download>Download the PDF ↓</a>
-		<a class="link" href="mailto:{site.email}">Email me</a>
-	</p>
-</section>
+<header class="band grain">
+	<div class="wrap py-12 sm:py-20">
+		<p class="label text-muted-dark">Résumé</p>
+		<h1 class="display-md mt-4">{site.name}</h1>
+		<p class="mt-5">
+			Kansas City Metro
+			<span aria-hidden="true"> · </span>
+			<a class="link" href="mailto:{site.email}">{site.email}</a>
+			<span aria-hidden="true"> · </span>
+			<a class="link" href={site.github}>github.com/alex-egger</a>
+		</p>
+		<p class="label mt-3 text-muted-dark">
+			U.S. Citizen · Eligible for DoD Security Clearance · Open to Relocation
+		</p>
+		<p class="no-print label mt-8 flex flex-wrap gap-x-6 gap-y-2">
+			<a class="link" href="/alexander-egger-resume.pdf" download>Download the PDF ↓</a>
+			<a class="link" href="mailto:{site.email}">Email me</a>
+		</p>
+	</div>
+</header>
 
 <div class="wrap pb-16">
 	<Row label="Summary">

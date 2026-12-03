@@ -15,14 +15,16 @@
 	<meta property="og:description" content={description} />
 </svelte:head>
 
-<article class="wrap pb-16">
-	<header class="border-b border-line py-10 sm:py-14">
-		<p class="label text-muted">Writing</p>
-		<h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">Notes</h1>
-		<p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{description}</p>
-	</header>
+<header class="band grain">
+	<div class="wrap py-12 sm:py-20">
+		<p class="label text-muted-dark">Writing</p>
+		<h1 class="display-md mt-4">Notes</h1>
+		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-dark">{description}</p>
+	</div>
+</header>
 
-	<div class="py-6">
+<article class="wrap pb-16">
+	<div class="pt-6">
 		<ul class="item-list">
 			{#each notes as note (note.slug)}
 				<li class="item">

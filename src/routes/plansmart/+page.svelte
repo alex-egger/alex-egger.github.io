@@ -11,17 +11,15 @@
 	<meta property="og:description" content={metadata.description} />
 </svelte:head>
 
-<article class="wrap pb-16">
-	<header class="border-b border-line py-10 sm:py-14">
-		<p class="label text-muted">
+<header class="band grain">
+	<div class="wrap py-12 sm:py-20">
+		<p class="label text-muted-dark">
 			Before · <time datetime={metadata.date}>{formatDate(metadata.date)}</time>
 		</p>
-		<h1
-			class="mt-3 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl"
-		>
-			{metadata.title}
-		</h1>
-	</header>
+		<h1 class="display-md mt-4 max-w-4xl">{metadata.title}</h1>
+	</div>
+</header>
+<article class="wrap pb-16">
 	<div class="prose py-10 sm:py-14">
 		<Writeup />
 	</div>

@@ -21,6 +21,8 @@
 		address: { '@type': 'PostalAddress', addressLocality: site.location },
 		sameAs: [site.github]
 	};
+	// The home page is dark all the way down; the reading pages are paper under ink chrome.
+	const theme = $derived(page.data.theme ?? 'light');
 </script>
 
 <svelte:head>
@@ -39,56 +41,59 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`}
 </svelte:head>
 
-<a
-	href="#main"
-	class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-10 focus:bg-accent focus:px-3 focus:py-2 focus:text-ink"
->
-	Skip to content
-</a>
-
-<header class="bg-ink text-paper">
-	<nav
-		aria-label="Main"
-		class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4"
+<div class="site" data-theme={theme}>
+	<a
+		href="#main"
+		class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent focus:px-3 focus:py-2 focus:text-ink"
 	>
-		<a href="/" class="label link text-paper/90 hover:text-paper">Alexander Egger</a>
-		<ul class="flex flex-wrap gap-x-6 gap-y-1 sm:gap-x-8">
-			{#each nav as item (item.href)}
+		Skip to content
+	</a>
+
+	<header class="site-header grain">
+		<nav
+			aria-label="Main"
+			class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4"
+		>
+			<a href="/" class="label link text-paper/90 hover:text-paper">Alexander Egger</a>
+			<ul class="flex flex-wrap gap-x-6 gap-y-1 sm:gap-x-8">
+				{#each nav as item (item.href)}
+					<li>
+						<a
+							href={item.href}
+							class="label link text-muted-dark hover:text-paper"
+							aria-current={page.url.pathname === item.href ? 'page' : undefined}
+						>
+							{item.label}
+						</a>
+					</li>
+				{/each}
 				<li>
-					<a
-						href={item.href}
-						class="label link text-muted-dark hover:text-paper"
-						aria-current={page.url.pathname === item.href ? 'page' : undefined}
-					>
-						{item.label}
+					<a href={site.github} rel="me" class="label link text-muted-dark hover:text-paper">
+						GitHub <span aria-hidden="true">↗</span>
 					</a>
 				</li>
-			{/each}
-			<li>
-				<a href={site.github} rel="me" class="label link text-muted-dark hover:text-paper">
-					GitHub <span aria-hidden="true">↗</span>
-				</a>
-			</li>
-		</ul>
-	</nav>
-</header>
+			</ul>
+		</nav>
+		<div class="progress" aria-hidden="true"></div>
+	</header>
 
-<main id="main">
-	{@render children()}
-</main>
+	<main id="main">
+		{@render children()}
+	</main>
 
-<footer class="border-t border-line">
-	<div
-		class="wrap flex flex-col gap-2 py-10 text-muted sm:flex-row sm:items-baseline sm:justify-between"
-	>
-		<p class="label">© {new Date().getFullYear()} {site.name}</p>
-		<p class="label">No client-side JavaScript. Built with SvelteKit and Tailwind.</p>
-		<p class="label">
-			<a class="link" href="mailto:{site.email}">Email</a>
-			<span aria-hidden="true"> · </span>
-			<a class="link" href={site.github}>GitHub</a>
-			<span aria-hidden="true"> · </span>
-			<a class="link" href="/rss.xml">RSS</a>
-		</p>
-	</div>
-</footer>
+	<footer class="site-footer">
+		<div
+			class="wrap flex flex-col gap-2 py-10 sm:flex-row sm:items-baseline sm:justify-between"
+		>
+			<p class="label">© {new Date().getFullYear()} {site.name}</p>
+			<p class="label">No client-side JavaScript. Built with SvelteKit and Tailwind.</p>
+			<p class="label">
+				<a class="link" href="mailto:{site.email}">Email</a>
+				<span aria-hidden="true"> · </span>
+				<a class="link" href={site.github}>GitHub</a>
+				<span aria-hidden="true"> · </span>
+				<a class="link" href="/rss.xml">RSS</a>
+			</p>
+		</div>
+	</footer>
+</div>

@@ -4,7 +4,8 @@
 
 /*
  * The palette is the TUI's: one cyan accent on near-black, slate greys for everything
- * secondary, and no fill behind text so the page reads like paper.
+ * secondary, and no fill behind text so the page reads like paper. Void is a shade deeper
+ * than the TUI's own ink, so where the terminal is shown it reads as a lit screen.
  */
 @theme {
 	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -12,16 +13,19 @@
 
 	--color-paper: #fbfbfa;
 	--color-ink: #171717;
+	--color-void: #0b0c0e;
 	--color-accent: #38bdf8;
 	--color-line: #e4e4e1;
 	--color-line-dark: #2c3038;
 	--color-muted: #59626e;
 	--color-muted-dark: #a5b4c8;
+
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
 	html {
-		background: var(--color-paper);
+		background-color: var(--color-paper);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
 		line-height: 1.65;
@@ -40,7 +44,7 @@
 		flex: 1;
 	}
 	::selection {
-		background: color-mix(in oklab, var(--color-accent) 32%, transparent);
+		background: color-mix(in oklab, var(--color-accent) 33%, transparent);
 	}
 	:focus-visible {
 		outline: 2px solid var(--color-accent);
@@ -57,6 +61,29 @@
 		line-height: 1.5;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
+	}
+
+	/*
+	 * Monumental headings: Geist at size, in medium, set tight. Small enough on a phone to
+	 * keep its lines, large enough on a desktop to carry a screen.
+	 */
+	.display {
+		font-size: clamp(2.5rem, 1.05rem + 5.2vw, 5.75rem);
+		font-weight: 500;
+		line-height: 1.04;
+		letter-spacing: -0.04em;
+	}
+	.display-md {
+		font-size: clamp(2.25rem, 1.2rem + 3vw, 4.5rem);
+		font-weight: 500;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+	}
+	.headline {
+		font-size: clamp(1.75rem, 1.1rem + 1.8vw, 3rem);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
 	}
 
 	/* The page column. */
@@ -81,6 +108,86 @@
 	}
 	.link:hover {
 		text-decoration-color: var(--color-accent);
+	}
+
+	/*
+	 * The chrome. Every page opens in the terminal: a sticky bar in ink, over whatever scrolls
+	 * beneath it. On a reading page it is solid, so that it and the title band are one surface;
+	 * the dark home makes it glass. A hairline in the accent tracks how far down the page is.
+	 */
+	.site {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+	}
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		color: var(--color-paper);
+		background: var(--color-ink);
+		border-bottom: 1px solid var(--color-line-dark);
+	}
+	.progress {
+		position: absolute;
+		inset: auto 0 0 0;
+		height: 1px;
+		background: var(--color-accent);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+	}
+	@supports (animation-timeline: scroll()) {
+		/* The bar has no edge of its own until something scrolls under it. */
+		.site-header {
+			border-bottom-color: transparent;
+			animation-name: rule-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+			animation-range: 0 3rem;
+		}
+		.progress {
+			animation-name: progress;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+		}
+	}
+	@keyframes rule-in {
+		to {
+			border-bottom-color: var(--color-line-dark);
+		}
+	}
+	@keyframes progress {
+		to {
+			transform: scaleX(1);
+		}
+	}
+
+	/*
+	 * Reading pages open in the terminal: the title sits on ink, the body on paper. The band
+	 * tucks one pixel under the header: the sticky bar's height falls between pixels, and the
+	 * paper behind it shows in that sliver unless the band is there first.
+	 */
+	.band {
+		position: relative;
+		margin-top: -1px;
+		background: var(--color-ink);
+		color: var(--color-paper);
+	}
+
+	/* A faint film grain on the dark surfaces. */
+	.grain::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+
+	.site-footer {
+		border-top: 1px solid var(--color-line);
+		color: var(--color-muted);
 	}
 
 	/*
@@ -257,15 +364,34 @@
 	}
 }
 
+@media (prefers-reduced-motion: reduce) {
+	.site-header,
+	.progress {
+		animation: none;
+	}
+	.site-header {
+		border-bottom-color: var(--color-line-dark);
+	}
+}
+
 @media print {
 	html {
 		background: #fff;
 		font-size: 11pt;
 	}
-	header,
-	footer,
-	.no-print {
+	.site-header,
+	.site-footer,
+	.no-print,
+	.grain::after {
 		display: none !important;
+	}
+	/* The ink band is only colour on a screen; on paper it is just the résumé's header. */
+	.band {
+		background: none;
+		color: inherit;
+	}
+	.band :is(.label, .text-muted-dark) {
+		color: inherit;
 	}
 	.entry + .entry {
 		margin-block-start: 1.25rem;
