@@ -16,12 +16,12 @@
 	const figures = [
 		{
 			src: '/media/refinery-turn.webp',
-			alt: 'refinery’s terminal UI mid-turn: a git call, a file shown with its diff markers, the agent’s summary of three modules, a table it rendered, and Ember the salamander on the status line.',
-			caption: 'One turn: a git call, a file read, a table the agent rendered.'
+			alt: 'refinery’s terminal UI mid-turn: the agent’s summary of three modules, a table it rendered, and Ember the salamander perched on the rule at the top of the window, her crest lit while she works.',
+			caption: 'Mid-turn: the agent’s map of the crate, and a table it rendered.'
 		},
 		{
 			src: '/media/refinery-fan-out.webp',
-			alt: 'refinery’s terminal UI with three research subagents running at once, one per module, each read-only in its own git worktree.',
+			alt: 'refinery’s terminal UI with three research subagents running at once, one per module, each read-only in its own git worktree, and Ember on the rule above them with a spark running along her crest.',
 			caption: 'A fan-out: three read-only research subagents, one per layer.'
 		}
 	];
@@ -132,13 +132,13 @@
 			</a>
 		</p>
 
-		<div class="mt-10 grid gap-6 sm:grid-cols-2" data-in-children>
+		<div class="mt-10 grid gap-8" data-in-children>
 			{#each figures as figure (figure.src)}
 				<figure class="figure">
 					<img
 						src={figure.src}
 						width="1100"
-						height="720"
+						height="496"
 						alt={figure.alt}
 						loading="lazy"
 						decoding="async"

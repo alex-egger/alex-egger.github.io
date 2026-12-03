@@ -29,7 +29,7 @@
 					preload="none"
 					{poster}
 					width="1100"
-					height="720"
+					height="496"
 					aria-label={alt}
 					data-src={src}
 				></video>

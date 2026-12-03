@@ -251,7 +251,7 @@
 		padding-inline: 1.25rem;
 	}
 	.screen-col {
-		width: min(100%, calc(78dvh * 55 / 36));
+		width: min(100%, calc(78dvh * 1100 / 496));
 		margin-inline: auto;
 	}
 	.bezel {
@@ -280,7 +280,7 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		aspect-ratio: 55 / 36;
+		aspect-ratio: 1100 / 496;
 	}
 
 	/* A still from the TUI, with its caption. */
