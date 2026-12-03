@@ -1,0 +1,44 @@
+# alex-egger.github.io
+
+Personal site: home, résumé, the PlanSmart write-up, and notes. Static SvelteKit with
+Tailwind, no client-side JavaScript. The pages are HTML and CSS.
+
+## Develop
+
+```sh
+npm install
+npm run dev
+```
+
+## Build and preview
+
+```sh
+npm run build    # writes ./build
+npm run preview
+```
+
+## Writing
+
+Notes are Markdown files in `src/content/notes/`, named `YYYY-MM-DD-slug.md`. Each one
+exports its metadata from a module script:
+
+```md
+<script module>
+	export const metadata = {
+		title: 'Title',
+		description: 'One or two sentences.',
+		date: '2026-12-03'
+	};
+</script>
+```
+
+A note becomes `/notes/slug/`, and is picked up by the notes index, the feed and the sitemap.
+For a box-drawing diagram, put it in a fenced code block so the whitespace survives.
+
+## Publish
+
+`.github/workflows/deploy.yml` builds and deploys on a push to `main`.
+
+1. Create the public repository `alex-egger.github.io` and push `main` to it.
+2. In the repository settings, Pages → Source → **GitHub Actions**.
+3. Optional: set the repository's homepage to the site URL.
