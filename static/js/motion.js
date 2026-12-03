@@ -84,16 +84,30 @@
 		}
 	}
 
-	// The clip is fetched with the page and plays only while it is on screen.
+	/*
+	 * The clip is fetched once the page has loaded and plays only while it is on screen. The two
+	 * can land in either order: the first frame may come before the load event, in which case the
+	 * clip is already marked as wanted and starts the moment it has a source.
+	 */
 	const clips = navigator.connection?.saveData ? [] : [...document.querySelectorAll('video[data-src]')];
-	const fetch = () => clips.forEach((v) => (v.src = v.dataset.src));
+	const wanted = new Set();
+	const sync = (v) => {
+		if (wanted.has(v) && v.getAttribute('src')) v.play().catch(() => {});
+		else v.pause();
+	};
+	const fetch = () =>
+		clips.forEach((v) => {
+			v.src = v.dataset.src;
+			sync(v);
+		});
 	if (document.readyState === 'complete') fetch();
 	else addEventListener('load', fetch, { once: true });
 	const onScreen = new IntersectionObserver(
 		(entries) => {
 			for (const e of entries) {
-				if (e.isIntersecting) e.target.play().catch(() => {});
-				else e.target.pause();
+				if (e.isIntersecting) wanted.add(e.target);
+				else wanted.delete(e.target);
+				sync(e.target);
 			}
 		},
 		{ threshold: 0.15 }

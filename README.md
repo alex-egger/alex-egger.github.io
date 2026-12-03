@@ -1,7 +1,10 @@
 # alex-egger.github.io
 
 Personal site: home, résumé, the PlanSmart write-up, and notes. Static SvelteKit with
-Tailwind, no client-side JavaScript. The pages are HTML and CSS.
+Tailwind. The pages are HTML and CSS, and one hand-written script, `static/js/motion.js`
+(7 kB, no framework, no build step), animates what is already there: the hero, sections
+coming in as they are scrolled to, the clip playing while it is on screen. Nothing is
+hidden without it, and with `prefers-reduced-motion` it steps aside entirely.
 
 ## Develop
 
