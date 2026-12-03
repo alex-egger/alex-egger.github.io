@@ -4,6 +4,12 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#171717" />
+		<script>
+			// The one line that runs before the first paint. It lets the stylesheet hold the hero
+			// back until its type is in; without it nothing is ever hidden.
+			document.documentElement.classList.add('js');
+		</script>
+		<script src="/js/motion.js" defer></script>
 		%sveltekit.head%
 	</head>
 	<body>

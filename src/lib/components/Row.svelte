@@ -11,7 +11,7 @@
 	}: { label: string; index?: string; roomy?: boolean; children: Snippet } = $props();
 </script>
 
-<div class="row" class:row-roomy={roomy}>
+<div class="row" class:row-roomy={roomy} data-in data-draw>
 	<h2 class="row-label label">
 		{#if index}<span class="row-index" aria-hidden="true">{index}</span>{/if}{label}
 	</h2>

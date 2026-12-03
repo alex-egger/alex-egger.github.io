@@ -1,5 +1,5 @@
 <section class="band grain">
-	<div class="wrap py-16 sm:py-24">
+	<div class="wrap py-16 sm:py-24" data-in-children>
 		<p class="label text-muted-dark">404</p>
 		<h1 class="display-md mt-4">Nothing is here.</h1>
 		<p class="mt-5 max-w-xl text-lg leading-relaxed text-muted-dark">

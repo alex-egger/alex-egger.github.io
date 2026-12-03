@@ -12,7 +12,7 @@
 </svelte:head>
 
 <header class="band grain">
-	<div class="wrap py-12 sm:py-20">
+	<div class="wrap py-12 sm:py-20" data-in-children>
 		<p class="label text-muted-dark">
 			Before · <time datetime={metadata.date}>{formatDate(metadata.date)}</time>
 		</p>

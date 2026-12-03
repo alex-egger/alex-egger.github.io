@@ -16,7 +16,7 @@
 </svelte:head>
 
 <header class="band grain">
-	<div class="wrap py-12 sm:py-20">
+	<div class="wrap py-12 sm:py-20" data-in-children>
 		<p class="label text-muted-dark">Writing</p>
 		<h1 class="display-md mt-4">Notes</h1>
 		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-dark">{description}</p>
@@ -25,7 +25,7 @@
 
 <article class="wrap pb-16">
 	<div class="pt-6">
-		<ul class="item-list">
+		<ul class="item-list" data-in-children>
 			{#each notes as note (note.slug)}
 				<li class="item">
 					<span class="label pt-0.5 text-muted">
@@ -41,7 +41,7 @@
 	</div>
 
 	<h2 class="label mt-6 text-muted">Longer</h2>
-	<ul class="item-list mt-3">
+	<ul class="item-list mt-3" data-in-children>
 		<li class="item">
 			<span class="label pt-0.5 text-muted">
 				<time datetime={plansmart.date}>{formatDate(plansmart.date)}</time>

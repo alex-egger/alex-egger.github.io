@@ -15,7 +15,7 @@
 </svelte:head>
 
 <header class="band grain">
-	<div class="wrap py-12 sm:py-20">
+	<div class="wrap py-12 sm:py-20" data-in-children>
 		<p class="label text-muted-dark">
 			Note · <time datetime={data.note.date}>{formatDate(data.note.date)}</time>
 		</p>

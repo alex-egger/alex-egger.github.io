@@ -346,6 +346,99 @@
 	}
 
 	/*
+	 * Motion. None of it applies without the js class, which one line in the head sets before the
+	 * first paint, so a page with no script arrives whole. What is on screen at the start waits
+	 * for the type and comes in together; the rest comes in as it is scrolled to. If the script
+	 * never shows up, the page shows itself again after three seconds all the same.
+	 */
+	.js [data-in] {
+		opacity: 0;
+		translate: 0 1.25rem;
+		transition:
+			opacity 0.8s var(--ease-out),
+			translate 0.8s var(--ease-out);
+		transition-delay: calc(min(var(--i, 0), 6) * 90ms);
+		animation: show 0s 3s forwards;
+	}
+	.js [data-in].in {
+		opacity: 1;
+		translate: 0;
+	}
+	.motion [data-in] {
+		animation: none;
+	}
+	@keyframes show {
+		to {
+			opacity: 1;
+			translate: 0;
+			visibility: visible;
+		}
+	}
+	/* A rule that draws itself as its section comes in. */
+	.js [data-draw] {
+		position: relative;
+		border-top-color: transparent;
+	}
+	.js [data-draw]::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 1px;
+		background: var(--rule);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform 1.4s var(--ease-out) 0.15s;
+	}
+	.js [data-draw].in::before {
+		transform: none;
+	}
+
+	/*
+	 * The headline is held until the script has its type, then resolves out of noise. Each
+	 * character sits in a cell as wide as itself, so the line never moves while it resolves.
+	 */
+	.js [data-decode] {
+		visibility: hidden;
+		animation: show 0s 2s forwards;
+	}
+	.js [data-decode].ready {
+		visibility: visible;
+		animation: none;
+	}
+	[data-decode] .w {
+		white-space: nowrap;
+	}
+	[data-decode] .c {
+		display: inline-block;
+		color: var(--color-muted-dark);
+	}
+	/* A letter lands in the accent, then settles into the line. */
+	[data-decode] .c.on {
+		color: inherit;
+		animation: land 0.7s var(--ease-out) both;
+	}
+	@keyframes land {
+		from {
+			color: var(--color-accent);
+		}
+	}
+
+	/* The screen settles into place as it comes into view. */
+	@supports (animation-timeline: view()) {
+		.js .screen-col {
+			animation: settle both linear;
+			animation-timeline: view();
+			animation-range: entry 0% cover 30%;
+		}
+	}
+	@keyframes settle {
+		from {
+			opacity: 0.7;
+			translate: 0 1.5rem;
+		}
+	}
+
+	/*
 	 * Rendered Markdown and hand-written lists. A grid with one text column on the left and
 	 * a gutter on the right, so a wide block, like a diagram, can take the whole page column
 	 * while paragraphs keep their measure. fit-content, not min(68ch, 100%): a percentage
@@ -521,7 +614,10 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.site-header,
-	.progress {
+	.progress,
+	.js [data-in],
+	.js [data-decode],
+	.js .screen-col {
 		animation: none;
 	}
 	.site-header {
@@ -529,6 +625,21 @@
 	}
 	.site[data-theme='dark'] .site-header {
 		background-color: var(--glass);
+	}
+	/* Nothing waits, nothing is held. */
+	.js [data-in],
+	.js [data-decode],
+	.js .screen-col {
+		opacity: 1;
+		translate: none;
+		visibility: visible;
+		transition: none;
+	}
+	.js [data-draw] {
+		border-top-color: var(--rule);
+	}
+	.js [data-draw]::before {
+		display: none;
 	}
 }
 
@@ -542,6 +653,21 @@
 	.no-print,
 	.grain::after {
 		display: none !important;
+	}
+	/* Whatever the script had hold of, paper gets all of it. */
+	.js [data-in],
+	.js [data-decode],
+	.js .screen-col {
+		opacity: 1 !important;
+		translate: none !important;
+		visibility: visible !important;
+		animation: none !important;
+	}
+	.js [data-draw]::before {
+		display: none;
+	}
+	.js [data-draw] {
+		border-top-color: var(--rule);
 	}
 	/* The ink band is only colour on a screen; on paper it is just the résumé's header. */
 	.band {

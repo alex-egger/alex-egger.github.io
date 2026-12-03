@@ -18,7 +18,7 @@
 	} = $props();
 </script>
 
-<figure class="terminal {className}">
+<figure class="terminal {className}" data-in>
 	<div class="screen-col">
 		<div class="bezel">
 			<div class="screen">

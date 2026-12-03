@@ -115,7 +115,7 @@
 </svelte:head>
 
 <header class="band grain">
-	<div class="wrap py-12 sm:py-20">
+	<div class="wrap py-12 sm:py-20" data-in-children>
 		<p class="label text-muted-dark">Résumé</p>
 		<h1 class="display-md mt-4">{site.name}</h1>
 		<p class="mt-5">

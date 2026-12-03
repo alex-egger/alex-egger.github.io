@@ -44,14 +44,14 @@
 
 <section class="hero grain">
 	<div class="wrap pt-10 sm:pt-14">
-		<div class="label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-dark">
+		<div class="label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-dark" data-in>
 			<p>
 				<span class="mr-3 inline-block size-1.5 bg-accent align-[0.125em]" aria-hidden="true"></span>AI
 				/ agent engineer
 			</p>
 			<p class="tabular-nums">39.10° N · 94.58° W</p>
 		</div>
-		<h1 class="display mt-6">
+		<h1 class="display mt-6" data-decode>
 			<span class="block">A language model</span>
 			<span class="block">is not a product.</span>
 			<span class="block">
@@ -59,12 +59,12 @@
 				<span class="block sm:inline">around it is.</span>
 			</span>
 		</h1>
-		<p class="mt-7 max-w-3xl text-lg leading-relaxed text-muted-dark sm:text-xl">
+		<p class="mt-7 max-w-3xl text-lg leading-relaxed text-muted-dark sm:text-xl" data-in>
 			I build that system: typed tool calls, hard budgets, fail-closed approvals. In&nbsp;Python, for
 			PlanSmart, a plan-review platform I built as founding engineer. Now in&nbsp;Rust, for
 			<a class="link" href={site.refinery}>refinery</a>, my open-source coding agent.
 		</p>
-		<ul class="label mt-8 flex flex-wrap gap-x-7 gap-y-2">
+		<ul class="label mt-8 flex flex-wrap gap-x-7 gap-y-2" data-in>
 			<li><a class="link" href={site.refinery}>refinery on GitHub ↗</a></li>
 			<li><a class="link" href="mailto:{site.email}">Email</a></li>
 			<li><a class="link" href="/resume/">Résumé</a></li>
@@ -91,7 +91,7 @@
 			</p>
 		</div>
 
-		<ol class="claims mt-6">
+		<ol class="claims mt-6" data-in-children>
 			{#each refinery as claim, i (i)}
 				<li>
 					<span class="index label" aria-hidden="true">0{i + 1}</span>
@@ -106,7 +106,7 @@
 			</a>
 		</p>
 
-		<div class="mt-10 grid gap-6 sm:grid-cols-2">
+		<div class="mt-10 grid gap-6 sm:grid-cols-2" data-in-children>
 			{#each figures as figure (figure.src)}
 				<figure class="figure">
 					<img
@@ -139,7 +139,7 @@
 	</Row>
 
 	<Row label="Writing" index="03">
-		<ul class="item-list">
+		<ul class="item-list" data-in-children>
 			{#each notes as note (note.slug)}
 				<li class="item">
 					<span class="label pt-0.5 text-(--muted)">
@@ -155,7 +155,7 @@
 	</Row>
 
 	<Row label="Facts" index="04">
-		<dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+		<dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2" data-in-children>
 			{#each facts as fact (fact.label)}
 				<div class="border-t border-(--rule) pt-3">
 					<dt class="label text-(--muted)">{fact.label}</dt>
