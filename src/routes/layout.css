@@ -119,6 +119,25 @@
 		display: flex;
 		flex: 1;
 		flex-direction: column;
+		/* What a rule, a secondary colour and the text colour mean on this page. */
+		--rule: var(--color-line);
+		--muted: var(--color-muted);
+		--strong: var(--color-ink);
+	}
+	/* The home page lives in the terminal: the TUI's own void, all the way down. */
+	.site[data-theme='dark'] {
+		--rule: var(--color-line-dark);
+		--muted: var(--color-muted-dark);
+		--strong: var(--color-paper);
+		/* The nav over it: ink, mostly opaque, so that what scrolls under is only a blur. */
+		--glass: color-mix(in oklab, var(--color-ink) 86%, transparent);
+		background: var(--color-void);
+		color: var(--color-paper);
+	}
+	/* Behind it, for overscroll, and for the scrollbars. */
+	html:has(.site[data-theme='dark']) {
+		background-color: var(--color-void);
+		color-scheme: dark;
 	}
 	.site-header {
 		position: sticky;
@@ -152,15 +171,39 @@
 			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 		}
+		/*
+		 * Over the void the bar is glass, and at the very top of the page it isn't there at all:
+		 * it condenses out of the hero as the page starts to move.
+		 */
+		.site[data-theme='dark'] .site-header {
+			background-color: transparent;
+			-webkit-backdrop-filter: blur(14px);
+			backdrop-filter: blur(14px);
+			animation-name: glass-in;
+		}
 	}
 	@keyframes rule-in {
 		to {
 			border-bottom-color: var(--color-line-dark);
 		}
 	}
+	@keyframes glass-in {
+		to {
+			background-color: var(--glass);
+			border-bottom-color: var(--color-line-dark);
+		}
+	}
 	@keyframes progress {
 		to {
 			transform: scaleX(1);
+		}
+	}
+	/* Browsers without a scroll timeline keep the glass for the whole scroll. */
+	@supports not (animation-timeline: scroll()) {
+		.site[data-theme='dark'] .site-header {
+			background-color: var(--glass);
+			-webkit-backdrop-filter: blur(14px);
+			backdrop-filter: blur(14px);
 		}
 	}
 
@@ -186,8 +229,120 @@
 	}
 
 	.site-footer {
-		border-top: 1px solid var(--color-line);
-		color: var(--color-muted);
+		border-top: 1px solid var(--rule);
+		color: var(--muted);
+	}
+
+	/* Where the home page opens, and where the screen stands. Its light is clipped at the edges. */
+	.hero {
+		position: relative;
+		overflow-x: clip;
+	}
+
+	/*
+	 * The screen: the TUI, on film. It gets more of the width than the text column does, since
+	 * the room is for it, and it is capped by the viewport's height so that it can be seen whole.
+	 * Four corner marks in the accent frame it, the way the TUI marks a selection.
+	 */
+	.terminal {
+		margin-inline: auto;
+		width: 100%;
+		max-width: 74.5rem;
+		padding-inline: 1.25rem;
+	}
+	.screen-col {
+		width: min(100%, calc(78dvh * 55 / 36));
+		margin-inline: auto;
+	}
+	.bezel {
+		--notch: 0.375rem;
+		padding: var(--notch);
+		background:
+			linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / 1.125rem 1px,
+			linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / 1px 1.125rem,
+			linear-gradient(var(--color-accent), var(--color-accent)) 100% 0 / 1.125rem 1px,
+			linear-gradient(var(--color-accent), var(--color-accent)) 100% 0 / 1px 1.125rem,
+			linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 1.125rem 1px,
+			linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 1px 1.125rem,
+			linear-gradient(var(--color-accent), var(--color-accent)) 100% 100% / 1.125rem 1px,
+			linear-gradient(var(--color-accent), var(--color-accent)) 100% 100% / 1px 1.125rem;
+		background-repeat: no-repeat;
+	}
+	.screen {
+		border: 1px solid var(--color-line-dark);
+		background: var(--color-ink);
+		/* A lit screen casts a little of its light on the room. */
+		box-shadow:
+			0 0 3rem rgb(56 189 248 / 0.09),
+			0 0 9rem rgb(56 189 248 / 0.05);
+	}
+	.screen video {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 55 / 36;
+	}
+
+	/* A still from the TUI, with its caption. */
+	.figure img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border: 1px solid var(--color-line-dark);
+	}
+
+	/* A few claims, one to a line, each with its number. */
+	.claims {
+		list-style: none;
+		padding: 0;
+		font-size: 1.125rem;
+		line-height: 1.6;
+	}
+	.claims > * + * {
+		border-top: 1px solid var(--rule);
+	}
+	.claims li {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr;
+		gap: 1rem;
+		padding-block: 0.9rem;
+	}
+	.claims .index {
+		padding-top: 0.25em;
+		color: var(--color-accent);
+	}
+
+	/* One section of a page: the label grid the résumé and the home page are built from. */
+	.row {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.75rem 2rem;
+		padding-block: 2rem;
+		border-top: 1px solid var(--rule);
+	}
+	.row-roomy {
+		padding-block: 3.5rem;
+	}
+	@media (min-width: 40rem) {
+		.row {
+			grid-template-columns: 8rem 1fr;
+		}
+		.row-roomy {
+			padding-block: 5rem;
+		}
+	}
+	@media (min-width: 48rem) {
+		.row {
+			grid-template-columns: 10rem 1fr;
+		}
+	}
+	.row-label {
+		padding-top: 0.1875rem;
+		color: var(--muted);
+	}
+	.row-index {
+		margin-inline-end: 0.9em;
+		color: var(--color-accent);
 	}
 
 	/*
@@ -243,7 +398,7 @@
 		margin-block-start: 0.5em;
 	}
 	.prose li::marker {
-		color: var(--color-muted);
+		color: var(--muted);
 	}
 	.prose a {
 		text-decoration: underline;
@@ -259,7 +414,7 @@
 		font-size: 0.86em;
 		padding: 0.12em 0.36em;
 		border-radius: 3px;
-		background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+		background: color-mix(in oklab, currentcolor 8%, transparent);
 	}
 	/*
 	 * A code block scrolls sideways when it is wider than the page. The shadows sit on the
@@ -349,7 +504,7 @@
 
 	/* A list of links with a date or a label on the left. */
 	.item-list > * + * {
-		border-top: 1px solid var(--color-line);
+		border-top: 1px solid var(--rule);
 	}
 	.item {
 		display: grid;
@@ -371,6 +526,9 @@
 	}
 	.site-header {
 		border-bottom-color: var(--color-line-dark);
+	}
+	.site[data-theme='dark'] .site-header {
+		background-color: var(--glass);
 	}
 }
 
@@ -395,6 +553,13 @@
 	}
 	.entry + .entry {
 		margin-block-start: 1.25rem;
+	}
+	.row {
+		grid-template-columns: 5rem 1fr;
+		padding-block: 0.75rem;
+	}
+	.row-index {
+		display: none;
 	}
 	a {
 		color: inherit;

@@ -4,7 +4,10 @@ declare global {
 	namespace App {
 		// interface Error {}
 		// interface Locals {}
-		// interface PageData {}
+		/** Which surface a page is built on: paper under ink chrome, or the TUI's own void. */
+		interface PageData {
+			theme?: 'light' | 'dark';
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}
