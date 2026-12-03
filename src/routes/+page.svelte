@@ -30,8 +30,8 @@
 	const specs = [
 		{ value: 29, suffix: '', label: 'native tools' },
 		{ value: 0, suffix: '', label: 'unsafe blocks' },
-		{ value: 657, suffix: '', label: 'tests passing' },
-		{ value: 78, suffix: 'k', label: 'lines of Rust' }
+		{ value: 662, suffix: '', label: 'tests passing' },
+		{ value: 79, suffix: 'k', label: 'lines of Rust' }
 	];
 
 	const facts = [
