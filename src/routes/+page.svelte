@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Pipeline from '#lib/components/Pipeline.svelte';
 	import Row from '#lib/components/Row.svelte';
 	import Terminal from '#lib/components/Terminal.svelte';
 	import { notes, formatDate } from '#lib/notes.js';
@@ -23,6 +24,14 @@
 			alt: 'refinery’s terminal UI with three research subagents running at once, one per module, each read-only in its own git worktree.',
 			caption: 'A fan-out: three read-only research subagents, one per layer.'
 		}
+	];
+
+	// Counted in the repo as it stands: cargo test on Linux, wc on the source, a grep for unsafe.
+	const specs = [
+		{ value: 29, suffix: '', label: 'native tools' },
+		{ value: 0, suffix: '', label: 'unsafe blocks' },
+		{ value: 655, suffix: '', label: 'tests passing' },
+		{ value: 78, suffix: 'k', label: 'lines of Rust' }
 	];
 
 	const facts = [
@@ -81,6 +90,23 @@
 	/>
 </section>
 
+<section class="wrap pt-10 sm:pt-14" aria-label="refinery, by the numbers">
+	<div class="label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-(--muted)">
+		<p>refinery, by the numbers</p>
+		<p>as of December 2026</p>
+	</div>
+	<ul class="specs mt-4" data-in-children>
+		{#each specs as stat (stat.label)}
+			<li class="stat">
+				<p class="stat-value">
+					<span data-count={stat.value} data-suffix={stat.suffix}>{stat.value}{stat.suffix}</span>
+				</p>
+				<p class="label mt-2 text-(--muted)">{stat.label}</p>
+			</li>
+		{/each}
+	</ul>
+</section>
+
 <div class="wrap pb-16 sm:pb-24">
 	<Row label="Now" index="01" roomy>
 		<div class="prose">
@@ -136,6 +162,7 @@
 			</p>
 			<p><a class="link" href="/plansmart/">How PlanSmart worked →</a></p>
 		</div>
+		<Pipeline />
 	</Row>
 
 	<Row label="Writing" index="03">
@@ -165,3 +192,9 @@
 		</dl>
 	</Row>
 </div>
+
+<!-- Which section is on the page, and how far down. motion.js keeps it true. -->
+<aside class="readout" data-readout="00 · Top" aria-hidden="true">
+	<p class="label">00 · Top</p>
+	<p class="label text-accent">000%</p>
+</aside>

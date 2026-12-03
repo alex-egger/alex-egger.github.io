@@ -312,6 +312,117 @@
 		color: var(--color-accent);
 	}
 
+	/* A few figures, each on its own rule. */
+	.specs {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem;
+		list-style: none;
+		padding: 0;
+	}
+	.stat {
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--rule);
+	}
+	.stat-value {
+		font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem);
+		font-weight: 500;
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		font-variant-numeric: tabular-nums;
+	}
+	@media (min-width: 48rem) {
+		.specs {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	/*
+	 * The pipeline: seven steps along a rule, a mark at each. A mark is lit once its step has come
+	 * up; with the script the strip starts dark and lights in sequence as it arrives.
+	 */
+	.pipeline {
+		display: grid;
+		grid-template-columns: 1fr;
+		list-style: none;
+		padding: 0;
+	}
+	.pipeline .label {
+		font-size: 0.6875rem;
+	}
+	.pipeline li {
+		position: relative;
+		padding-block: 0.5rem;
+		padding-inline-start: 1.25rem;
+		border-left: 1px solid var(--rule);
+	}
+	.pipeline li::before {
+		content: '';
+		position: absolute;
+		left: -4px;
+		top: 1.1rem;
+		width: 7px;
+		height: 7px;
+		background: var(--color-accent);
+		box-shadow: 0 0 0.75rem rgb(56 189 248 / 0.45);
+	}
+	.js .pipeline:not(.in) li::before {
+		background: var(--color-void);
+		box-shadow: none;
+		outline: 1px solid var(--color-muted-dark);
+	}
+	.js .pipeline.in li::before {
+		animation: light 0.5s var(--ease-out) both;
+		animation-delay: calc(var(--i) * 140ms + 0.3s);
+	}
+	@keyframes light {
+		from {
+			background: var(--color-void);
+			box-shadow: none;
+			outline: 1px solid var(--color-muted-dark);
+		}
+	}
+	@media (min-width: 40rem) {
+		.pipeline {
+			grid-template-columns: repeat(7, 1fr);
+		}
+		.pipeline li {
+			padding: 1rem 0.75rem 0 0;
+			border-left: 0;
+			border-top: 1px solid var(--rule);
+		}
+		.pipeline li::before {
+			left: 0;
+			top: -4px;
+		}
+	}
+
+	/*
+	 * The readout: which section is on the page, and how far down it is, running up the left edge
+	 * the way the TUI keeps its status deck. Only the script can keep it true, and only a wide
+	 * window has room for it at the edge.
+	 */
+	.readout {
+		position: fixed;
+		left: 1.25rem;
+		top: 50%;
+		z-index: 40;
+		display: none;
+		translate: 0 -50%;
+		writing-mode: vertical-rl;
+		rotate: 180deg;
+		color: var(--color-muted-dark);
+		pointer-events: none;
+	}
+	.readout .label {
+		font-size: 0.6875rem;
+	}
+	@media (min-width: 80rem) {
+		.motion .readout {
+			display: block;
+		}
+	}
+
 	/* One section of a page: the label grid the résumé and the home page are built from. */
 	.row {
 		display: grid;
@@ -351,7 +462,8 @@
 	 * for the type and comes in together; the rest comes in as it is scrolled to. If the script
 	 * never shows up, the page shows itself again after three seconds all the same.
 	 */
-	.js [data-in] {
+	.js [data-in],
+	.js [data-in-children] > * {
 		opacity: 0;
 		translate: 0 1.25rem;
 		transition:
@@ -360,11 +472,13 @@
 		transition-delay: calc(min(var(--i, 0), 6) * 90ms);
 		animation: show 0s 3s forwards;
 	}
-	.js [data-in].in {
+	.js [data-in].in,
+	.js [data-in-children] > .in {
 		opacity: 1;
 		translate: 0;
 	}
-	.motion [data-in] {
+	.motion [data-in],
+	.motion [data-in-children] > * {
 		animation: none;
 	}
 	@keyframes show {
@@ -616,6 +730,7 @@
 	.site-header,
 	.progress,
 	.js [data-in],
+	.js [data-in-children] > *,
 	.js [data-decode],
 	.js .screen-col {
 		animation: none;
@@ -628,6 +743,7 @@
 	}
 	/* Nothing waits, nothing is held. */
 	.js [data-in],
+	.js [data-in-children] > *,
 	.js [data-decode],
 	.js .screen-col {
 		opacity: 1;
@@ -640,6 +756,12 @@
 	}
 	.js [data-draw]::before {
 		display: none;
+	}
+	/* No sequence to wait for: the marks are lit. */
+	.js .pipeline:not(.in) li::before {
+		background: var(--color-accent);
+		box-shadow: 0 0 0.75rem rgb(56 189 248 / 0.45);
+		outline: 0;
 	}
 }
 
@@ -656,6 +778,7 @@
 	}
 	/* Whatever the script had hold of, paper gets all of it. */
 	.js [data-in],
+	.js [data-in-children] > *,
 	.js [data-decode],
 	.js .screen-col {
 		opacity: 1 !important;
@@ -663,11 +786,17 @@
 		visibility: visible !important;
 		animation: none !important;
 	}
-	.js [data-draw]::before {
+	.js [data-draw]::before,
+	.readout {
 		display: none;
 	}
 	.js [data-draw] {
 		border-top-color: var(--rule);
+	}
+	.js .pipeline:not(.in) li::before {
+		background: var(--color-accent);
+		outline: 0;
+		box-shadow: none;
 	}
 	/* The ink band is only colour on a screen; on paper it is just the résumé's header. */
 	.band {

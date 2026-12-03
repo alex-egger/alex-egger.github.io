@@ -108,7 +108,8 @@
 		let queued = false;
 		const update = () => {
 			queued = false;
-			const mark = marks.findLast((m) => m.getBoundingClientRect().top < innerHeight * 0.45);
+			// A section is the one on the page once its top is forty percent of the way down.
+			const mark = marks.findLast((m) => m.getBoundingClientRect().top < innerHeight * 0.6);
 			where.textContent = mark ? mark.dataset.section : readout.dataset.readout;
 			howFar.textContent = String(Math.round((scrollY / (root.scrollHeight - innerHeight)) * 100)).padStart(3, '0') + '%';
 		};
