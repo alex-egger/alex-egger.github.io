@@ -2,8 +2,8 @@
 
 Personal site: home, résumé, the PlanSmart write-up, and notes. Static SvelteKit with
 Tailwind. The pages are HTML and CSS, and one hand-written script, `static/js/motion.js`
-(7 kB, no framework, no build step), animates what is already there: the hero, sections
-coming in as they are scrolled to, the clip playing while it is on screen. Nothing is
+(8 kB, no framework, no build step), animates what is already there: the hero, sections
+coming in as they are scrolled to, the clips playing while they are on screen. Nothing is
 hidden without it, and with `prefers-reduced-motion` it steps aside entirely.
 
 ## Develop
@@ -19,6 +19,15 @@ npm run dev
 npm run build    # writes ./build
 npm run preview
 ```
+
+## The home page
+
+What it says about refinery is in `src/lib/refinery.ts`: the figures, counted in the repository
+(`cargo test`, `wc` over `src`, a grep for `unsafe`), and the three claims. The clips in
+`static/media/` were recorded with VHS against a scripted stand-in model and cut to the TUI's
+window, 1100×496. The one marked live was recorded with no API key, on the model the TUI runs on
+this machine, with its pauses sped up. Every clip has a poster, which is all that shows without
+JavaScript or with reduced motion.
 
 ## Writing
 

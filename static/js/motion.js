@@ -1,7 +1,7 @@
 // The little the site needs a script for. The hero waits for its type and then arrives, the
 // headline resolving out of noise the way the TUI's splash does. Sections come in as they are
-// scrolled to, numbers count up, the clip plays only while it is on screen, and the readout keeps
-// track of where you are.
+// scrolled to, numbers count up, the clips play only while they are on screen, and the readout
+// keeps track of where you are.
 //
 // All of it is extra. Nothing is hidden unless the js class is on the root, which one line in the
 // head puts there, and the stylesheet shows the page again by itself if this never arrives. With
@@ -85,9 +85,10 @@
 	}
 
 	/*
-	 * The clip is fetched once the page has loaded and plays only while it is on screen. The two
-	 * can land in either order: the first frame may come before the load event, in which case the
-	 * clip is already marked as wanted and starts the moment it has a source.
+	 * A clip is fetched once the page has loaded, or, further down, as it comes near, and plays
+	 * only while it is on screen. Fetching and arriving can land in either order: the first frame
+	 * may come before the load event, in which case the clip is already marked as wanted and starts
+	 * the moment it has a source.
 	 */
 	const clips = navigator.connection?.saveData ? [] : [...document.querySelectorAll('video[data-src]')];
 	const wanted = new Set();
@@ -95,13 +96,24 @@
 		if (wanted.has(v) && v.getAttribute('src')) v.play().catch(() => {});
 		else v.pause();
 	};
-	const fetch = () =>
-		clips.forEach((v) => {
-			v.src = v.dataset.src;
-			sync(v);
-		});
-	if (document.readyState === 'complete') fetch();
-	else addEventListener('load', fetch, { once: true });
+	const fetch = (v) => {
+		v.src = v.dataset.src;
+		sync(v);
+	};
+	const eager = clips.filter((v) => v.hasAttribute('data-eager'));
+	if (document.readyState === 'complete') eager.forEach(fetch);
+	else addEventListener('load', () => eager.forEach(fetch), { once: true });
+	const near = new IntersectionObserver(
+		(entries) => {
+			for (const e of entries) {
+				if (!e.isIntersecting) continue;
+				near.unobserve(e.target);
+				fetch(e.target);
+			}
+		},
+		{ rootMargin: '600px 0px' }
+	);
+	for (const v of clips) if (!eager.includes(v)) near.observe(v);
 	const onScreen = new IntersectionObserver(
 		(entries) => {
 			for (const e of entries) {

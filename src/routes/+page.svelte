@@ -2,36 +2,18 @@
 	import Pipeline from '#lib/components/Pipeline.svelte';
 	import Row from '#lib/components/Row.svelte';
 	import Terminal from '#lib/components/Terminal.svelte';
+	import Tour from '#lib/components/Tour.svelte';
 	import { notes, formatDate } from '#lib/notes.js';
+	import { refinery } from '#lib/refinery.js';
 	import { site } from '#lib/site.js';
 
-	// The three things worth knowing about refinery, in the résumé's words.
-	const refinery = [
-		'A streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result.',
-		'A fail-closed approval broker for shell commands, process-group kill and output caps, secret-path refusal, and turn, token and dollar budgets.',
-		'Git-worktree-native swarms, dependency-aware task DAGs dispatched in path-disjoint waves, and a verified merge queue that fast-forwards only from a clean host.'
-	];
-
-	// Two stills from the TUI. They were recorded the same way as the clip was.
-	const figures = [
-		{
-			src: '/media/refinery-turn.webp',
-			alt: 'refinery’s terminal UI mid-turn: the agent’s summary of three modules, a table it rendered, and Ember the salamander perched on the rule at the top of the window, her crest lit while she works.',
-			caption: 'Mid-turn: the agent’s map of the crate, and a table it rendered.'
-		},
-		{
-			src: '/media/refinery-fan-out.webp',
-			alt: 'refinery’s terminal UI with three research subagents running at once, one per module, each read-only in its own git worktree, and Ember on the rule above them with a spark running along her crest.',
-			caption: 'A fan-out: three read-only research subagents, one per layer.'
-		}
-	];
-
-	// Counted in the repo as it stands: cargo test on Linux, wc on the source, a grep for unsafe.
+	// Counted in the repository as it stands; the figures live with the rest of what the page says
+	// about refinery.
 	const specs = [
-		{ value: 29, suffix: '', label: 'native tools' },
-		{ value: 0, suffix: '', label: 'unsafe blocks' },
-		{ value: 662, suffix: '', label: 'tests passing' },
-		{ value: 79, suffix: 'k', label: 'lines of Rust' }
+		{ value: refinery.tools, suffix: '', label: 'native tools' },
+		{ value: refinery.unsafe, suffix: '', label: 'unsafe blocks' },
+		{ value: refinery.tests, suffix: '', label: 'tests passing' },
+		{ value: refinery.lines, suffix: 'k', label: 'lines of Rust' }
 	];
 
 	const facts = [
@@ -49,6 +31,11 @@
 	<meta name="theme-color" content="#0b0c0e" />
 	<meta property="og:title" content={site.title} />
 	<meta property="og:description" content={site.description} />
+	<meta property="og:image" content="{site.url}/media/refinery-hero.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content="refinery’s terminal UI: a tool call waiting above the input box for the user’s answer" />
+	<meta name="twitter:image" content="{site.url}/media/refinery-hero.jpg" />
 </svelte:head>
 
 <section class="hero grain">
@@ -81,11 +68,12 @@
 	</div>
 
 	<Terminal
+		wide
 		class="mt-12 sm:mt-16"
 		src="/media/refinery-hero.mp4"
 		poster="/media/refinery-hero.webp"
-		alt="refinery starting in a terminal: the splash resolves, a prompt is typed, and the agent maps the crate with a run of tool calls."
-		caption="refinery · terminal UI · 0:12"
+		alt="refinery starting in a terminal: the splash resolves, a prompt is typed with an @ mention that offers the files of the workspace, the agent’s first read waits above the input box for an answer, and once it is allowed the agent maps the crate and renders a table."
+		caption="refinery · terminal UI · 0:16"
 		note="recorded against a scripted stand-in model, not a live session"
 	/>
 </section>
@@ -93,7 +81,7 @@
 <section class="wrap pt-10 sm:pt-14" aria-label="refinery, by the numbers">
 	<div class="label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-(--muted)">
 		<p>refinery, by the numbers</p>
-		<p>as of December 2026</p>
+		<p>as of {refinery.counted}</p>
 	</div>
 	<ul class="specs mt-4" data-in-children>
 		{#each specs as stat (stat.label)}
@@ -118,7 +106,7 @@
 		</div>
 
 		<ol class="claims mt-6" data-in-children>
-			{#each refinery as claim, i (i)}
+			{#each refinery.claims as claim, i (i)}
 				<li>
 					<span class="index label" aria-hidden="true">0{i + 1}</span>
 					<p>{claim}</p>
@@ -127,29 +115,10 @@
 		</ol>
 
 		<p class="mt-5">
-			<a class="link" href="https://github.com/alex-egger/refinery/blob/main/docs/TUI.md">
-				The terminal UI, in pictures →
-			</a>
+			<a class="link" href={refinery.tui}>The terminal UI, in pictures →</a>
 		</p>
 
-		<div class="mt-10 grid gap-8" data-in-children>
-			{#each figures as figure (figure.src)}
-				<figure class="figure">
-					<img
-						src={figure.src}
-						width="1100"
-						height="496"
-						alt={figure.alt}
-						loading="lazy"
-						decoding="async"
-					/>
-					<figcaption class="label mt-3 text-muted-dark">{figure.caption}</figcaption>
-				</figure>
-			{/each}
-		</div>
-		<p class="label mt-4 text-muted-dark">
-			Recorded against a scripted stand-in model, not a live session.
-		</p>
+		<Tour />
 	</Row>
 
 	<Row label="Before" index="02" roomy>

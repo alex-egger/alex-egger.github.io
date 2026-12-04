@@ -29,7 +29,7 @@
 	<meta property="og:site_name" content={site.name} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={site.url + page.url.pathname} />
-	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 	<link
 		rel="alternate"
@@ -86,7 +86,7 @@
 			class="wrap flex flex-col gap-2 py-10 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-8"
 		>
 			<p class="label sm:whitespace-nowrap">© {new Date().getFullYear()} {site.name}</p>
-			<p class="label">7 kB of hand-written JavaScript. SvelteKit and Tailwind.</p>
+			<p class="label">8 kB of hand-written JavaScript. SvelteKit and Tailwind.</p>
 			<p class="label sm:whitespace-nowrap">
 				<a class="link" href="mailto:{site.email}">Email</a>
 				<span aria-hidden="true"> · </span>

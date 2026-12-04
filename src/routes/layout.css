@@ -240,17 +240,23 @@
 	}
 
 	/*
-	 * The screen: the TUI, on film. It gets more of the width than the text column does, since
-	 * the room is for it, and it is capped by the viewport's height so that it can be seen whole.
-	 * Four corner marks in the accent frame it, the way the TUI marks a selection.
+	 * The screen: the TUI, on film or in a still, in the same frame either way. Four corner marks
+	 * in the accent frame it, the way the TUI marks a selection.
 	 */
-	.terminal {
-		margin-inline: auto;
+	.terminal,
+	.screen-col {
 		width: 100%;
+	}
+	/*
+	 * At the top of the page it gets more of the width than the text column does, since the room
+	 * is for it, and it is capped by the viewport's height so that it can be seen whole.
+	 */
+	.terminal-wide {
 		max-width: 74.5rem;
+		margin-inline: auto;
 		padding-inline: 1.25rem;
 	}
-	.screen-col {
+	.terminal-wide .screen-col {
 		width: min(100%, calc(78dvh * 1100 / 496));
 		margin-inline: auto;
 	}
@@ -276,19 +282,11 @@
 			0 0 3rem rgb(56 189 248 / 0.09),
 			0 0 9rem rgb(56 189 248 / 0.05);
 	}
-	.screen video {
+	.screen :is(video, img) {
 		display: block;
 		width: 100%;
 		height: auto;
-		aspect-ratio: 1100 / 496;
-	}
-
-	/* A still from the TUI, with its caption. */
-	.figure img {
-		display: block;
-		width: 100%;
-		height: auto;
-		border: 1px solid var(--color-line-dark);
+		aspect-ratio: var(--aspect, 1100 / 496);
 	}
 
 	/* A few claims, one to a line, each with its number. */
@@ -310,6 +308,42 @@
 	.claims .index {
 		padding-top: 0.25em;
 		color: var(--color-accent);
+	}
+
+	/*
+	 * The tour: three chapters from the terminal. Each has its number and a name, a paragraph or
+	 * two, and a screen. What a chapter has to show beside its words sits under its screen.
+	 */
+	.tour {
+		display: grid;
+		gap: 4rem;
+		margin-block-start: 3.5rem;
+	}
+	.chapter .prose {
+		margin-block-start: 0.75rem;
+	}
+	.chapter .terminal {
+		margin-block-start: 1.5rem;
+	}
+	.aside {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.25rem 1.5rem;
+		margin-block-start: 1.25rem;
+	}
+	.aside img {
+		display: block;
+		flex: none;
+		width: 10rem;
+		height: auto;
+		border: 1px solid var(--color-line-dark);
+	}
+	.aside figcaption {
+		flex: 1 1 14rem;
+		max-width: 52ch;
+		font-size: 1rem;
+		color: var(--color-muted-dark);
 	}
 
 	/* A few figures, each on its own rule. */
