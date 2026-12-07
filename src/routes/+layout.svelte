@@ -54,8 +54,7 @@
 		address: { '@type': 'PostalAddress', addressLocality: site.location },
 		sameAs: [site.github]
 	};
-	// The home page is dark all the way down; the reading pages are paper under ink chrome.
-	const theme = $derived(page.data.theme ?? 'light');
+	// Every page is the same black surface, so there is no theme to choose between.
 </script>
 
 <svelte:head>
@@ -74,7 +73,7 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`}
 </svelte:head>
 
-<div class="site" data-theme={theme}>
+<div class="site">
 	<a
 		href="#main"
 		class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent focus:px-3 focus:py-2 focus:text-ink"

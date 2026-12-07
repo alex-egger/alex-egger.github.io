@@ -13,8 +13,8 @@
 
 <header class="band grain">
 	<div class="wrap py-12 sm:py-20" data-in-children>
-		<p class="label text-muted-dark">
-			Before · <time datetime={metadata.date}>{formatDate(metadata.date)}</time>
+		<p class="tag">
+			Write-up · <time datetime={metadata.date}>{formatDate(metadata.date)}</time>
 		</p>
 		<h1 class="display-md mt-4 max-w-4xl">{metadata.title}</h1>
 	</div>

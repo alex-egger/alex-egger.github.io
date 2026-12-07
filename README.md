@@ -6,6 +6,19 @@ moves, and xterm.js loads as a chunk of its own for the terminal on the home pag
 JavaScript every page still reads in full and the terminal shows its poster; with
 `prefers-reduced-motion` or the browser's data saver on, nothing moves on its own.
 
+## Look
+
+One colour, and it is white: a near-black page, white words, greys for everything secondary, and no
+accent anywhere, so the only things that stand out are the ones that are larger or set in the mono
+face. Two hairlines run down the page at the edges of the text column, and a screen wider than the
+column breaks out of them. Section labels, dates and places are mono captions in square brackets
+(`.tag` in `layout.css`). The palette lives in `layout.css` as tokens; printing turns the whole set
+over to black on white, so no rule has to know what colour it was on screen.
+
+The terminal is the one thing on the site with colour in it, and it is not the site's: it is a
+recording of refinery's own TUI, replayed byte for byte. The cursor, the frame and everything
+around the screen are the site's, and are white.
+
 ## Develop
 
 ```sh
@@ -78,6 +91,10 @@ A note becomes `/notes/slug/`, and is picked up by the notes index, the feed and
 For a pipeline, use `PipelineDiagram.svelte`: a list of stages that runs across the page on a wide
 screen and down a rule on a phone. A small box-drawing diagram can still go in a fenced code block,
 so the whitespace survives.
+
+Italics are `_underscores_`. mdsvex 1.2 turns a single asterisk into `<strong>`, so `*text*`
+comes out bold, the same as `**text**`. A write-up that opens with an italic paragraph gets the
+standfirst treatment from `layout.css`.
 
 ## Publish
 

@@ -17,7 +17,7 @@
 
 <header class="band grain">
 	<div class="wrap py-12 sm:py-20" data-in-children>
-		<p class="label text-muted-dark">Writing</p>
+		<p class="tag">Writing</p>
 		<h1 class="display-md mt-4">Notes</h1>
 		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-dark">{description}</p>
 	</div>
@@ -32,7 +32,7 @@
 						<time datetime={note.date}>{formatDate(note.date)}</time>
 					</span>
 					<span>
-						<a class="link font-medium text-ink" href="/notes/{note.slug}/">{note.title}</a>
+						<a class="link font-medium text-paper" href="/notes/{note.slug}/">{note.title}</a>
 						<span class="block text-muted">{note.description}</span>
 					</span>
 				</li>
@@ -40,14 +40,14 @@
 		</ul>
 	</div>
 
-	<h2 class="label mt-6 text-muted">Longer</h2>
+	<h2 class="tag mt-6">Longer</h2>
 	<ul class="item-list mt-3" data-in-children>
 		<li class="item">
 			<span class="label pt-0.5 text-muted">
 				<time datetime={plansmart.date}>{formatDate(plansmart.date)}</time>
 			</span>
 			<span>
-				<a class="link font-medium text-ink" href="/plansmart/">{plansmart.title}</a>
+				<a class="link font-medium text-paper" href="/plansmart/">{plansmart.title}</a>
 				<span class="block text-muted">{plansmart.description}</span>
 			</span>
 		</li>

@@ -16,7 +16,7 @@
 
 <header class="band grain">
 	<div class="wrap py-12 sm:py-20" data-in-children>
-		<p class="label text-muted-dark">
+		<p class="tag">
 			Note · <time datetime={data.note.date}>{formatDate(data.note.date)}</time>
 		</p>
 		<h1 class="display-md mt-4 max-w-4xl">{data.note.title}</h1>

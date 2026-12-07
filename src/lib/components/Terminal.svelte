@@ -23,9 +23,10 @@
 	const THEME = {
 		background: '#171717',
 		foreground: '#e4e4e1',
-		cursor: '#38bdf8',
+		// The cursor is the site's, not the TUI's: white, like everything else the page draws.
+		cursor: '#ffffff',
 		cursorAccent: '#171717',
-		selectionBackground: '#38bdf8'
+		selectionBackground: '#3a3d42'
 	};
 	const SPEEDS = [1, 1.5, 2];
 	// How long a call waits before the replay answers it for a visitor who does not.

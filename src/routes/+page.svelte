@@ -80,7 +80,7 @@
 <svelte:head>
 	<title>{site.title}</title>
 	<meta name="description" content={site.description} />
-	<meta name="theme-color" content="#0b0c0e" />
+	<meta name="theme-color" content="#050506" />
 	<meta property="og:title" content={site.title} />
 	<meta property="og:description" content={site.description} />
 	<meta property="og:image" content="{site.url}/media/refinery-hero.jpg" />
@@ -92,12 +92,9 @@
 
 <section class="hero grain">
 	<div class="wrap pt-10 sm:pt-14">
-		<div class="label flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-muted-dark" data-in>
-			<p>
-				<span class="mr-3 inline-block size-1.5 bg-accent align-[0.125em]" aria-hidden="true"></span>AI
-				/ agent engineer
-			</p>
-			<p class="tabular-nums">39.10° N · 94.58° W</p>
+		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2" data-in>
+			<p class="tag">AI / agent engineer</p>
+			<p class="tag tabular-nums">39.10° N · 94.58° W</p>
 		</div>
 		<h1 class="display mt-6" data-decode>
 			<span class="block">A language model</span>

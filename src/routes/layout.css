@@ -3,30 +3,34 @@
 @import '@fontsource-variable/geist-mono';
 
 /*
- * The palette is the TUI's: one cyan accent on near-black, slate greys for everything
- * secondary, and no fill behind text so the page reads like paper. Void is a shade deeper
- * than the TUI's own ink, so where the terminal is shown it reads as a lit screen.
+ * One colour, and it is white. The page is black, the words are white, and everything
+ * secondary is a grey: there is no accent anywhere, so the only things that stand out are
+ * the ones that are larger or set in the mono face. Hairlines do the dividing.
  */
 @theme {
 	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-	--color-paper: #fbfbfa;
-	--color-ink: #171717;
-	--color-void: #0b0c0e;
-	--color-accent: #38bdf8;
-	--color-line: #e4e4e1;
-	--color-line-dark: #2c3038;
-	--color-muted: #59626e;
-	--color-muted-dark: #a5b4c8;
+	/* Text on the dark, and the dark itself. */
+	--color-paper: #ffffff;
+	--color-ink: #050506;
+	--color-void: #050506;
+	/* What used to be the accent: emphasis is simply white. */
+	--color-accent: #ffffff;
+	/* Hairlines, and the greys behind the words. */
+	--color-line: #1b1d21;
+	--color-line-dark: #26292e;
+	--color-muted: #8b9099;
+	--color-muted-dark: #a2a8b2;
 
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
 	html {
-		background-color: var(--color-paper);
-		color: var(--color-ink);
+		background-color: var(--color-ink);
+		color: var(--color-paper);
+		color-scheme: dark;
 		font-family: var(--font-sans);
 		line-height: 1.65;
 		-webkit-text-size-adjust: 100%;
@@ -43,8 +47,10 @@
 	main {
 		flex: 1;
 	}
+	/* Selected text is the page turned over: white on black becomes black on white. */
 	::selection {
-		background: color-mix(in oklab, var(--color-accent) 33%, transparent);
+		background: var(--color-paper);
+		color: var(--color-ink);
 	}
 	:focus-visible {
 		outline: 2px solid var(--color-accent);
@@ -61,6 +67,32 @@
 		line-height: 1.5;
 		letter-spacing: 0.12em;
 		text-transform: uppercase;
+	}
+
+	/*
+	 * The same caption in square brackets, for the labels that name a part of the page: a
+	 * section, a date, a place. The brackets are dimmer than the words they hold.
+	 */
+	.tag {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.tag::before,
+	.tag::after {
+		color: color-mix(in oklab, currentcolor 50%, transparent);
+	}
+	.tag::before {
+		content: '[';
+		margin-inline-end: 0.4em;
+	}
+	.tag::after {
+		content: ']';
+		margin-inline-start: 0.4em;
 	}
 
 	/*
@@ -116,28 +148,39 @@
 	 * the dark home makes it glass. A hairline in the accent tracks how far down the page is.
 	 */
 	.site {
+		position: relative;
+		isolation: isolate;
 		display: flex;
 		flex: 1;
 		flex-direction: column;
 		/* What a rule, a secondary colour and the text colour mean on this page. */
-		--rule: var(--color-line);
-		--muted: var(--color-muted);
-		--strong: var(--color-ink);
-	}
-	/* The home page lives in the terminal: the TUI's own void, all the way down. */
-	.site[data-theme='dark'] {
 		--rule: var(--color-line-dark);
 		--muted: var(--color-muted-dark);
 		--strong: var(--color-paper);
 		/* The nav over it: ink, mostly opaque, so that what scrolls under is only a blur. */
 		--glass: color-mix(in oklab, var(--color-ink) 86%, transparent);
-		background: var(--color-void);
+		background: var(--color-ink);
 		color: var(--color-paper);
 	}
-	/* Behind it, for overscroll, and for the scrollbars. */
-	html:has(.site[data-theme='dark']) {
-		background-color: var(--color-void);
-		color-scheme: dark;
+	/*
+	 * The frame: two hairlines down the page at the edges of the text column, the way a spec
+	 * sheet is ruled. They sit behind everything, so a screen wider than the column simply
+	 * breaks out of them.
+	 */
+	.site::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		margin-inline: auto;
+		width: min(100% - 2.5rem, 64rem);
+		border-inline: 1px solid var(--rule);
+		pointer-events: none;
+	}
+	@media (min-width: 40rem) {
+		.site::before {
+			width: min(100% - 4rem, 64rem);
+		}
 	}
 	.site-header {
 		position: sticky;
@@ -146,6 +189,10 @@
 		color: var(--color-paper);
 		background: var(--color-ink);
 		border-bottom: 1px solid var(--color-line-dark);
+	}
+	/* The page you are on is the one link in the nav at full white. */
+	.site-header a[aria-current='page'] {
+		color: var(--color-paper);
 	}
 	.progress {
 		position: absolute;
@@ -172,10 +219,10 @@
 			animation-timeline: scroll(root);
 		}
 		/*
-		 * Over the void the bar is glass, and at the very top of the page it isn't there at all:
-		 * it condenses out of the hero as the page starts to move.
+		 * At the very top of the page the bar isn't there at all: it condenses out of the page
+		 * as it starts to move, and is glass from then on.
 		 */
-		.site[data-theme='dark'] .site-header {
+		.site-header {
 			background-color: transparent;
 			-webkit-backdrop-filter: blur(14px);
 			backdrop-filter: blur(14px);
@@ -200,7 +247,7 @@
 	}
 	/* Browsers without a scroll timeline keep the glass for the whole scroll. */
 	@supports not (animation-timeline: scroll()) {
-		.site[data-theme='dark'] .site-header {
+		.site-header {
 			background-color: var(--glass);
 			-webkit-backdrop-filter: blur(14px);
 			backdrop-filter: blur(14px);
@@ -208,15 +255,13 @@
 	}
 
 	/*
-	 * Reading pages open in the terminal: the title sits on ink, the body on paper. The band
-	 * tucks one pixel under the header: the sticky bar's height falls between pixels, and the
-	 * paper behind it shows in that sliver unless the band is there first.
+	 * A reading page opens with its title in a band. The whole site is one black surface now,
+	 * so the band is only the rule under it: the title is the first thing on the page, and the
+	 * hairline says where the page proper begins.
 	 */
 	.band {
 		position: relative;
-		margin-top: -1px;
-		background: var(--color-ink);
-		color: var(--color-paper);
+		border-bottom: 1px solid var(--rule);
 	}
 
 	/* A faint film grain on the dark surfaces. */
@@ -276,11 +321,12 @@
 	}
 	.screen {
 		border: 1px solid var(--color-line-dark);
-		background: var(--color-ink);
+		/* The emulator's own ink, so the frame is the same colour as the TUI it holds. */
+		background: #171717;
 		/* A lit screen casts a little of its light on the room. */
 		box-shadow:
-			0 0 3rem rgb(56 189 248 / 0.09),
-			0 0 9rem rgb(56 189 248 / 0.05);
+			0 0 3rem rgb(255 255 255 / 0.06),
+			0 0 9rem rgb(255 255 255 / 0.03);
 	}
 	.screen :is(video, img) {
 		display: block;
@@ -389,7 +435,7 @@
 		width: 7px;
 		height: 7px;
 		background: var(--color-accent);
-		box-shadow: 0 0 0.75rem rgb(56 189 248 / 0.45);
+		box-shadow: 0 0 0.75rem rgb(255 255 255 / 0.35);
 	}
 	.js .pipeline:not(.in) li::before {
 		background: var(--color-void);
@@ -480,9 +526,10 @@
 		padding-top: 0.1875rem;
 		color: var(--muted);
 	}
+	/* The section's number is the one white thing inside the brackets. */
 	.row-index {
 		margin-inline-end: 0.9em;
-		color: var(--color-accent);
+		color: var(--color-paper);
 	}
 
 	/*
@@ -660,16 +707,16 @@
 	.prose pre {
 		padding: 1rem 1.25rem;
 		overflow-x: auto;
-		border: 1px solid var(--color-line);
+		border: 1px solid var(--color-line-dark);
 		border-radius: 4px;
 		background:
-			linear-gradient(to right, #fff 45%, transparent) left center / 3rem 100% no-repeat local,
-			linear-gradient(to left, #fff 45%, transparent) right center / 3rem 100% no-repeat local,
-			radial-gradient(farthest-side at 0 50%, rgb(23 23 23 / 0.2), transparent) left center /
+			linear-gradient(to right, #0b0c0e 45%, transparent) left center / 3rem 100% no-repeat local,
+			linear-gradient(to left, #0b0c0e 45%, transparent) right center / 3rem 100% no-repeat local,
+			radial-gradient(farthest-side at 0 50%, rgb(255 255 255 / 0.16), transparent) left center /
 				0.875rem 100% no-repeat scroll,
-			radial-gradient(farthest-side at 100% 50%, rgb(23 23 23 / 0.2), transparent) right center /
+			radial-gradient(farthest-side at 100% 50%, rgb(255 255 255 / 0.16), transparent) right center /
 				0.875rem 100% no-repeat scroll,
-			#fff;
+			#0b0c0e;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		line-height: 1.6;
@@ -707,8 +754,8 @@
 	 * arrowheads only show which way it runs. Down a rule on a phone, along one on a wider page.
 	 */
 	.diagram {
-		/* The page's hairline is too faint to carry a flow on paper, so the diagram draws its own. */
-		--line: color-mix(in oklab, var(--color-ink) 24%, var(--color-paper));
+		/* The page's hairline is too faint to carry a flow, so the diagram draws its own. */
+		--line: color-mix(in oklab, var(--color-paper) 22%, var(--color-ink));
 		grid-column: 1 / -1;
 		/* A little more room than a paragraph gets, so the rule reads as the top of a figure. */
 		margin-block-start: 1.5em;
@@ -766,8 +813,8 @@
 		height: 3px;
 		background: linear-gradient(
 			to right,
-			var(--color-accent) calc(var(--n) / 49 * 100%),
-			color-mix(in oklab, var(--color-ink) 14%, transparent) 0
+			var(--color-paper) calc(var(--n) / 49 * 100%),
+			color-mix(in oklab, var(--color-paper) 16%, transparent) 0
 		);
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
@@ -781,7 +828,7 @@
 		width: 7px;
 		height: 7px;
 		background: var(--color-accent);
-		box-shadow: 0 0 0.75rem rgb(56 189 248 / 0.45);
+		box-shadow: 0 0 0.75rem rgb(255 255 255 / 0.35);
 		print-color-adjust: exact;
 		-webkit-print-color-adjust: exact;
 	}
@@ -1285,7 +1332,7 @@
 	.site-header {
 		border-bottom-color: var(--color-line-dark);
 	}
-	.site[data-theme='dark'] .site-header {
+	.site-header {
 		background-color: var(--glass);
 	}
 	/* Nothing waits, nothing is held. */
@@ -1308,15 +1355,36 @@
 	.js .pipeline:not(.in) li::before,
 	.js .diagram:not(.in) li::before {
 		background: var(--color-accent);
-		box-shadow: 0 0 0.75rem rgb(56 189 248 / 0.45);
+		box-shadow: 0 0 0.75rem rgb(255 255 255 / 0.35);
 		outline: 0;
 	}
 }
 
 @media print {
+	/*
+	 * Paper is white. The palette turns over for it, so every rule that took a colour from a
+	 * token prints as black on white without knowing what it was on screen.
+	 */
+	:root {
+		--color-paper: #000;
+		--color-ink: #fff;
+		--color-void: #fff;
+		--color-accent: #000;
+		--color-line: #ccc;
+		--color-line-dark: #bbb;
+		--color-muted: #444;
+		--color-muted-dark: #444;
+	}
 	html {
 		background: #fff;
 		font-size: 11pt;
+	}
+	.site::before {
+		display: none;
+	}
+	.screen {
+		background: none;
+		box-shadow: none;
 	}
 	.site-header,
 	.site-footer,

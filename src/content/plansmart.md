@@ -12,9 +12,9 @@
 	import PipelineDiagram from '#lib/components/PipelineDiagram.svelte';
 </script>
 
-*PlanSmart was a GovTech platform for reviewing building plans with AI. I was the founding
+_PlanSmart was a GovTech platform for reviewing building plans with AI. I was the founding
 engineer, and for most of its life the only one. The code belongs to the company, so this is the
-story without it: no code, no prompts, no customer details.*
+story without it: no code, no prompts, no customer details._
 
 ## What it was for
 

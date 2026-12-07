@@ -18,7 +18,7 @@
 	data-draw
 	data-section={index ? `${index} · ${label}` : undefined}
 >
-	<h2 class="row-label label">
+	<h2 class="row-label tag">
 		{#if index}<span class="row-index" aria-hidden="true">{index}</span>{/if}{label}
 	</h2>
 	<div class="min-w-0">
