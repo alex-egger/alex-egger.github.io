@@ -31,6 +31,8 @@
 		background-color: var(--color-ink);
 		color: var(--color-paper);
 		color-scheme: dark;
+		/* The header is sticky, so a jump to an anchor lands below it rather than under it. */
+		scroll-padding-top: 6rem;
 		font-family: var(--font-sans);
 		line-height: 1.65;
 		-webkit-text-size-adjust: 100%;
@@ -1265,6 +1267,12 @@
 	}
 	.palette-hint {
 		margin-inline-start: auto;
+		/* A long path is cut rather than wrapped, so a row stays one row. */
+		min-width: 0;
+		max-width: 55%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 	.palette-empty {
 		padding: 1rem 0.75rem;

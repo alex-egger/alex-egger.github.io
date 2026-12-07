@@ -84,10 +84,10 @@
 	<header class="site-header grain">
 		<nav
 			aria-label="Main"
-			class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4"
+			class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3 sm:py-4"
 		>
 			<a href="/" class="label link text-paper/90 hover:text-paper">Alexander Egger</a>
-			<ul class="flex flex-wrap gap-x-6 gap-y-1 sm:gap-x-8">
+			<ul class="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-6 lg:gap-x-8">
 				{#each nav as item (item.href)}
 					<li>
 						<a
