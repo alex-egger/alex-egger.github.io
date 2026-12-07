@@ -98,8 +98,15 @@ standfirst treatment from `layout.css`.
 
 ## Publish
 
-`.github/workflows/deploy.yml` builds and deploys on a push to `main`.
+`.github/workflows/deploy.yml` builds and type-checks every push and pull request, and publishes the
+result when a push lands on `main`. The publish job needs the repository to be named
+`alex-egger.github.io` and Pages set to **GitHub Actions** as its source, so the site is
+served from the domain root.
 
-1. Create the public repository `alex-egger.github.io` and push `main` to it.
+1. Create the public repository `alex-egger.github.io`.
 2. In the repository settings, Pages → Source → **GitHub Actions**.
-3. Optional: set the repository's homepage to the site URL.
+3. Push `main`. The build runs `npm ci`, `npm run check` and `npm run build`, uploads `build/`,
+   and deploys it.
+
+A push to any other branch builds and checks, and publishes nothing, so work that should go out
+has to reach `main` first.

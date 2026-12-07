@@ -1,37 +1,54 @@
 name: Deploy to GitHub Pages
 
+# Every push and pull request is built and type-checked. A push to main also publishes.
 on:
   push:
-    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
+# One run per branch: a newer push to the same branch replaces the one still building.
 concurrency:
-  group: pages
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build:
+    name: Build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # SvelteKit 3 wants Node 22.17 or newer, and .npmrc sets engine-strict, so this is
+          # pinned rather than left to float: 26 is the version the site is built on locally.
+          node-version: '26'
           cache: npm
       - run: npm ci
+      - run: npm run check
       - run: npm run build
+      # Only main is published, so only main's build is worth keeping as an artifact.
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: build
 
   deploy:
+    name: Deploy
     needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    # A publish is never cancelled half way: the last one to start is the one that lands.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
