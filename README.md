@@ -1,16 +1,17 @@
 # alex-egger.github.io
 
-Personal site: home, résumé, the PlanSmart write-up, and notes. Static SvelteKit with
-Tailwind. The pages are HTML and CSS, and one hand-written script, `static/js/motion.js`
-(8 kB, no framework, no build step), animates what is already there: the hero, sections
-coming in as they are scrolled to, the clips playing while they are on screen. Nothing is
-hidden without it, and with `prefers-reduced-motion` it steps aside entirely.
+Personal site: home, résumé, the PlanSmart write-up, and notes. Static SvelteKit in TypeScript with
+Tailwind. Every page is prerendered to HTML and then hydrated: Svelte runs on the client for what
+moves, and xterm.js loads as a chunk of its own for the terminal on the home page. Without
+JavaScript every page still reads in full and the terminal shows its poster; with
+`prefers-reduced-motion` or the browser's data saver on, nothing moves on its own.
 
 ## Develop
 
 ```sh
 npm install
 npm run dev
+npm run check   # svelte-check
 ```
 
 ## Build and preview
@@ -22,12 +23,41 @@ npm run preview
 
 ## The home page
 
-What it says about refinery is in `src/lib/refinery.ts`: the figures, counted in the repository
-(`cargo test`, `wc` over `src`, a grep for `unsafe`), and the three claims. The clips in
-`static/media/` were recorded with VHS against a scripted stand-in model and cut to the TUI's
-window, 1100×496. The one marked live was recorded with no API key, on the model the TUI runs on
-this machine, with its pauses sped up. Every clip has a poster, which is all that shows without
-JavaScript or with reduced motion.
+A résumé in page form: what I do, where I've worked, what I built, what I know, what I've written.
+refinery's own feature list stays in its README; here it gets a paragraph, a few figures and a
+terminal. The figures live in `src/lib/refinery.ts`, counted in the repository (`cargo test`, `wc`
+over `src`, a grep for `unsafe`).
+
+## The terminal
+
+`src/lib/components/Terminal.svelte` replays real refinery sessions in xterm.js, from asciinema v2
+casts in `static/casts/` (gzipped, served as `.cast`). Every byte the TUI wrote is kept, with its
+timing. A pause longer than 2.2 s plays six times faster, and of the wait before the first key only
+a moment is played. Where the session asked for an approval, the replay stops and asks the visitor:
+`y` allows it once, `a` allows that tool for the rest of the run, and the shell never takes `a`,
+as in the TUI. After nine seconds without an answer the replay allows the call itself and says so.
+`src/lib/terminal/replay.ts` is the clock; it has no DOM, so it can be stepped by hand in Node.
+
+Two casts were recorded against a scripted stand-in model. The third ran with no API key, on the
+model the TUI runs on this machine. To record one, the TUI runs on a pty with a scratch `HOME`, a
+scratch workspace and a fake key; a script types the prompt, keeps everything the TUI writes with
+its timing, and marks each approval (`m` events, named `approval`, with the call's text). The cast
+ends at an `end` marker. The poster in `static/media/` is a frame of the same session and stands in
+until the emulator is up.
+
+## The command palette
+
+`/` or Ctrl/Cmd+K, as in the TUI. `Palette.svelte` lists the pages, the notes, the three sessions and
+two links, and the letters of a query match in order, so `ligh` finds the lighthouse. It only goes
+where the site already goes.
+
+## Motion
+
+`src/lib/motion/`: `decode.ts` resolves the headline the way the TUI's splash does, `reveal.ts`
+brings sections in as they are scrolled to, `count.ts` counts the figures up, `readout.ts` keeps the
+section and the scroll position at the lower left current, and `denoise.ts` draws the lighthouse out
+of noise on a canvas. `mountMotion()` in `+layout.svelte` runs them after every navigation, and a
+page change goes through the View Transitions API where the browser has one.
 
 ## Writing
 

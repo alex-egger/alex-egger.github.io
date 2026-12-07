@@ -6,10 +6,10 @@
 		<meta name="theme-color" content="#171717" />
 		<script>
 			// The one line that runs before the first paint. It lets the stylesheet hold the hero
-			// back until its type is in; without it nothing is ever hidden.
+			// back until the page is live; without it nothing is ever hidden, and if the app never
+			// arrives the stylesheet shows everything again by itself.
 			document.documentElement.classList.add('js');
 		</script>
-		<script src="/js/motion.js" defer></script>
 		%sveltekit.head%
 	</head>
 	<body>

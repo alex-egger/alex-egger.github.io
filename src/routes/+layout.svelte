@@ -1,10 +1,43 @@
 <script lang="ts">
 	import './layout.css';
+	import Palette from '#lib/components/Palette.svelte';
+	import { prefersReducedMotion } from '#lib/motion/env.js';
+	import { mountMotion } from '#lib/motion/index.js';
+	import { palette } from '#lib/state.svelte.js';
 	import { page } from '$app/state';
+	import { onNavigate } from '$app/navigation';
 	import { site } from '#lib/site.js';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
+
+	// Once the page is live, and again after every navigation, the movement is mounted afresh.
+	$effect(() => {
+		void page.url.pathname;
+		return mountMotion();
+	});
+
+	// One page gives way to the next: the old one lifts away and the new one settles in. A browser
+	// without view transitions, or a system that asks for less movement, simply swaps.
+	onNavigate((navigation) => {
+		if (prefersReducedMotion() || typeof document.startViewTransition !== 'function') return;
+		return new Promise((resolve) => {
+			try {
+				const transition = document.startViewTransition(async () => {
+					resolve();
+					await navigation.complete;
+				});
+				// A transition that is called off, in a tab that is not on screen or by a second
+				// navigation on the heels of the first, lets the page go on as if there had been
+				// none, and says nothing about it.
+				transition.ready.catch(() => {});
+				transition.updateCallbackDone.catch(() => {});
+				transition.finished.catch(resolve);
+			} catch {
+				resolve();
+			}
+		});
+	});
 
 	const nav = [
 		{ href: '/resume/', label: 'Résumé' },
@@ -68,6 +101,17 @@
 					</li>
 				{/each}
 				<li>
+					<button
+						class="label link text-muted-dark hover:text-paper"
+						onclick={() => (palette.open = true)}
+						aria-keyshortcuts="/ Control+k"
+						title="Commands: press / anywhere"
+					>
+						<kbd>/</kbd>
+						<span class="sr-only">Commands</span>
+					</button>
+				</li>
+				<li>
 					<a href={site.github} rel="me" class="label link text-muted-dark hover:text-paper">
 						GitHub <span aria-hidden="true">↗</span>
 					</a>
@@ -81,12 +125,14 @@
 		{@render children()}
 	</main>
 
+	<Palette />
+
 	<footer class="site-footer">
 		<div
 			class="wrap flex flex-col gap-2 py-10 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-8"
 		>
 			<p class="label sm:whitespace-nowrap">© {new Date().getFullYear()} {site.name}</p>
-			<p class="label">8 kB of hand-written JavaScript. SvelteKit and Tailwind.</p>
+			<p class="label">SvelteKit in TypeScript. No tracking.</p>
 			<p class="label sm:whitespace-nowrap">
 				<a class="link" href="mailto:{site.email}">Email</a>
 				<span aria-hidden="true"> · </span>

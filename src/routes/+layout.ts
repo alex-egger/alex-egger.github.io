@@ -1,6 +1,5 @@
-// Every page is built ahead of time to HTML and CSS. The one script is static/js/motion.js,
-// and every page is whole without it: it only animates what is already there.
+// Every page is built ahead of time to HTML and CSS, and is whole without its script: hydration
+// only adds movement, and on the home page a terminal to drive.
 export const prerender = true;
 export const ssr = true;
-export const csr = false;
 export const trailingSlash = 'always';

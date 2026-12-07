@@ -2,7 +2,7 @@
 	import Row from '#lib/components/Row.svelte';
 	import { site } from '#lib/site.js';
 
-	// The same wording as the one-page PDF, so the two never disagree.
+	// The same wording as the one-page PDF (resume-v9.tex, December 2026), so the two never disagree.
 	type Entry = { role: string; org: string; when: string; bullets: string[]; stack?: string };
 
 	const summary =
@@ -28,8 +28,8 @@
 			org: 'Independent Consultant',
 			when: 'Feb. 2025 – Sep. 2025',
 			bullets: [
-				"Automated OCR extraction and rule-based validation pipelines, compressing a logistics client’s payment cycle from <strong>5 days to same-day</strong>.",
-				'Instrumented multi-agent outputs with structured validation, retry logic, and an eval harness run on every prompt or model change before shipping.'
+				"Built OCR extraction and rule-based validation pipelines, cutting a logistics client’s payment cycle from <strong>5 days to same-day</strong>.",
+				'Instrumented multi-agent outputs with structured validation, retry logic, and an eval harness run on every prompt or model change.'
 			]
 		},
 		{
@@ -56,9 +56,10 @@
 			org: 'open-source coding-agent harness in Rust',
 			when: '2026',
 			bullets: [
-				'Built a terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result; 29 workspace-sandboxed native tools with line-hash anchors and revision-gated patches.',
-				'Built the guardrails: a fail-closed approval broker for shell commands, process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.',
-				'Built git-worktree-native swarms — dependency-aware task DAGs dispatched in path-disjoint waves — and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. 631 tests, no unsafe, CI-gated.'
+				'Built a local-first terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result; 37 workspace-sandboxed native tools; with no API key it runs a local model engine (about 50 tokens a second on a laptop CPU) and image model, and nothing leaves the machine.',
+				'Built the guardrails: a fail-closed approval gate where every tool, not only the shell, waits for the user’s answer; process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.',
+				'Built git-worktree-native swarms — dependency-aware DAGs dispatched in path-disjoint waves — and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. 96k lines, 807 tests, no unsafe; 6 ms start, 13 MB.',
+				'Added eleven read-only specialist roles (data, OSINT, cyber, defense, hardware, legal, CFO), each with its own tools and method; skills loaded on demand; and SQLite memory on sqlx with compile-time-checked queries, recalling notes across sessions.'
 			],
 			stack: `github.com/alex-egger/refinery`
 		}
@@ -80,12 +81,12 @@
 		const skills = [
 		{
 			name: 'Languages',
-			items: 'Python, Rust, TypeScript/JavaScript, SQL'
+			items: 'Python, Rust, TypeScript/JavaScript, SQL (PostgreSQL, SQLite/sqlx)'
 		},
 		{
 			name: 'Agents & LLM',
 			items:
-				'agent loops on HTTPX + Pydantic and on tokio (rig, rmcp/MCP), bounded execution, tool routing, context pruning and compaction, mixture-of-experts graphs (LangGraph), eval and bake-off harnesses'
+				'agent loops on HTTPX + Pydantic and on tokio (rig, rmcp/MCP), bounded execution, tool routing, context pruning and compaction, persistent agent memory, mixture-of-experts graphs (LangGraph), eval and bake-off harnesses'
 		},
 		{
 			name: 'Inference',
@@ -129,7 +130,7 @@
 			U.S. Citizen · Eligible for DoD Security Clearance · Open to Relocation
 		</p>
 		<p class="no-print label mt-8 flex flex-wrap gap-x-6 gap-y-2">
-			<a class="link" href="/alexander-egger-resume.pdf" download>Download the PDF ↓</a>
+			<a class="link" href="/alexander-egger-resume.pdf" download>Download the PDF (December 2026) ↓</a>
 			<a class="link" href="mailto:{site.email}">Email me</a>
 		</p>
 	</div>

@@ -1,0 +1,214 @@
+%-------------------------
+% Resume in LaTeX — Alexander Egger (v9: one page)
+% Based on Harshibar template (MIT License)
+%
+% v7 (2026-12-02): one page. Cut from the v6 long form (about 2.1 pages); v6 stays as the
+% source of everything cut here and keeps the v5 notes on which PlanSmart claims the
+% archived code supports. Claim changes in v7:
+%  - "per-call, fail-closed approval for shell" -> "a fail-closed approval broker for shell
+%    commands". The broker is real and tested, but nothing in the TUI can grant an approval
+%    yet, so shell refuses every command today. The README says the same.
+%  - "3 years building agent systems" -> no year count. The 2023 and 2024 roles are quant
+%    research and finance analytics; let the dates speak.
+%  - test count 630 -> 631.
+%  - Icons dropped from the header: they extract as junk characters ahead of the phone and
+%    email, which is the last thing an ATS parser needs.
+% v8 (2026-12-04): refinery brought up to date with the repository as it stood (1ec8c38, plus
+% `refinery bench`, uncommitted when this was written). Claim changes:
+%  - "a fail-closed approval broker for shell commands" -> the gate now covers every tool: four
+%    classes (read, write, run, network), each asked for unless answered for the run through
+%    /permissions. The v7 caveat is gone.
+%  - Local-first added: with no API key refinery runs a model engine of its own on the machine
+%    (mistral.rs, and stable-diffusion.cpp for pictures), and nothing leaves it.
+%  - "29 workspace-sandboxed native tools with line-hash anchors and revision-gated patches" ->
+%    30 workspace-sandboxed native tools. The anchors are still there; the words went to make room.
+%  - 631 -> 755 tests, the line count (88k) added, and two measured numbers from
+%    docs/BENCHMARKS.md: 4.7 ms to start (median of 30 warm runs of `refinery swarm health`) and
+%    13.7 MiB at peak. On the page they are "5 ms" and "14 MB".
+%  - "no key" speed: LFM2.5-1.2B on this laptop's CPU wrote at 44-59 tokens/s over 28 requests,
+%    the engine's own per-request log. On the page: "about 50 tokens a second on a laptop CPU".
+%------------------------
+% v8, later on 2026-12-04: refinery's working tree, still uncommitted on top of 1ec8c38. Claim
+%  - 30 -> 37 workspace-sandboxed native tools: csv_profile, dns_lookup, tls_cert, http_headers,
+%    skill, recall and remember.
+%  - 755 -> 807 tests (800 unit and 7 integration), 88k -> 96k lines.
+%  - The two measured numbers, taken again on the day: 6.2 ms to start (the same median of 30
+%    warm runs) and 12.5 MiB at peak. On the page they are "6 ms" and "13 MB".
+%  - In the tree and not on this page, for want of room: the SQLite memory behind recall and
+%    remember (sqlx, FTS5), seven specialist roles, and the skill system. v9 can take them up.
+% v9 (2026-12-04): refinery as committed on ci-green (1f8875f). Claim changes:
+%  - A fourth refinery bullet for what v8 left off: eleven read-only specialist roles, the skill
+%    system and the SQLite memory (sqlx, every query checked against the schema at compile time,
+%    the notes in FTS5). In the tree and not on this page: the ledger each agent keeps of its
+%    tokens, cost and approvals.
+%  - The room: the two consulting bullets each spilled one word onto a second line. Both are one
+%    line now. Automated became Built and compressing became cutting; the eval harness lost
+%    "before shipping", which "on every prompt or model change" already says.
+%  - Skills: "persistent agent memory" under Agents & LLM; SQL now names PostgreSQL and
+%    SQLite/sqlx, where before it named neither.
+%  - No figure moved: 37 tools, 96k lines, 807 tests, 6 ms, 13 MB. The start was taken again on
+%    the day: 4.9 ms on a quiet machine, 6.2 ms with other work running. The page keeps six.
+
+\documentclass[letterpaper, 10pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames, dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\usepackage{tgheros}
+\renewcommand*{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+
+\definecolor{light-grey}{gray}{0.83}
+\definecolor{dark-grey}{gray}{0.3}
+\definecolor{text-grey}{gray}{.08}
+
+\pagestyle{empty}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{0in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{ \bfseries \raggedright \large }{}{0em}{}[
+\color{light-grey}
+{\titlerule[2pt]}
+\vspace{-3pt}
+]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-1pt}}}}
+
+% One line per role: bold title and employer on the left, dates on the right.
+\newcommand{\role}[2]{%
+\vspace{5pt}
+\item
+\begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
+	#1 & {\color{dark-grey}\small #2} \\
+\end{tabular*}
+\vspace{-2pt}%
+}
+
+\newcommand{\techstack}[1]{\vspace{0pt}\small\textit{\color{dark-grey}Stack: #1}\vspace{-2pt}}
+
+\renewcommand{\labelitemii}{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0in, label={}, nosep]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[nosep]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+
+\newcommand{\skill}[2]{\item \small{\textbf{#1}: #2}}
+
+\color{text-grey}
+
+%-------------------------------------------
+\begin{document}
+	%----------HEADING----------
+	\begin{center}
+		{\Huge \textbf{Alexander Egger}} \\
+		\vspace{5pt}
+		\small Kansas City Metro \ \ $|$ \ \ [redacted]\ \ $|$ \ \ \href{mailto:alexegger117@pm.me}{alexegger117@pm.me}
+		\\
+		\vspace{1pt}
+		U.S. Citizen \ $|$ \ Eligible for DoD Security Clearance \ $|$ \ Open to Relocation
+		\ $|$ \ \href{https://github.com/alex-egger}{github.com/alex-egger}
+		% Website: add once it is up.
+		% \ \ $|$ \ \href{https://alex-egger.github.io}{alex-egger.github.io}
+	\end{center}
+	\vspace{-12pt}
+
+	%----------SUMMARY----------
+	\section{SUMMARY}
+	\begin{flushleft}
+		\small Software engineer who ships production AI systems end to end --- most recently as
+		the founding engineer and sole builder of PlanSmart, a GovTech platform for AI plan review
+		and code-compliance analysis over PDF plan sets. Strong async Rust and Python; designs for
+		what production exposes: runaway outputs, hung jobs, cost per page.
+	\end{flushleft}
+	\vspace{-4pt}
+
+	%-----------EXPERIENCE-----------
+	\section{EXPERIENCE}
+	\resumeSubHeadingListStart
+
+	% v5: this role is rewritten to match the archived code (surveyed 2026-12-02). Removed,
+	% because the code in that snapshot does not support them:
+	%  - "multi-provider LLM routing layer, 38x cheaper at 90%+ quality" -- production runs two
+	%    Anthropic models via OpenRouter chosen by role; cheaper models exist only in a bake-off
+	%    script. No stored number reproduces 38x.
+	%  - "4+ hours to under 3 minutes" -- the code records ~5 pages/min on a 720-page set (~2.5 h).
+	%  - "99% structured-output success, zero runaway-cost incidents" -- config documents
+	%    65,536-token runaway responses at ~$1/page, which is why the cap exists.
+	%  - Next.js -> it is SvelteKit.  AWS ECS -> Docker Compose behind Caddy on one host.
+	%    pgvector -> ChromaDB.  "row-level tenant isolation" -> no RLS; org scoping is in application code.
+	%  - GitHub Actions gating every deploy -> workflow files are absent from this copy; confirm before sending.
+	% End date Oct -> Sep 2026 to match what you told me; background checks verify dates.
+	\role{\textbf{Founding Engineer}, 2Build AI --- PlanSmart}{Oct. 2025 -- Sep. 2026}
+	\resumeItemListStart
+	\resumeItem{Built the analysis pipeline: a Postgres-backed job queue (\texttt{FOR UPDATE SKIP LOCKED}, leased tasks with heartbeats) driving a PDF map-reduce with tiled vision into a 49-expert analysis graph with tiered expert bands and cross-expert deduplication.}
+	\resumeItem{Designed for the failure modes production exposed: capped vision output after 65k-token runaway responses, bounded structured-output retries that never retry on truncation, and wall-clock budgets whose consistency is checked at import.}
+	\resumeItem{Built a model bake-off harness that replays the production extraction path and scores cost per page, first-try schema rate, and numeric recall, to evaluate cheaper vision models against the incumbent.}
+	\resumeItem{Built billing and access control: Stripe subscriptions plus a prepaid credit wallet priced per page by tier, with webhook idempotency; JWT auth, org API keys, and a per-member permission catalog.}
+	\resumeItem{Set the test gate --- ruff, mypy, pyright, pytest with coverage floors on money paths, Playwright e2e --- across $\sim$105k lines of non-test Python, 59 tables, and $\sim$4,300 API tests; hired and onboarded the second engineer.}
+	\resumeItemListEnd \techstack{Python, FastAPI, LangGraph, PostgreSQL, ChromaDB, PyMuPDF, Stripe, SvelteKit, TypeScript, Docker, Caddy}
+
+	\role{\textbf{AI Automation Engineer}, Independent Consultant}{Feb. 2025 -- Sep. 2025}
+	\resumeItemListStart
+	\resumeItem{Built OCR extraction and rule-based validation pipelines, cutting a logistics client's payment cycle from \textbf{5 days to same-day}.}
+	\resumeItem{Instrumented multi-agent outputs with structured validation, retry logic, and an eval harness run on every prompt or model change.}
+	\resumeItemListEnd
+
+	\role{\textbf{Full Stack Engineer, Financial Analytics}, APX Financial Analytics}{Jan. 2024 -- Dec. 2024}
+	\resumeItemListStart
+	\resumeItem{Built a full-stack analytics platform (Nuxt + Python) for internal trading teams on IBKR, ORATS, and CBOE market-data feeds; developed options-volatility forecasting models that improved out-of-sample Sharpe and CAGR in backtests.}
+	\resumeItemListEnd
+
+	\role{\textbf{Quantitative Analyst}, Independent Research}{Feb. 2023 -- Dec. 2023}
+	\resumeItemListStart
+	\resumeItem{Options-volatility forecasting and market-microstructure research; built and backtested models on historical implied-volatility surfaces. \textbf{Finalist, Optiver Quantitative Finance Competition}.}
+	\resumeItemListEnd
+
+	\resumeSubHeadingListEnd
+
+	%-----------PROJECTS-----------
+	% v6: public, tested, and every claim here is backed by the repository.
+	\section{PROJECTS}
+	\resumeSubHeadingListStart
+	\role{\textbf{refinery} --- open-source coding-agent harness in Rust \ $|$ \ \href{https://github.com/alex-egger/refinery}{\emph{github.com/alex-egger/refinery}}}{2026}
+	\resumeItemListStart
+	\resumeItem{Built a local-first terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result; 37 workspace-sandboxed native tools; with no API key it runs a local model engine (about 50 tokens a second on a laptop CPU) and image model, and nothing leaves the machine.}
+	\resumeItem{Built the guardrails: a fail-closed approval gate where every tool, not only the shell, waits for the user's answer; process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.}
+	\resumeItem{Built git-worktree-native swarms --- dependency-aware DAGs dispatched in path-disjoint waves --- and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. 96k lines, 807 tests, no unsafe; 6 ms start, 13 MB.}
+	\resumeItem{Added eleven read-only specialist roles (data, OSINT, cyber, defense, hardware, legal, CFO), each with its own tools and method; skills loaded on demand; and SQLite memory on sqlx with compile-time-checked queries, recalling notes across sessions.}
+	\resumeItemListEnd
+	\resumeSubHeadingListEnd
+
+	%-----------EDUCATION & COURSEWORK-----------
+	\section{EDUCATION \& COURSEWORK}
+	\resumeSubHeadingListStart
+	\role{Park University --- Business \& Finance coursework}{2022 -- 2025}
+	\resumeItemListStart \resumeItem{Left the MBA track to build AI systems full-time.} \resumeItemListEnd
+	\item \small \textbf{Online}: DeepLearning.AI Deep Learning Specialization; Stanford Online Data Science \& ML; HarvardX Machine Learning.
+	\resumeSubHeadingListEnd
+
+	%-----------SKILLS-----------
+	\section{SKILLS}
+	\begin{itemize}[leftmargin=0in, label={}, nosep, itemsep=1pt]
+		\skill{Languages}{Python, Rust, TypeScript/JavaScript, SQL (PostgreSQL, SQLite/sqlx)}
+		\skill{Agents \& LLM}{agent loops on HTTPX + Pydantic and on tokio (rig, rmcp/MCP), bounded execution, tool routing, context pruning and compaction, persistent agent memory, mixture-of-experts graphs (LangGraph), eval and bake-off harnesses}
+		\skill{Inference}{vLLM, SGLang, llama.cpp (self-hosted and open-weight models)}
+		\skill{Backend \& data}{FastAPI, Pydantic, PostgreSQL (job queues with \texttt{SKIP LOCKED}), Redis, ChromaDB; JWT/RBAC, multi-tenant scoping}
+		\skill{Tooling}{Docker, Caddy, GitHub Actions, Linux, uv, ruff, Cargo, pytest, Playwright; SvelteKit, TypeScript}
+	\end{itemize}
+\end{document}

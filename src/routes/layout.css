@@ -289,61 +289,52 @@
 		aspect-ratio: var(--aspect, 1100 / 496);
 	}
 
-	/* A few claims, one to a line, each with its number. */
-	.claims {
-		list-style: none;
-		padding: 0;
-		font-size: 1.125rem;
-		line-height: 1.6;
-	}
-	.claims > * + * {
-		border-top: 1px solid var(--rule);
-	}
-	.claims li {
-		display: grid;
-		grid-template-columns: 2.25rem 1fr;
-		gap: 1rem;
-		padding-block: 0.9rem;
-	}
-	.claims .index {
-		padding-top: 0.25em;
-		color: var(--color-accent);
-	}
-
 	/*
-	 * The tour: three chapters from the terminal. Each has its number and a name, a paragraph or
-	 * two, and a screen. What a chapter has to show beside its words sits under its screen.
+	 * Selected work: entries in the résumé's shape, each with a screen or a strip under its words.
+	 * What a screen has to show beside it sits under the screen.
 	 */
-	.tour {
+	.work {
 		display: grid;
 		gap: 4rem;
-		margin-block-start: 3.5rem;
 	}
-	.chapter .prose {
-		margin-block-start: 0.75rem;
+	.work .entry-title {
+		font-size: 1.25rem;
 	}
-	.chapter .terminal {
+	.work .terminal {
 		margin-block-start: 1.5rem;
 	}
-	.aside {
+	/*
+	 * A picture that resolves out of noise, with its words beside it. The stage keeps the picture's
+	 * shape while the image is replaced by the canvas that draws it.
+	 */
+	.denoise {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 1.25rem 1.5rem;
-		margin-block-start: 1.25rem;
+		margin-block-start: 1.5rem;
 	}
-	.aside img {
-		display: block;
+	.denoise-stage {
 		flex: none;
 		width: 10rem;
-		height: auto;
+		aspect-ratio: var(--aspect, 1);
+		overflow: hidden;
 		border: 1px solid var(--color-line-dark);
 	}
-	.aside figcaption {
+	.denoise-stage :is(img, canvas) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.denoise figcaption {
 		flex: 1 1 14rem;
 		max-width: 52ch;
 		font-size: 1rem;
 		color: var(--color-muted-dark);
+	}
+	.denoise figcaption .link {
+		color: var(--color-paper);
+		font-size: 0.875rem;
 	}
 
 	/* A few figures, each on its own rule. */
@@ -416,7 +407,11 @@
 			outline: 1px solid var(--color-muted-dark);
 		}
 	}
-	@media (min-width: 40rem) {
+	/*
+	 * Across the page only where the seven steps get a word or two each: the strip sits beside the
+	 * row's label, so it has less than the window to itself.
+	 */
+	@media (min-width: 64rem) {
 		.pipeline {
 			grid-template-columns: repeat(7, 1fr);
 		}
@@ -877,19 +872,19 @@
 	.entry-title .org {
 		margin-inline-start: 0.35em;
 		font-weight: 400;
-		color: var(--color-muted);
+		color: var(--muted);
 	}
 	.entry-when {
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		letter-spacing: 0.04em;
-		color: var(--color-muted);
+		color: var(--muted);
 		white-space: nowrap;
 	}
 	.entry-stack {
 		margin-block-start: 0.75rem;
 		font-size: 0.875rem;
-		color: var(--color-muted);
+		color: var(--muted);
 	}
 	/* Bullets inside an entry sit closer together than prose paragraphs. */
 	.entry .prose > * + * {
@@ -906,10 +901,369 @@
 		gap: 0.15rem 1.5rem;
 		padding-block: 0.9rem;
 	}
+	/*
+	 * The terminal, driven. The emulator's screen sits inside the same bezel as a still, over the
+	 * poster that stands in for it; under the bezel are the session's tabs and its deck, and, when a
+	 * call waits, the line that asks.
+	 */
+	.screen {
+		position: relative;
+		/* Its children are laid over each other, so the screen keeps the frame's shape itself. */
+		aspect-ratio: var(--aspect, 1100 / 496);
+	}
+	.poster,
+	.term {
+		position: absolute;
+		inset: 0;
+	}
+	.poster {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.term {
+		overflow: hidden;
+		outline-offset: -3px;
+	}
+	.term :global(.xterm) {
+		height: 100%;
+	}
+	.term :global(.xterm .xterm-viewport) {
+		scrollbar-width: none;
+		background-color: var(--color-ink) !important;
+	}
+	.term :global(.xterm .xterm-viewport::-webkit-scrollbar) {
+		display: none;
+	}
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1.25rem;
+		margin-block-start: 0.75rem;
+	}
+	.tabs {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+	}
+	.tab {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		padding: 0.3rem 0.6rem;
+		color: var(--color-muted-dark);
+		border: 1px solid transparent;
+		border-radius: 3px;
+	}
+	.tab:hover {
+		color: var(--color-paper);
+	}
+	.tab[aria-selected='true'] {
+		color: var(--color-paper);
+		border-color: var(--color-line-dark);
+		background: color-mix(in oklab, var(--color-paper) 6%, transparent);
+	}
+	.tab-num {
+		color: var(--color-accent);
+	}
+	.deck {
+		display: flex;
+		flex: 1 1 16rem;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+	}
+	.play,
+	.speed {
+		padding: 0.2rem 0.4rem;
+		color: var(--color-paper);
+	}
+	.play:hover,
+	.speed:hover {
+		color: var(--color-accent);
+	}
+	.scrub {
+		flex: 1 1 6rem;
+		min-width: 0;
+		height: 16px;
+		appearance: none;
+		background: transparent;
+		cursor: pointer;
+	}
+	.scrub:disabled {
+		cursor: default;
+		opacity: 0.4;
+	}
+	.scrub::-webkit-slider-runnable-track {
+		height: 1px;
+		background: var(--color-line-dark);
+	}
+	.scrub::-webkit-slider-thumb {
+		appearance: none;
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-top: -0.375rem;
+		border-radius: 50%;
+		background: var(--color-accent);
+		box-shadow: 0 0 0 3px var(--color-ink);
+	}
+	.scrub::-moz-range-track {
+		height: 1px;
+		background: var(--color-line-dark);
+	}
+	.scrub::-moz-range-thumb {
+		width: 0.75rem;
+		height: 0.75rem;
+		border: 0;
+		border-radius: 50%;
+		background: var(--color-accent);
+		box-shadow: 0 0 0 3px var(--color-ink);
+	}
+	.time {
+		color: var(--color-muted-dark);
+		white-space: nowrap;
+	}
+	.keys {
+		display: flex;
+		gap: 0.35rem;
+	}
+	.keys:empty {
+		display: none;
+	}
+	kbd {
+		padding: 0.2rem 0.35rem;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		line-height: 1.2;
+		color: var(--color-paper);
+		border: 1px solid var(--color-line-dark);
+		border-radius: 3px;
+	}
+	.site-header kbd {
+		color: var(--color-paper);
+		border-color: var(--color-muted-dark);
+	}
+	.keys kbd {
+		color: var(--color-accent);
+		animation: key-in 0.3s var(--ease-out) both;
+	}
+	@keyframes key-in {
+		from {
+			opacity: 0;
+			translate: 0 0.25rem;
+		}
+	}
+	.gate {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		margin-block-start: 0.75rem;
+		padding: 0.5rem 0.75rem;
+		font-size: 0.9375rem;
+		border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+		border-radius: 3px;
+		animation: gate-in 0.4s var(--ease-out) both;
+	}
+	/*
+	 * Where the screen is large, the call waits over the foot of it, as it does in the TUI, and
+	 * nothing under the screen moves when it asks or is answered. On a phone the screen is a
+	 * thumbnail, and the call waits under it.
+	 */
+	.stage {
+		position: relative;
+	}
+	@media (min-width: 48rem) {
+		.gate {
+			position: absolute;
+			left: 50%;
+			/* The bezel's notch, and a little more, up from the foot of the column. */
+			bottom: 0.875rem;
+			transform: translateX(-50%);
+			width: min(calc(100% - 2.5rem), 64rem);
+			margin: 0;
+			background: color-mix(in oklab, var(--color-ink) 88%, transparent);
+			backdrop-filter: blur(0.5rem);
+		}
+	}
+	.gate p {
+		flex: 1 1 12rem;
+	}
+	.gate-dot {
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--color-accent);
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	.key {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		padding: 0.3rem 0.6rem;
+		color: var(--color-paper);
+		border: 1px solid var(--color-line-dark);
+		border-radius: 3px;
+	}
+	.key:hover {
+		color: var(--color-accent);
+		border-color: var(--color-accent);
+	}
+	@keyframes gate-in {
+		from {
+			opacity: 0;
+			translate: 0 0.5rem;
+		}
+	}
+	@keyframes pulse {
+		50% {
+			opacity: 0.25;
+		}
+	}
+
+	/*
+	 * The commands: a window over a dimmed page, with a line to type in and the list under it. The
+	 * chosen row is lit, as a selected row is in the TUI.
+	 */
+	.palette-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 60;
+		background: rgb(11 12 14 / 0.6);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+		border: 0;
+		cursor: default;
+	}
+	.palette {
+		position: fixed;
+		left: 50%;
+		top: 12vh;
+		z-index: 61;
+		translate: -50% 0;
+		display: flex;
+		flex-direction: column;
+		width: min(100% - 2rem, 34rem);
+		max-height: 72vh;
+		color: var(--color-paper);
+		background: var(--color-ink);
+		border: 1px solid var(--color-line-dark);
+		border-radius: 6px;
+		box-shadow: 0 2rem 6rem rgb(0 0 0 / 0.5);
+		overflow: hidden;
+	}
+	/* It arrives on its own, so it does not wait for the page's observer. */
+	.js .palette[data-in] {
+		transition:
+			opacity 0.25s var(--ease-out),
+			translate 0.25s var(--ease-out);
+	}
+	.js .palette[data-in].in {
+		translate: -50% 0;
+	}
+	.js .palette[data-in]:not(.in) {
+		translate: -50% 1.25rem;
+	}
+	.palette-line {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.9rem 1.1rem;
+		border-bottom: 1px solid var(--color-line-dark);
+	}
+	.palette-prompt {
+		color: var(--color-accent);
+	}
+	.palette input {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		color: var(--color-paper);
+		background: none;
+		border: 0;
+		outline: 0;
+		font: inherit;
+		font-size: 1.0625rem;
+	}
+	.palette-list {
+		margin: 0;
+		padding: 0.4rem;
+		list-style: none;
+		overflow-y: auto;
+	}
+	.palette-item {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		padding: 0.55rem 0.75rem;
+		text-align: left;
+		color: var(--color-muted-dark);
+		border-radius: 3px;
+	}
+	.palette-item.chosen {
+		color: var(--color-paper);
+		background: color-mix(in oklab, var(--color-paper) 7%, transparent);
+	}
+	.palette-mark {
+		flex: none;
+		font-size: 0.5rem;
+		color: transparent;
+	}
+	.palette-item.chosen .palette-mark {
+		color: var(--color-accent);
+	}
+	.palette-hint {
+		margin-inline-start: auto;
+	}
+	.palette-empty {
+		padding: 1rem 0.75rem;
+		color: var(--color-muted-dark);
+	}
+	.palette-foot {
+		padding: 0.6rem 1.1rem;
+		color: var(--color-muted-dark);
+		border-top: 1px solid var(--color-line-dark);
+	}
+
 	@media (min-width: 40rem) {
 		.item {
 			grid-template-columns: 9rem 1fr;
 		}
+	}
+}
+
+/*
+ * One page gives way to the next. The header keeps its place, so the navigation does not appear to
+ * move under the pointer; the rest lifts away and the new page settles in.
+ */
+.site-header {
+	view-transition-name: site-header;
+}
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-group(site-header) {
+		animation: none;
+	}
+	::view-transition-old(root) {
+		animation: 0.2s cubic-bezier(0.4, 0, 1, 1) both vt-out;
+	}
+	::view-transition-new(root) {
+		animation: 0.5s var(--ease-out) both vt-in;
+	}
+}
+@keyframes vt-out {
+	to {
+		opacity: 0;
+		translate: 0 -0.75rem;
+	}
+}
+@keyframes vt-in {
+	from {
+		opacity: 0;
+		translate: 0 1rem;
 	}
 }
 
@@ -919,8 +1273,14 @@
 	.js [data-in],
 	.js [data-in-children] > *,
 	.js [data-decode],
-	.js .screen-col {
+	.js .screen-col,
+	.gate,
+	.keys kbd {
 		animation: none;
+	}
+	.js .palette[data-in]:not(.in) {
+		opacity: 1;
+		translate: -50% 0;
 	}
 	.site-header {
 		border-bottom-color: var(--color-line-dark);

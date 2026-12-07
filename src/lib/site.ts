@@ -2,7 +2,7 @@ export const site = {
 	name: 'Alexander Egger',
 	title: 'Alexander Egger · AI/agent engineer',
 	description:
-		'AI/agent engineer in Kansas City. A language model is not a product; the system around it is. I build that system, in Rust and Python: refinery, an open-source coding agent, and before it PlanSmart.',
+		'Software engineer in Kansas City who ships AI systems end to end: founding engineer of PlanSmart, author of refinery, an open-source coding agent in Rust. Rust, Python, agent systems.',
 	url: 'https://alex-egger.github.io',
 	email: 'alexegger117@pm.me',
 	github: 'https://github.com/alex-egger',
