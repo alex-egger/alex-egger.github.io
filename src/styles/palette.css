@@ -1,0 +1,119 @@
+@layer components {
+	/*
+	 * The commands: a window over a dimmed page, with a line to type in and the list under it. The
+	 * chosen row is lit, as a selected row is in the TUI.
+	 */
+	.palette-backdrop {
+		position: fixed;
+		inset: 0;
+		z-index: 60;
+		background: rgb(11 12 14 / 0.6);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+		border: 0;
+		cursor: default;
+	}
+	.palette {
+		position: fixed;
+		left: 50%;
+		top: 12vh;
+		z-index: 61;
+		translate: -50% 0;
+		display: flex;
+		flex-direction: column;
+		width: min(100% - 2rem, 34rem);
+		max-height: 72vh;
+		color: var(--color-paper);
+		background: var(--color-ink);
+		border: 1px solid var(--color-line-dark);
+		border-radius: 6px;
+		box-shadow: 0 2rem 6rem rgb(0 0 0 / 0.5);
+		overflow: hidden;
+	}
+	/* It arrives on its own, so it does not wait for the page's observer. */
+	.js .palette[data-in] {
+		transition:
+			opacity 0.25s var(--ease-out),
+			translate 0.25s var(--ease-out);
+	}
+	.js .palette[data-in].in {
+		translate: -50% 0;
+	}
+	.js .palette[data-in]:not(.in) {
+		translate: -50% 1.25rem;
+	}
+	.palette-line {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.9rem 1.1rem;
+		border-bottom: 1px solid var(--color-line-dark);
+	}
+	/* The prompt is where the typing goes, so it is the one mark that is always in state. */
+	.palette-prompt {
+		color: var(--color-accent);
+	}
+	.palette input {
+		flex: 1;
+		min-width: 0;
+		padding: 0;
+		color: var(--color-paper);
+		background: none;
+		border: 0;
+		outline: 0;
+		font: inherit;
+		font-size: 1.0625rem;
+	}
+	.palette-list {
+		margin: 0;
+		padding: 0.4rem;
+		list-style: none;
+		overflow-y: auto;
+	}
+	.palette-item {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		width: 100%;
+		padding: 0.55rem 0.75rem;
+		text-align: left;
+		color: var(--color-muted-dark);
+		border-radius: 3px;
+	}
+	.palette-item.chosen {
+		color: var(--color-paper);
+		background: color-mix(in oklab, var(--color-paper) 7%, transparent);
+	}
+	.palette-mark {
+		flex: none;
+		font-size: 0.5rem;
+		color: transparent;
+	}
+	.palette-item.chosen .palette-mark {
+		color: var(--color-accent);
+	}
+	.palette-hint {
+		margin-inline-start: auto;
+		/* A long path is cut rather than wrapped, so a row stays one row. */
+		min-width: 0;
+		max-width: 55%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.palette-empty {
+		padding: 1rem 0.75rem;
+		color: var(--color-muted-dark);
+	}
+	.palette-foot {
+		padding: 0.6rem 1.1rem;
+		color: var(--color-muted-dark);
+		border-top: 1px solid var(--color-line-dark);
+	}
+	/* A thumb picks a row, so the rows are as tall as a thumb is wide. */
+	@media (pointer: coarse) {
+		.palette-item {
+			min-height: 2.75rem;
+		}
+	}
+}

@@ -1,0 +1,11 @@
+# Generated, and not ours to format.
+.svelte-kit/
+build/
+node_modules/
+package-lock.json
+
+# Served as it is: the casts are gzip streams, and the media is already encoded.
+static/
+
+# Not source.
+docs/

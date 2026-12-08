@@ -1,11 +1,15 @@
 <script lang="ts">
-	import Writeup, { metadata as plansmart } from '../../content/plansmart.md';
+	import { metadata as plansmart } from '../../content/plansmart.md';
+	import ItemList from '#lib/components/ui/ItemList.svelte';
+	import PageBand from '#lib/components/ui/PageBand.svelte';
 	import { notes, formatDate } from '#lib/notes.js';
 	import { site } from '#lib/site.js';
 
 	const title = `Notes · ${site.name}`;
 	const description =
 		'Short pieces on building agent systems: what failed, what it taught me, and what I would do differently.';
+	// The one longer piece, which has an address of its own rather than living under /notes/.
+	const longer = [{ ...plansmart, href: '/plansmart/' }];
 </script>
 
 <svelte:head>
@@ -15,43 +19,35 @@
 	<meta property="og:description" content={description} />
 </svelte:head>
 
-<header class="band grain">
-	<div class="wrap py-12 sm:py-20" data-in-children>
-		<p class="tag">Writing</p>
-		<h1 class="display-md mt-4">Notes</h1>
-		<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-dark">{description}</p>
-	</div>
-</header>
+<PageBand label="Writing" title="Notes">
+	<p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted-dark">{description}</p>
+</PageBand>
 
 <article class="wrap pb-16">
 	<div class="pt-6">
-		<ul class="item-list" data-in-children>
-			{#each notes as note (note.slug)}
-				<li class="item">
-					<span class="label pt-0.5 text-muted">
-						<time datetime={note.date}>{formatDate(note.date)}</time>
-					</span>
-					<span>
-						<a class="link font-medium text-paper" href="/notes/{note.slug}/">{note.title}</a>
-						<span class="block text-muted">{note.description}</span>
-					</span>
-				</li>
-			{/each}
-		</ul>
+		<ItemList items={notes} key={(note) => note.slug}>
+			{#snippet aside(note)}
+				<time datetime={note.date}>{formatDate(note.date)}</time>
+			{/snippet}
+			{#snippet children(note)}
+				<a class="link font-medium text-paper" href="/notes/{note.slug}/">{note.title}</a>
+				<span class="block text-muted">{note.description}</span>
+			{/snippet}
+		</ItemList>
 	</div>
 
 	<h2 class="tag mt-6">Longer</h2>
-	<ul class="item-list mt-3" data-in-children>
-		<li class="item">
-			<span class="label pt-0.5 text-muted">
-				<time datetime={plansmart.date}>{formatDate(plansmart.date)}</time>
-			</span>
-			<span>
-				<a class="link font-medium text-paper" href="/plansmart/">{plansmart.title}</a>
-				<span class="block text-muted">{plansmart.description}</span>
-			</span>
-		</li>
-	</ul>
+	<div class="mt-3">
+		<ItemList items={longer} key={(piece) => piece.href}>
+			{#snippet aside(piece)}
+				<time datetime={piece.date}>{formatDate(piece.date)}</time>
+			{/snippet}
+			{#snippet children(piece)}
+				<a class="link font-medium text-paper" href={piece.href}>{piece.title}</a>
+				<span class="block text-muted">{piece.description}</span>
+			{/snippet}
+		</ItemList>
+	</div>
 
 	<p class="label mt-10"><a class="link" href="/">← Home</a></p>
 </article>

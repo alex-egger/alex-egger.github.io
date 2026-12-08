@@ -9,7 +9,7 @@
 
 <script>
 	// The pipeline in "Why it was hard", as a diagram.
-	import PipelineDiagram from '#lib/components/PipelineDiagram.svelte';
+	import PipelineDiagram from '#lib/components/figures/PipelineDiagram.svelte';
 </script>
 
 _PlanSmart was a GovTech platform for reviewing building plans with AI. I was the founding

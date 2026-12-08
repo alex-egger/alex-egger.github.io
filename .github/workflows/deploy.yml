@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Every push and pull request is built and type-checked. A push to main also publishes.
+# Every push and pull request is checked for formatting, linted, type-checked and built. A push
+# to main also publishes.
 on:
   push:
   pull_request:
@@ -28,6 +29,9 @@ jobs:
           node-version: '26'
           cache: npm
       - run: npm ci
+      # The cheap gates first: formatting, then lint, then types, then the build itself.
+      - run: npm run format:check
+      - run: npm run lint
       - run: npm run check
       - run: npm run build
       # Only main is published, so only main's build is worth keeping as an artifact.

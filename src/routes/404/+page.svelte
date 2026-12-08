@@ -1,5 +1,5 @@
 <script lang="ts">
-	import NotFound from '#lib/components/NotFound.svelte';
+	import NotFound from '#lib/components/error/NotFound.svelte';
 	import { site } from '#lib/site.js';
 </script>
 

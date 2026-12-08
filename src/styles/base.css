@@ -1,0 +1,41 @@
+@layer base {
+	html {
+		background-color: var(--color-ink);
+		color: var(--color-paper);
+		color-scheme: dark;
+		/*
+		 * The header is sticky, so a jump to an anchor lands below it rather than under it. It is
+		 * one line on a wide page and two on a phone, where it stands 121px: this clears both.
+		 */
+		scroll-padding-top: 8rem;
+		font-family: var(--font-sans);
+		line-height: 1.65;
+		-webkit-text-size-adjust: 100%;
+		text-rendering: optimizeLegibility;
+	}
+	/* The page is a column, so that on a short page the footer sits at the bottom of the window. */
+	body {
+		display: flex;
+		flex-direction: column;
+		min-height: 100dvh;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+	main {
+		flex: 1;
+	}
+	/* A paragraph rag is evened out; a heading is balanced. Neither changes the words. */
+	p {
+		text-wrap: pretty;
+	}
+	/* Selected text is the page turned over: white on black becomes black on white. */
+	::selection {
+		background: var(--color-paper);
+		color: var(--color-ink);
+	}
+	/* The one place the state colour is always right: wherever the keyboard is. */
+	:focus-visible {
+		outline: 2px solid var(--color-accent);
+		outline-offset: 3px;
+	}
+}

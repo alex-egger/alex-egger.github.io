@@ -1,0 +1,65 @@
+/*
+ * The palette. The page is black, the words are white, and everything secondary is a grey: the
+ * type has no second hue. One colour is not white, and it is never used for content: it marks
+ * state. What is focused, what is current, what is waiting on you, what is in motion. Content is
+ * white; state is lime. Hairlines do the dividing.
+ *
+ * One band of the page turns over to a sheet, and there the same signal is printed rather than
+ * lit: lime on paper is a stain and not a signal, so the sheet has its own, a long way down the
+ * same hue. Nothing inside the band knows this: it swaps what the page's tokens mean, and every
+ * component that reads them follows. See src/styles/paper.css.
+ *
+ * Only what Tailwind's utilities draw on is a theme token. Everything else is a plain custom
+ * property below, so that it is emitted whether or not a utility happens to name it.
+ */
+@theme {
+	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	/* Text on the dark, and the dark itself. */
+	--color-paper: #ffffff;
+	--color-ink: #050506;
+	--color-void: #050506;
+
+	/* State: focus, current, waiting, moving. Never a heading, never a body of text. */
+	--color-accent: #dff140;
+	/* The same, held back: the light it throws, and the washes it leaves. */
+	--color-accent-wash: color-mix(in oklab, var(--color-accent) 12%, transparent);
+	--color-accent-glow: color-mix(in oklab, var(--color-accent) 28%, transparent);
+
+	/* Hairlines, and the greys behind the words. */
+	--color-line: #1b1d21;
+	--color-line-dark: #26292e;
+	--color-muted: #8b9099;
+	--color-muted-dark: #a2a8b2;
+
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/*
+ * The sheet: the one band of the page that is paper rather than screen. Its greys run the other
+ * way round, since a secondary on paper is darker than the paper and not lighter than the black.
+ */
+:root {
+	--color-sheet: #f1f0ea;
+	--color-sheet-type: #0b0c0d;
+	--color-sheet-line: #c9c6ba;
+	--color-sheet-muted: #5f646b;
+	--color-sheet-strong: #474b52;
+	--color-sheet-signal: #565d00;
+}
+
+/*
+ * The measure of the page: how wide the text column is, and how far in from its edge the words
+ * sit. A phone gets less, since its width is all there is.
+ */
+:root {
+	--page-max: 64rem;
+	--page-pad: 1.25rem;
+}
+@media (min-width: 40rem) {
+	:root {
+		--page-pad: 2rem;
+	}
+}

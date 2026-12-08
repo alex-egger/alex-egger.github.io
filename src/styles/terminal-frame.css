@@ -1,0 +1,145 @@
+/*
+ * The corners that frame the screen are drawn as four gradients, so their length is a custom
+ * property. Registered, it can be transitioned like any other length; where that is not
+ * understood the corners simply snap, which is the same drawing at rest.
+ */
+@property --corner {
+	syntax: '<length>';
+	inherits: true;
+	initial-value: 1.125rem;
+}
+
+@layer components {
+	/*
+	 * The screen: the TUI, on film or in a still, in the same frame either way. Four corner marks
+	 * frame it, the way the TUI marks a selection.
+	 */
+	.terminal,
+	.screen-col {
+		width: 100%;
+	}
+	/*
+	 * At the top of the page it gets more of the width than the text column does, since the room
+	 * is for it, and it is capped by the viewport's height so that it can be seen whole.
+	 */
+	.terminal-wide {
+		max-width: 74.5rem;
+		margin-inline: auto;
+		padding-inline: var(--page-pad);
+	}
+	.terminal-wide .screen-col {
+		width: min(100%, calc(78dvh * 1100 / 496));
+		margin-inline: auto;
+	}
+	.terminal {
+		/* The corners are chrome while the screen is at rest, and take the state colour when it is used. */
+		--bezel-color: var(--color-muted-dark);
+		--corner: 1.125rem;
+		transition: --corner 0.45s var(--ease-out);
+		/*
+		 * The grid is 110 columns of asciinema, and it is sized to be read rather than to fit:
+		 * 11px is the smallest the site's type goes. Where the page is narrower than the grid at
+		 * that size, the grid keeps its size and the screen scrolls across it. Shrinking the type
+		 * to fit is what used to happen here, and on a phone it came to three pixels a character.
+		 */
+		--term-cols: 110;
+		--term-advance: 0.6;
+		--term-min: 11px;
+		--pane-min: calc(var(--term-cols) * var(--term-advance) * var(--term-min));
+	}
+	/*
+	 * The corners take the state colour while the screen is in use: under the pointer, under the
+	 * keyboard, and while the replay is running or waiting on the visitor. The last of those is
+	 * what the first screen shows, so the state colour is there from the moment the replay starts
+	 * rather than only once something is hovered.
+	 */
+	.terminal:hover,
+	.terminal:focus-within,
+	.terminal[data-live] {
+		--bezel-color: var(--color-accent);
+		--corner: 1.75rem;
+	}
+	.bezel {
+		--notch: 0.375rem;
+		padding: var(--notch);
+		background:
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 0 0 / var(--corner) 1px,
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 0 0 / 1px var(--corner),
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 100% 0 / var(--corner) 1px,
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 100% 0 / 1px var(--corner),
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 0 100% / var(--corner) 1px,
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 0 100% / 1px var(--corner),
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 100% 100% / var(--corner) 1px,
+			linear-gradient(var(--bezel-color), var(--bezel-color)) 100% 100% / 1px var(--corner);
+		background-repeat: no-repeat;
+	}
+	.screen {
+		position: relative;
+		border: 1px solid var(--color-line-dark);
+		/* The emulator's own ink, so the frame is the same colour as the TUI it holds. */
+		background: #171717;
+		/* A lit screen casts a little of its light on the room. */
+		box-shadow:
+			0 0 3rem rgb(255 255 255 / 0.07),
+			0 0 9rem rgb(255 255 255 / 0.04);
+		/* A window on the pane. Where the pane is wider than the screen, the screen scrolls. */
+		overflow: auto;
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-line-dark) transparent;
+	}
+	/* It takes the focus only so that the keyboard can scroll it, so the ring stays inside. */
+	.screen[data-scrolls]:focus-visible {
+		outline-offset: -3px;
+	}
+	/*
+	 * The pane is the grid itself, at the size the type can be read at, and it keeps the frame's
+	 * shape. Its children are laid over each other, the still under the emulator.
+	 */
+	.pane {
+		position: relative;
+		width: max(100%, var(--pane-min));
+		aspect-ratio: var(--aspect, 1100 / 496);
+	}
+	.pane :is(video, img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: var(--aspect, 1100 / 496);
+	}
+	.poster,
+	.term {
+		position: absolute;
+		inset: 0;
+	}
+	.poster {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.term {
+		overflow: hidden;
+		outline-offset: -3px;
+	}
+	.term :global(.xterm) {
+		height: 100%;
+	}
+	.term :global(.xterm .xterm-viewport) {
+		scrollbar-width: none;
+		background-color: var(--color-ink) !important;
+	}
+	.term :global(.xterm .xterm-viewport::-webkit-scrollbar) {
+		display: none;
+	}
+	/*
+	 * Where the screen is a window on something wider than itself, it says so. The screen's own
+	 * label says it to a screen reader, so this line is for the eye only.
+	 */
+	.pane-hint {
+		display: none;
+		margin-block-start: 0.5rem;
+		color: var(--color-muted-dark);
+	}
+	.stage:has(.screen[data-scrolls]) .pane-hint {
+		display: block;
+	}
+}

@@ -18,7 +18,7 @@
 					{#each stage.note as line, j (line)}
 						{#if j > 0}<br />{/if}{line}
 					{/each}
-					{#if stage.tiers}{' '}<span class="sr-only">{stage.tiers.join(' / ')}</span>{/if}
+					{#if stage.tiers}<span class="sr-only"> {stage.tiers.join(' / ')}</span>{/if}
 				</p>
 				{#if stage.tiers}
 					<span class="tiers" aria-hidden="true">

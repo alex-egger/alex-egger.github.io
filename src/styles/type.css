@@ -1,0 +1,80 @@
+@layer components {
+	/* A small mono caption, as in the TUI's status deck. */
+	.label {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	/*
+	 * The same caption in square brackets, for the labels that name a part of the page: a
+	 * section, a date, a place. The brackets are dimmer than the words they hold.
+	 */
+	.tag {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		font-weight: 500;
+		line-height: 1.5;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--muted);
+	}
+	.tag::before,
+	.tag::after {
+		color: color-mix(in oklab, currentcolor 50%, transparent);
+	}
+	.tag::before {
+		content: '[';
+		margin-inline-end: 0.4em;
+	}
+	.tag::after {
+		content: ']';
+		margin-inline-start: 0.4em;
+	}
+
+	/*
+	 * Monumental headings: Geist at size, in medium, set tight. Small enough on a phone to
+	 * keep its lines, large enough on a desktop to carry a screen. Balanced, so that a headline
+	 * does not leave one word alone on its last line.
+	 */
+	.display {
+		font-size: clamp(2.5rem, 1.05rem + 5.2vw, 5.75rem);
+		font-weight: 500;
+		line-height: 1.04;
+		letter-spacing: -0.04em;
+		text-wrap: balance;
+	}
+	.display-md {
+		font-size: clamp(2.25rem, 1.2rem + 3vw, 4.5rem);
+		font-weight: 500;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+	.headline {
+		font-size: clamp(1.75rem, 1.1rem + 1.8vw, 3rem);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	/*
+	 * A text link: a quiet underline that draws itself across from the left in the state
+	 * colour, and stays drawn while the pointer is on it.
+	 */
+	.link {
+		text-decoration: underline;
+		text-decoration-color: color-mix(in oklab, currentcolor 28%, transparent);
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		text-decoration-skip-ink: auto;
+		transition: text-decoration-color 0.25s var(--ease-out);
+	}
+	.link:hover {
+		text-decoration-color: var(--color-accent);
+	}
+}

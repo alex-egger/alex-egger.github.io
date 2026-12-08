@@ -61,7 +61,8 @@ export async function loadCast(url: string): Promise<Cast> {
 	const response = await fetch(url);
 	if (!response.ok) throw new Error(`${url}: ${response.status}`);
 	const bytes = new Uint8Array(await response.arrayBuffer());
-	const text = bytes[0] === 0x1f && bytes[1] === 0x8b ? await gunzip(bytes) : new TextDecoder().decode(bytes);
+	const text =
+		bytes[0] === 0x1f && bytes[1] === 0x8b ? await gunzip(bytes) : new TextDecoder().decode(bytes);
 	return parseCast(text);
 }
 

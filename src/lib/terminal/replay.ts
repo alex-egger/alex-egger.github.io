@@ -2,7 +2,7 @@
 // with it is here. A pause longer than a breath is hurried along. Before the first key the session
 // is only starting up, so all but a moment of it is applied at once. Where a call waited for an
 // answer, the replay waits too, and the answer is yours to give.
-import type { Cast, CastEvent } from './cast.js';
+import type { Cast } from './cast.js';
 
 export type ReplayState = 'idle' | 'playing' | 'waiting' | 'paused' | 'ended';
 

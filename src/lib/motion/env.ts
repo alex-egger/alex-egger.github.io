@@ -3,7 +3,9 @@
 // browser, so there is nothing to ask while the page is being built.
 
 export function prefersReducedMotion(): boolean {
-	return typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+	return (
+		typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+	);
 }
 
 export function savesData(): boolean {

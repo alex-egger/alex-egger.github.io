@@ -1,0 +1,119 @@
+@layer components {
+	/*
+	 * The plate behind the hero: a square survey plate stood in the top right corner, so that its
+	 * subject is never cropped however narrow the window is. It is masked away from the left and
+	 * the bottom, where the words and the terminal are, and it is a picture rather than a
+	 * statement, so it is hidden from assistive technology and takes no pointer.
+	 */
+	.plate {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: min(46rem, 96vw);
+		aspect-ratio: 1;
+		pointer-events: none;
+		/*
+		 * Strong in the corner and behind the tail of the headline, the way a photograph sits behind
+		 * type, and gone by the time it reaches the paragraph and the screen.
+		 */
+		mask-image: radial-gradient(140% 120% at 100% 0%, #000 0%, #000 55%, transparent 92%);
+	}
+	.plate svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+	}
+
+	/*
+	 * The contours. The innermost rings are the brightest, since that is where the eye goes, and
+	 * every fourth one is drawn heavier the way a survey indexes its levels. A stroke that does
+	 * not scale keeps every line a single device pixel whatever size the plate is drawn at.
+	 */
+	.plate .rings path {
+		fill: none;
+		stroke: var(--color-paper);
+		stroke-width: 1;
+		stroke-opacity: calc(0.34 - var(--depth) * 0.18);
+		vector-effect: non-scaling-stroke;
+	}
+	.plate .rings path.index {
+		stroke-opacity: calc(0.66 - var(--depth) * 0.28);
+	}
+
+	/* The principal point's cross, and the rulers along the plate's two free edges. */
+	.plate .cross,
+	.plate .ticks {
+		fill: none;
+		stroke: var(--color-paper);
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+	}
+	.plate .cross {
+		stroke-opacity: 0.24;
+		stroke-dasharray: 2 7;
+	}
+	.plate .ticks {
+		stroke-opacity: 0.5;
+	}
+
+	/*
+	 * The fix: where the survey says the subject stands. It is the one thing on the plate that is
+	 * state, so it takes the colour, and it is the only thing on the plate that is not a line.
+	 */
+	.plate .fix {
+		fill: var(--color-accent);
+	}
+	.plate .fix-ring {
+		fill: none;
+		stroke: var(--color-accent);
+		stroke-width: 1;
+		stroke-opacity: 0.65;
+		vector-effect: non-scaling-stroke;
+	}
+	/*
+	 * Where the plate's centre falls depends on the window: on a narrow one it lands inside the
+	 * headline, and a mark on the type is a mistake rather than a detail. The linework stays and
+	 * the mark waits for room.
+	 */
+	.plate .fix,
+	.plate .fix-ring {
+		display: none;
+	}
+	@media (min-width: 40rem) {
+		.plate .fix,
+		.plate .fix-ring {
+			display: block;
+		}
+	}
+
+	/*
+	 * The sweep: a wedge of the state colour turning once around the fix. It is a gradient on a
+	 * layer of its own, so turning it is the compositor's work and never a repaint, and it is
+	 * gone for a visitor who has asked for less movement.
+	 */
+	.plate .sweep {
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: conic-gradient(
+			from 0deg at 50% 50%,
+			transparent 0deg,
+			transparent 280deg,
+			color-mix(in oklab, var(--color-accent) 34%, transparent) 360deg
+		);
+		mask-image: radial-gradient(closest-side, #000 26%, transparent 90%);
+		animation: plate-sweep 26s linear infinite;
+		will-change: transform;
+	}
+	@keyframes plate-sweep {
+		to {
+			transform: rotate(360deg);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.plate .sweep {
+			display: none;
+		}
+	}
+}

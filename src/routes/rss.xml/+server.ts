@@ -1,4 +1,4 @@
-import Writeup, { metadata as plansmart } from '../../content/plansmart.md';
+import { metadata as plansmart } from '../../content/plansmart.md';
 import { notes, type Piece } from '#lib/notes.js';
 import { site } from '#lib/site.js';
 

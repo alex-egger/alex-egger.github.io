@@ -1,0 +1,51 @@
+@layer components {
+	/*
+	 * One band of the page turns over to a sheet, the way a spec sheet prints its middle pages:
+	 * the same words, the same rules, the same signal, printed rather than lit. Nothing inside
+	 * has to know. The band swaps what the page's own tokens mean, and every component that
+	 * reads them follows. The signal is the one thing that has to change, since lime on paper is
+	 * a stain, so it takes the sheet's own, a long way down the same hue.
+	 */
+	.paper {
+		--color-paper: var(--color-sheet-type);
+		--color-ink: var(--color-sheet);
+		--color-void: var(--color-sheet);
+		--color-line: var(--color-sheet-line);
+		--color-line-dark: var(--color-sheet-line);
+		--color-muted: var(--color-sheet-muted);
+		--color-muted-dark: var(--color-sheet-strong);
+		--rule: var(--color-sheet-line);
+		--muted: var(--color-sheet-muted);
+		--strong: var(--color-sheet-type);
+		--color-accent: var(--color-sheet-signal);
+		--color-accent-wash: color-mix(in oklab, var(--color-sheet-signal) 12%, transparent);
+		--color-accent-glow: color-mix(in oklab, var(--color-sheet-signal) 28%, transparent);
+
+		position: relative;
+		padding-block: 1.5rem;
+		background: var(--color-sheet);
+		color: var(--color-sheet-type);
+	}
+
+	/*
+	 * The frame carries on through the band, in the band's own rule. The page's own hairlines sit
+	 * behind it, and a sheet with no frame would read as a hole in the page rather than as a page
+	 * of its own.
+	 */
+	.paper::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		margin-inline: auto;
+		width: min(100% - 2 * var(--frame-inset), var(--page-max));
+		border-inline: 1px solid var(--rule);
+		pointer-events: none;
+	}
+
+	/* Selected text is the page turned over, and on a sheet it turns over the other way. */
+	.paper::selection,
+	.paper ::selection {
+		background: var(--color-sheet-type);
+		color: var(--color-sheet);
+	}
+}

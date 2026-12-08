@@ -51,7 +51,10 @@ export function decode(headline: HTMLElement | null): () => void {
 				cell.className = 'c';
 				cell.style.width = `${width}px`;
 				cell.textContent = glyph;
-				cell.dataset.glyphs = noise.filter(([w]) => w <= width * 1.1).map(([, g]) => g).join('');
+				cell.dataset.glyphs = noise
+					.filter(([w]) => w <= width * 1.1)
+					.map(([, g]) => g)
+					.join('');
 				cells.push(cell);
 				final.push(glyph);
 				word.append(cell);

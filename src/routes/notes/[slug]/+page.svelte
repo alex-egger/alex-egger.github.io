@@ -1,4 +1,5 @@
 <script lang="ts">
+	import PageBand from '#lib/components/ui/PageBand.svelte';
 	import { formatDate } from '#lib/notes.js';
 	import { site } from '#lib/site.js';
 	import type { PageProps } from './$types';
@@ -14,14 +15,8 @@
 	<meta property="og:description" content={data.note.description} />
 </svelte:head>
 
-<header class="band grain">
-	<div class="wrap py-12 sm:py-20" data-in-children>
-		<p class="tag">
-			Note · <time datetime={data.note.date}>{formatDate(data.note.date)}</time>
-		</p>
-		<h1 class="display-md mt-4 max-w-4xl">{data.note.title}</h1>
-	</div>
-</header>
+<PageBand label={`Note · ${formatDate(data.note.date)}`} title={data.note.title} />
+
 <article class="wrap pb-16">
 	<div class="prose py-10 sm:py-14">
 		<Content />

@@ -43,10 +43,12 @@ export function countUp(root: ParentNode): Cleanup {
 		handle = requestAnimationFrame(tick);
 		frames.add(handle);
 		// If the frames stop coming, a tab left in the background, the figure is still the right one.
-		timers.add(window.setTimeout(() => {
-			over = true;
-			finish(el);
-		}, 1800));
+		timers.add(
+			window.setTimeout(() => {
+				over = true;
+				finish(el);
+			}, 1800)
+		);
 	};
 
 	for (const el of root.querySelectorAll<HTMLElement>('[data-count]')) {

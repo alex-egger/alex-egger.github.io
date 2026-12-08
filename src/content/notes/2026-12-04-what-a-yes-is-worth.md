@@ -25,7 +25,7 @@ The other order has a worse failure. A tool that cannot be approved is a tool th
 which is annoying. A tool that cannot be refused is a tool that deletes the wrong directory because
 the model misread a path.
 
-## What a yes is worth
+## What one yes covers
 
 Before building the prompt, one question needed an answer: when you say yes, what have you said yes
 to?

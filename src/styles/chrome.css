@@ -1,0 +1,363 @@
+@layer components {
+	/* The page column. */
+	.wrap {
+		margin-inline: auto;
+		width: 100%;
+		max-width: var(--page-max);
+		padding-inline: var(--page-pad);
+	}
+
+	/*
+	 * The chrome. Every page opens in the terminal: a sticky bar in ink, over whatever scrolls
+	 * beneath it. On a reading page it is solid, so that it and the title band are one surface;
+	 * the dark home makes it glass. A hairline in the state colour tracks how far down the page is.
+	 */
+	.site {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		/* What a rule, a secondary colour and the text colour mean on this page. */
+		--rule: var(--color-line-dark);
+		--muted: var(--color-muted-dark);
+		--strong: var(--color-paper);
+		/* The nav over it: ink, mostly opaque, so that what scrolls under is only a blur. */
+		--glass: color-mix(in oklab, var(--color-ink) 86%, transparent);
+		/*
+		 * How far in from the edge of the window the frame stands. On a phone it is drawn in a
+		 * little, since the edge of the glass is not a margin; from 40rem it sits on the edge of
+		 * the text column itself.
+		 */
+		--frame-inset: 0.5rem;
+		background: var(--color-ink);
+		color: var(--color-paper);
+	}
+	@media (min-width: 40rem) {
+		.site {
+			--frame-inset: 0rem;
+		}
+	}
+	/*
+	 * The frame: two hairlines down the page at the edges of the text column, the way a spec
+	 * sheet is ruled. They stand on the column's own edge, so the words are always the same
+	 * distance inside them: on a phone twelve pixels, on a desktop the column's padding. They sit
+	 * behind everything, so a screen wider than the column simply breaks out of them.
+	 */
+	.site::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		margin-inline: auto;
+		width: min(100% - 2 * var(--frame-inset), var(--page-max));
+		border-inline: 1px solid var(--rule);
+		pointer-events: none;
+	}
+
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
+		color: var(--color-paper);
+		background: var(--color-ink);
+		border-bottom: 1px solid var(--color-line-dark);
+	}
+	/* The page you are on is the one link in the nav at full white, with its rule in the state colour. */
+	.site-header a[aria-current='page'] {
+		color: var(--color-paper);
+		text-decoration-color: var(--color-accent);
+	}
+	.progress {
+		position: absolute;
+		inset: auto 0 0 0;
+		height: 1px;
+		background: var(--color-accent);
+		box-shadow: 0 0 0.5rem var(--color-accent-glow);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+	}
+	@supports (animation-timeline: scroll()) {
+		/* The bar has no edge of its own until something scrolls under it. */
+		.site-header {
+			border-bottom-color: transparent;
+			animation-name: rule-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+			animation-range: 0 3rem;
+		}
+		.progress {
+			animation-name: progress;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+		}
+		/*
+		 * At the very top of the page the bar isn't there at all: it condenses out of the page
+		 * as it starts to move, and is glass from then on.
+		 */
+		.site-header {
+			background-color: transparent;
+			-webkit-backdrop-filter: blur(14px);
+			backdrop-filter: blur(14px);
+			animation-name: glass-in;
+		}
+	}
+	@keyframes rule-in {
+		to {
+			border-bottom-color: var(--color-line-dark);
+		}
+	}
+	@keyframes glass-in {
+		to {
+			background-color: var(--glass);
+			border-bottom-color: var(--color-line-dark);
+		}
+	}
+	@keyframes progress {
+		to {
+			transform: scaleX(1);
+		}
+	}
+	/* Browsers without a scroll timeline keep the glass for the whole scroll. */
+	@supports not (animation-timeline: scroll()) {
+		.site-header {
+			background-color: var(--glass);
+			-webkit-backdrop-filter: blur(14px);
+			backdrop-filter: blur(14px);
+		}
+	}
+
+	/*
+	 * A reading page opens with its title in a band. The whole site is one black surface now,
+	 * so the band is only the rule under it: the title is the first thing on the page, and the
+	 * hairline says where the page proper begins. A little light is laid over the top of it, so
+	 * that it reads as a surface and not as a gap.
+	 */
+	.band {
+		position: relative;
+		border-bottom: 1px solid var(--rule);
+		background: linear-gradient(
+			180deg,
+			color-mix(in oklab, var(--color-paper) 3.5%, transparent) 0%,
+			transparent 100%
+		);
+	}
+
+	/* A faint film grain on the dark surfaces. */
+	.grain::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+
+	.site-footer {
+		border-top: 1px solid var(--rule);
+		color: var(--muted);
+	}
+
+	/* Where the home page opens, and where the screen stands. Its light is clipped at the edges. */
+	.hero {
+		position: relative;
+		overflow-x: clip;
+	}
+
+	/*
+	 * The readout: which section is on the page, and how far down it is, running up the left edge
+	 * the way the TUI keeps its status deck. Only the script can keep it true, and only a wide
+	 * window has room for it at the edge.
+	 */
+	.readout {
+		position: fixed;
+		left: 1.25rem;
+		top: 50%;
+		z-index: 40;
+		display: none;
+		translate: 0 -50%;
+		writing-mode: vertical-rl;
+		rotate: 180deg;
+		color: var(--color-muted-dark);
+		pointer-events: none;
+	}
+	.readout .label {
+		font-size: 0.6875rem;
+	}
+	/* How far down the page: the one figure on the page that is state, so it takes the colour. */
+	.readout .label.text-accent {
+		color: var(--color-accent);
+	}
+	/* Over a sheet the readout is printed rather than lit, so it takes the sheet's own greys. */
+	.readout[data-over-sheet] {
+		color: var(--color-sheet-strong);
+	}
+	.readout[data-over-sheet] .label.text-accent {
+		color: var(--color-sheet-signal);
+	}
+	@media (min-width: 80rem) {
+		.motion .readout {
+			display: block;
+		}
+	}
+
+	/* One section of a page: the label grid the résumé and the home page are built from. */
+	.row {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.75rem 2rem;
+		padding-block: 2rem;
+		border-top: 1px solid var(--rule);
+	}
+	.row-roomy {
+		padding-block: 3.5rem;
+	}
+	@media (min-width: 40rem) {
+		.row {
+			grid-template-columns: 9.5rem 1fr;
+		}
+		.row-roomy {
+			padding-block: 5rem;
+		}
+		/*
+		 * A wide section keeps one column at every width: its label stands above the content, and
+		 * the content has the whole measure. Prose keeps its own limit, so only the room around it
+		 * grows.
+		 */
+		.row-wide {
+			grid-template-columns: 1fr;
+			gap: 1.75rem 2rem;
+		}
+	}
+	@media (min-width: 48rem) {
+		.row {
+			grid-template-columns: 11rem 1fr;
+		}
+	}
+	.row-label {
+		padding-top: 0.1875rem;
+		color: var(--muted);
+		/*
+		 * A label is a name, and a name that breaks across two lines reads as two things. The
+		 * column is sized for the longest of them and the label may run on into the gap beside it,
+		 * which is empty, rather than wrap.
+		 */
+		white-space: nowrap;
+	}
+	/* The section's number is the one white thing inside the brackets. */
+	.row-index {
+		margin-inline-end: 0.9em;
+		color: var(--color-paper);
+		transition: color 0.4s var(--ease-out);
+	}
+	/*
+	 * The section that is on the page takes the state colour, as the readout at the edge does.
+	 * Only one is ever current, and it changes as the page is read rather than all at once.
+	 */
+	.row[data-current] .row-index {
+		color: var(--color-accent);
+	}
+
+	/* A list of links with a date or a label on the left. */
+	.item-list > * + * {
+		border-top: 1px solid var(--rule);
+	}
+	.item {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.15rem 1.5rem;
+		padding-block: 0.9rem;
+		transition: border-color 0.3s var(--ease-out);
+	}
+	/*
+	 * The row the pointer is on takes a wash of the state colour, drawn across from the left,
+	 * and the rule above it takes the colour itself. Nothing else on the page moves for a hover.
+	 */
+	.item::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(
+			90deg,
+			var(--color-accent-wash) 0%,
+			color-mix(in oklab, var(--color-accent) 4%, transparent) 45%,
+			transparent 75%
+		);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform 0.5s var(--ease-out);
+	}
+	.item:hover::after,
+	.item:focus-within::after {
+		transform: scaleX(1);
+	}
+	.item:hover,
+	.item:focus-within {
+		border-top-color: var(--color-accent);
+	}
+	@media (min-width: 40rem) {
+		.item {
+			grid-template-columns: 9rem 1fr;
+		}
+	}
+
+	/* One job or project on the résumé. */
+	.entry + .entry {
+		margin-block-start: 2.25rem;
+	}
+	.entry-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1.5rem;
+	}
+	.entry-title {
+		font-size: 1.0625rem;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+	.entry-title .org {
+		margin-inline-start: 0.35em;
+		font-weight: 400;
+		color: var(--muted);
+	}
+	.entry-when {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.04em;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+	.entry-stack {
+		margin-block-start: 0.75rem;
+		font-size: 0.875rem;
+		color: var(--muted);
+	}
+	/* Bullets inside an entry sit closer together than prose paragraphs. */
+	.entry .prose > * + * {
+		margin-block-start: 0.4em;
+	}
+
+	/*
+	 * A thumb needs more room than a pointer does. Where the pointer is coarse, the links in the
+	 * chrome and in the small mono lists grow a hit area to forty-four pixels. The words do not
+	 * move: only the area that answers the touch does. A link inside a sentence is left alone,
+	 * since it is already as tall as the line it sits in.
+	 */
+	@media (pointer: coarse) {
+		.site-header a,
+		.site-header button,
+		.site-footer a,
+		ul.label a,
+		ul.label button {
+			display: inline-flex;
+			align-items: center;
+			min-height: 2.75rem;
+		}
+	}
+}

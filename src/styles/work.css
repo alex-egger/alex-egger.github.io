@@ -1,0 +1,317 @@
+@layer components {
+	/*
+	 * Selected work: entries in the résumé's shape, each with a screen or a strip under its words.
+	 * What a screen has to show beside it sits under the screen.
+	 */
+	.work {
+		display: grid;
+		gap: 4rem;
+	}
+	.work .entry-title {
+		font-size: 1.25rem;
+	}
+	.work .terminal {
+		margin-block-start: 1.5rem;
+	}
+
+	/*
+	 * A picture that resolves out of noise, with its words beside it. The stage keeps the picture's
+	 * shape while the image is replaced by the canvas that draws it.
+	 */
+	.denoise {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.25rem 1.5rem;
+		margin-block-start: 1.5rem;
+	}
+	.denoise-stage {
+		flex: none;
+		width: 10rem;
+		aspect-ratio: var(--aspect, 1);
+		overflow: hidden;
+		border: 1px solid var(--color-line-dark);
+	}
+	.denoise-stage :is(img, canvas) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+	.denoise figcaption {
+		flex: 1 1 14rem;
+		max-width: 52ch;
+		font-size: 1rem;
+		color: var(--color-muted-dark);
+	}
+	.denoise figcaption .link {
+		color: var(--color-paper);
+		font-size: 0.875rem;
+	}
+
+	/* A few figures, each on its own rule. */
+	.specs {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem;
+		list-style: none;
+		padding: 0;
+	}
+	.stat {
+		position: relative;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--rule);
+		transition: border-color 0.3s var(--ease-out);
+	}
+	.stat-value {
+		font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem);
+		font-weight: 500;
+		line-height: 1.05;
+		letter-spacing: -0.03em;
+		font-variant-numeric: tabular-nums;
+	}
+	/* A figure is content, so it stays white; its rule is the thing that answers the pointer. */
+	.stat:hover {
+		border-top-color: var(--color-accent);
+	}
+	@media (min-width: 48rem) {
+		.specs {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+
+	/*
+	 * The pipeline: seven steps along a rule, a mark at each. A mark is lit once its step has come
+	 * up; with the script the strip starts dark and lights in sequence as it arrives.
+	 */
+	.pipeline {
+		display: grid;
+		grid-template-columns: 1fr;
+		list-style: none;
+		padding: 0;
+	}
+	.pipeline .label {
+		font-size: 0.6875rem;
+	}
+	.pipeline li {
+		position: relative;
+		padding-block: 0.5rem;
+		padding-inline-start: 1.25rem;
+		border-left: 1px solid var(--rule);
+	}
+	.pipeline li::before {
+		content: '';
+		position: absolute;
+		left: -4px;
+		top: 1.1rem;
+		width: 7px;
+		height: 7px;
+		background: var(--color-accent);
+		box-shadow: 0 0 0.75rem var(--color-accent-glow);
+	}
+	.js .pipeline:not(.in) li::before {
+		background: var(--color-void);
+		box-shadow: none;
+		outline: 1px solid var(--color-muted-dark);
+	}
+	.js .pipeline.in li::before {
+		animation: light 0.5s var(--ease-out) both;
+		animation-delay: calc(var(--i) * 140ms + 0.3s);
+	}
+	@keyframes light {
+		from {
+			background: var(--color-void);
+			box-shadow: none;
+			outline: 1px solid var(--color-muted-dark);
+		}
+	}
+	/*
+	 * Across the page only where the seven steps get a word or two each: the strip sits beside the
+	 * row's label, so it has less than the window to itself.
+	 */
+	@media (min-width: 64rem) {
+		.pipeline {
+			grid-template-columns: repeat(7, 1fr);
+		}
+		/*
+		 * Across the page one name is long enough to break at its own hyphen, and a note that
+		 * starts a line lower than its neighbours makes the strip read as ragged. Every name is
+		 * given two lines' worth of box, so the notes under them start together whatever the
+		 * name's length, as the diagram does for the same reason.
+		 */
+		.pipeline .label {
+			min-height: 2.0625rem;
+		}
+		.pipeline li {
+			padding: 1rem 0.75rem 0 0;
+			border-left: 0;
+			border-top: 1px solid var(--rule);
+		}
+		.pipeline li::before {
+			left: 0;
+			top: -4px;
+		}
+	}
+
+	/*
+	 * The diagram: a write-up's pipeline in full, where the home page's strip is the teaser. Seven
+	 * stages in order, a mark at each and a note under it, the same marks as the strip's. It is
+	 * text all the way down: the list is the text alternative, and the rule, the marks and the
+	 * arrowheads only show which way it runs. Down a rule on a phone, along one on a wider page.
+	 */
+	.diagram {
+		/* The page's hairline is too faint to carry a flow, so the diagram draws its own. */
+		--line: color-mix(in oklab, var(--color-paper) 22%, var(--color-ink));
+		grid-column: 1 / -1;
+		/* A little more room than a paragraph gets, so the rule reads as the top of a figure. */
+		margin-block-start: 1.5em;
+	}
+	/*
+	 * Not the prose's list: no markers, no indent, no gap between stages. It comes after the prose's
+	 * rules on purpose, since they weigh the same and the later one wins.
+	 */
+	.diagram ol {
+		display: grid;
+		grid-template-columns: 1fr;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.diagram li {
+		position: relative;
+		padding: 0.5rem 0 0.875rem 1.25rem;
+		border-left: 1px solid var(--line);
+	}
+	.diagram li + li {
+		margin-block-start: 0;
+	}
+	/* A stage's name, a size up from the strip's: here it is the point, not a teaser. */
+	.diagram li .label {
+		font-size: 0.75rem;
+		letter-spacing: 0.1em;
+	}
+	/*
+	 * Where the stages stand side by side, the longest name wraps and the shortest does not, which
+	 * would leave one note a line lower than its neighbours. Every name is given two lines' worth
+	 * of box, so the notes under them start together whatever the name's length.
+	 */
+	@media (min-width: 40rem) {
+		.diagram li .label {
+			min-height: 2.25rem;
+		}
+	}
+	.diagram .note {
+		margin-block-start: 0.3rem;
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		color: var(--muted);
+		text-wrap: balance;
+	}
+	/* The tiers: how many of the forty-nine analyses run, each a number beside its share of a rule. */
+	.diagram .tiers {
+		display: grid;
+		gap: 0.3rem;
+		max-width: 13rem;
+		margin-block-start: 0.5rem;
+	}
+	.diagram .tier {
+		display: grid;
+		grid-template-columns: 1.375rem 1fr;
+		align-items: center;
+		column-gap: 0.5rem;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		letter-spacing: 0.04em;
+		color: var(--muted);
+	}
+	.diagram .tier i {
+		display: block;
+		height: 3px;
+		background: linear-gradient(
+			to right,
+			var(--color-paper) calc(var(--n) / 49 * 100%),
+			color-mix(in oklab, var(--color-paper) 16%, transparent) 0
+		);
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+	/* A mark on the rule, level with its stage's name. */
+	.diagram li::before {
+		content: '';
+		position: absolute;
+		left: -4px;
+		top: 0.8125rem;
+		width: 7px;
+		height: 7px;
+		background: var(--color-accent);
+		box-shadow: 0 0 0.75rem var(--color-accent-glow);
+		print-color-adjust: exact;
+		-webkit-print-color-adjust: exact;
+	}
+	/* Where one stage runs into the next. */
+	.diagram li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		left: -3.5px;
+		bottom: 0;
+		width: 6px;
+		height: 6px;
+		border-left: 1px solid var(--muted);
+		border-bottom: 1px solid var(--muted);
+		transform: rotate(-45deg);
+	}
+	/* With the script the marks start dark, and light in sequence as the diagram arrives. */
+	.js .diagram:not(.in) li::before {
+		background: var(--color-void);
+		box-shadow: none;
+		outline: 1px solid var(--color-muted-dark);
+	}
+	.js .diagram.in li::before {
+		animation: light 0.5s var(--ease-out) both;
+		animation-delay: calc(var(--i) * 140ms + 0.3s);
+	}
+	@media (min-width: 40rem) {
+		/* Four stages to a row: the flow reads along the first row, then along the second. */
+		.diagram ol {
+			grid-template-columns: repeat(4, 1fr);
+			row-gap: 1.5rem;
+		}
+		.diagram li {
+			padding: 1.25rem 1rem 0 0;
+			border-left: 0;
+			border-top: 1px solid var(--line);
+		}
+		.diagram li::before {
+			left: 0;
+			top: -4px;
+		}
+		.diagram li:not(:last-child)::after {
+			left: auto;
+			right: 1.1rem;
+			top: -3.5px;
+			bottom: auto;
+			width: 7px;
+			height: 7px;
+			border: 0;
+			border-top: 1px solid var(--muted);
+			border-right: 1px solid var(--muted);
+			transform: rotate(45deg);
+		}
+		.diagram li:nth-child(4)::after {
+			display: none;
+		}
+	}
+	@media (min-width: 56rem) {
+		/* All seven fit on one rule. */
+		.diagram ol {
+			grid-template-columns: repeat(7, 1fr);
+			row-gap: 0;
+		}
+		.diagram li:nth-child(4)::after {
+			display: block;
+		}
+	}
+	.diagram figcaption {
+		margin-block-start: 1.125rem;
+		color: var(--muted);
+	}
+}

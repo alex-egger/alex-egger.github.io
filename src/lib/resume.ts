@@ -1,4 +1,4 @@
-// The résumé, in the words of the one-page PDF (resume-v9.tex, December 2026), so that the page
+// The résumé, in the words of the one-page PDF (docs/resume-v9.tex, December 2026), so that the
 // and the PDF never disagree. The home page shows the short form of the same entries: the years
 // in place of the months, and one line in place of the bullets.
 import { refinery, unsafeBlocks } from './refinery.js';
@@ -62,7 +62,7 @@ export const roles: Role[] = [
 		years: '2025',
 		line: 'OCR and validation pipelines that took a logistics client’s payment cycle from five days to same-day.',
 		bullets: [
-			"Built OCR extraction and rule-based validation pipelines, cutting a logistics client’s payment cycle from <strong>5 days to same-day</strong>.",
+			'Built OCR extraction and rule-based validation pipelines, cutting a logistics client’s payment cycle from <strong>5 days to same-day</strong>.',
 			'Instrumented multi-agent outputs with structured validation, retry logic, and an eval harness run on every prompt or model change.'
 		]
 	},
@@ -143,7 +143,8 @@ export const skills: Skill[] = [
 	},
 	{
 		name: 'Tooling',
-		items: 'Docker, Caddy, GitHub Actions, Linux, uv, ruff, Cargo, pytest, Playwright; SvelteKit, TypeScript',
+		items:
+			'Docker, Caddy, GitHub Actions, Linux, uv, ruff, Cargo, pytest, Playwright; SvelteKit, TypeScript',
 		short: 'Docker, Caddy, GitHub Actions, Linux, Cargo, pytest, Playwright; SvelteKit, TypeScript'
 	}
 ];

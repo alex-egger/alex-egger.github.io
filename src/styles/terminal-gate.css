@@ -1,0 +1,85 @@
+@layer components {
+	/*
+	 * A call that waits is the one moment on the page that is asking for the visitor, so it is the
+	 * one moment that takes the state colour outright.
+	 */
+	.gate {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		margin-block-start: 0.75rem;
+		padding: 0.5rem 0.75rem;
+		font-size: 0.9375rem;
+		border: 1px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+		border-radius: 3px;
+		animation: gate-in 0.4s var(--ease-out) both;
+	}
+	/*
+	 * Where the screen is large, the call waits over the foot of it, as it does in the TUI, and
+	 * nothing under the screen moves when it asks or is answered. On a phone the screen is a
+	 * thumbnail, and the call waits under it.
+	 */
+	.stage {
+		position: relative;
+	}
+	@media (min-width: 48rem) {
+		.gate {
+			position: absolute;
+			left: 50%;
+			/* The bezel's notch, and a little more, up from the foot of the column. */
+			bottom: 0.875rem;
+			transform: translateX(-50%);
+			width: min(calc(100% - 2.5rem), 64rem);
+			margin: 0;
+			background: color-mix(in oklab, var(--color-ink) 88%, transparent);
+			backdrop-filter: blur(0.5rem);
+		}
+	}
+	.gate p {
+		flex: 1 1 12rem;
+	}
+	.gate-dot {
+		flex: none;
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--color-accent);
+		box-shadow: 0 0 0.75rem var(--color-accent-glow);
+		animation: pulse 1.2s ease-in-out infinite;
+	}
+	.key {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45em;
+		padding: 0.3rem 0.6rem;
+		color: var(--color-paper);
+		border: 1px solid var(--color-line-dark);
+		border-radius: 3px;
+		transition:
+			color 0.2s var(--ease-out),
+			border-color 0.2s var(--ease-out);
+	}
+	.key:hover {
+		color: var(--color-accent);
+		border-color: var(--color-accent);
+	}
+	@keyframes gate-in {
+		from {
+			opacity: 0;
+			translate: 0 0.5rem;
+		}
+	}
+	@keyframes pulse {
+		50% {
+			opacity: 0.25;
+		}
+	}
+
+	/* On a touch screen the answer grows to a size a thumb can hit. */
+	@media (pointer: coarse) {
+		.key {
+			min-height: 2.75rem;
+		}
+	}
+}

@@ -1,0 +1,99 @@
+/*
+ * Paper is white. The palette turns over for it, so every rule that took a colour from a token
+ * prints as black on white without knowing what it was on screen. The state colour goes with
+ * them: on paper nothing is waiting on anyone.
+ */
+@media print {
+	:root {
+		--color-paper: #000;
+		--color-ink: #fff;
+		--color-void: #fff;
+		--color-accent: #000;
+		--color-accent-wash: transparent;
+		--color-accent-glow: transparent;
+		--color-surface: #fff;
+		--color-surface-hi: #fff;
+		--color-line: #ccc;
+		--color-line-dark: #bbb;
+		--color-muted: #444;
+		--color-muted-dark: #444;
+	}
+	html {
+		background: #fff;
+		font-size: 11pt;
+	}
+	.site::before {
+		display: none;
+	}
+	.screen {
+		background: none;
+		box-shadow: none;
+	}
+	.site-header,
+	.site-footer,
+	.no-print,
+	.grain::after,
+	.hero-field {
+		display: none !important;
+	}
+	/* Whatever the script had hold of, paper gets all of it. */
+	.js [data-in],
+	.js [data-in-children] > *,
+	.js [data-decode],
+	.js .screen-col {
+		opacity: 1 !important;
+		translate: none !important;
+		visibility: visible !important;
+		animation: none !important;
+	}
+	.js [data-draw]::before,
+	.readout {
+		display: none;
+	}
+	.js [data-draw] {
+		border-top-color: var(--rule);
+	}
+	.js .pipeline:not(.in) li::before {
+		background: var(--color-accent);
+		outline: 0;
+		box-shadow: none;
+	}
+	/* On paper the diagram is whole, lit, and on one page: one row, as on a wide screen. */
+	.diagram ol {
+		grid-template-columns: repeat(7, 1fr);
+		row-gap: 0;
+	}
+	.diagram li:nth-child(4)::after {
+		display: block;
+	}
+	.js .diagram li::before {
+		background: var(--color-accent);
+		outline: 0;
+		box-shadow: none;
+		animation: none;
+	}
+	.diagram {
+		break-inside: avoid;
+	}
+	/* The band is only colour on a screen; on paper it is just the résumé's header. */
+	.band {
+		background: none;
+		color: inherit;
+	}
+	.band :is(.label, .text-muted-dark) {
+		color: inherit;
+	}
+	.entry + .entry {
+		margin-block-start: 1.25rem;
+	}
+	.row {
+		grid-template-columns: 5rem 1fr;
+		padding-block: 0.75rem;
+	}
+	.row-index {
+		display: none;
+	}
+	a {
+		color: inherit;
+	}
+}

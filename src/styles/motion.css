@@ -1,0 +1,227 @@
+@layer components {
+	/*
+	 * Motion. None of it applies without the js class, which one line in the head sets before the
+	 * first paint, so a page with no script arrives whole. What is on screen at the start waits
+	 * for the type and comes in together; the rest comes in as it is scrolled to. If the script
+	 * never shows up, the page shows itself again after three seconds all the same.
+	 */
+	.js [data-in],
+	.js [data-in-children] > * {
+		opacity: 0;
+		translate: 0 1.25rem;
+		transition:
+			opacity 0.8s var(--ease-out),
+			translate 0.8s var(--ease-out);
+		transition-delay: calc(min(var(--i, 0), 6) * 90ms);
+		animation: show 0s 3s forwards;
+	}
+	.js [data-in].in,
+	.js [data-in-children] > .in {
+		opacity: 1;
+		translate: 0;
+	}
+	.motion [data-in],
+	.motion [data-in-children] > * {
+		animation: none;
+	}
+	@keyframes show {
+		to {
+			opacity: 1;
+			translate: 0;
+			visibility: visible;
+		}
+	}
+
+	/*
+	 * A rule that draws itself as its section comes in. Where the browser can tie an animation to
+	 * the scroll, the rule is drawn by the scroll itself rather than played once: it is as far
+	 * across as the section is far into the window, so it moves with the reader and can be turned
+	 * back by scrolling up. Without that, it is drawn once as the section arrives.
+	 */
+	.js [data-draw] {
+		position: relative;
+		border-top-color: transparent;
+	}
+	.js [data-draw]::before {
+		content: '';
+		position: absolute;
+		inset: 0 0 auto 0;
+		height: 1px;
+		background: var(--rule);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform 1.4s var(--ease-out) 0.15s;
+	}
+	.js [data-draw].in::before {
+		transform: none;
+	}
+	@supports (animation-timeline: view()) {
+		.js [data-draw]::before {
+			transition: none;
+			animation: draw linear both;
+			animation-timeline: view();
+			animation-range: entry 0% cover 26%;
+		}
+	}
+	@keyframes draw {
+		from {
+			transform: scaleX(0);
+		}
+		to {
+			transform: scaleX(1);
+		}
+	}
+
+	/*
+	 * The headline is held until the script has its type, then resolves out of noise. Each
+	 * character sits in a cell as wide as itself, so the line never moves while it resolves.
+	 */
+	.js [data-decode] {
+		visibility: hidden;
+		animation: show 0s 2s forwards;
+	}
+	.js [data-decode].ready {
+		visibility: visible;
+		animation: none;
+	}
+	[data-decode] .w {
+		white-space: nowrap;
+	}
+	[data-decode] .c {
+		display: inline-block;
+		color: var(--color-muted-dark);
+	}
+	/* A letter lands in the state colour, then settles into the line. */
+	[data-decode] .c.on {
+		color: inherit;
+		animation: land 0.7s var(--ease-out) both;
+	}
+	@keyframes land {
+		from {
+			color: var(--color-accent);
+		}
+	}
+
+	/* The screen settles into place as it comes into view. */
+	@supports (animation-timeline: view()) {
+		.js .screen-col {
+			animation: settle both linear;
+			animation-timeline: view();
+			animation-range: entry 0% cover 30%;
+		}
+	}
+	@keyframes settle {
+		from {
+			opacity: 0.7;
+			translate: 0 1.5rem;
+		}
+	}
+
+	/*
+	 * The marks along the pipeline light in sequence. Where the scroll can drive an animation, each
+	 * mark's moment is a little further along the range than the last, so the strip lights as the
+	 * reader moves through it rather than all at once when it arrives.
+	 */
+	@supports (animation-timeline: view()) {
+		.js .pipeline.in li::before,
+		.js .diagram.in li::before {
+			animation: light linear both;
+			animation-timeline: view();
+			animation-range: entry calc(var(--i) * 7%) cover calc(26% + var(--i) * 7%);
+			animation-delay: 0s;
+		}
+	}
+}
+
+/*
+ * One page gives way to the next. The header keeps its place, so the navigation does not appear to
+ * move under the pointer; the rest lifts away and the new page settles in. The title of a reading
+ * page is named, so that it is carried across rather than faded: it is the one thing that is the
+ * same kind of thing on both sides of the move.
+ */
+.site-header {
+	view-transition-name: site-header;
+}
+.band h1 {
+	view-transition-name: page-title;
+}
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-group(site-header) {
+		animation: none;
+	}
+	::view-transition-old(root) {
+		animation: 0.2s cubic-bezier(0.4, 0, 1, 1) both vt-out;
+	}
+	::view-transition-new(root) {
+		animation: 0.5s var(--ease-out) both vt-in;
+	}
+	::view-transition-old(page-title),
+	::view-transition-new(page-title) {
+		/* The title changes its words, so it is a cross-fade and nothing more. */
+		height: 100%;
+		overflow: clip;
+	}
+}
+@keyframes vt-out {
+	to {
+		opacity: 0;
+		translate: 0 -0.75rem;
+	}
+}
+@keyframes vt-in {
+	from {
+		opacity: 0;
+		translate: 0 1rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-header,
+	.progress,
+	.js [data-in],
+	.js [data-in-children] > *,
+	.js [data-decode],
+	.js .screen-col,
+	.gate,
+	.keys kbd {
+		animation: none;
+	}
+	.js .palette[data-in]:not(.in) {
+		opacity: 1;
+		translate: -50% 0;
+	}
+	.site-header {
+		border-bottom-color: var(--color-line-dark);
+		background-color: var(--glass);
+	}
+	/* Nothing waits, nothing is held. */
+	.js [data-in],
+	.js [data-in-children] > *,
+	.js [data-decode],
+	.js .screen-col {
+		opacity: 1;
+		translate: none;
+		visibility: visible;
+		transition: none;
+	}
+	.js [data-draw] {
+		border-top-color: var(--rule);
+	}
+	.js [data-draw]::before {
+		display: none;
+	}
+	/* No sequence to wait for: the marks are lit. */
+	.js .pipeline:not(.in) li::before,
+	.js .diagram:not(.in) li::before {
+		background: var(--color-accent);
+		box-shadow: 0 0 0.75rem var(--color-accent-glow);
+		outline: 0;
+	}
+	/* No wash sweeps across a row; the rule alone answers the pointer. */
+	.item::after {
+		display: none;
+	}
+	.terminal {
+		transition: none;
+	}
+}

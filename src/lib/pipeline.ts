@@ -29,7 +29,7 @@ export const stages: Stage[] = [
 		brief: { name: 'PDF map-reduce', note: 'per page' }
 	},
 	{
-		name: '49 expert analyses',
+		name: '49 analyses',
 		note: ['tiered bands:'],
 		brief: { name: '49 analyses', note: 'tiered experts' },
 		tiers: [15, 44, 47, 49]

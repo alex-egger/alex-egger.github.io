@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Writeup, { metadata } from '../../content/plansmart.md';
+	import PageBand from '#lib/components/ui/PageBand.svelte';
 	import { formatDate } from '#lib/notes.js';
 	import { site } from '#lib/site.js';
 </script>
@@ -11,14 +12,8 @@
 	<meta property="og:description" content={metadata.description} />
 </svelte:head>
 
-<header class="band grain">
-	<div class="wrap py-12 sm:py-20" data-in-children>
-		<p class="tag">
-			Write-up · <time datetime={metadata.date}>{formatDate(metadata.date)}</time>
-		</p>
-		<h1 class="display-md mt-4 max-w-4xl">{metadata.title}</h1>
-	</div>
-</header>
+<PageBand label={`Write-up · ${formatDate(metadata.date)}`} title={metadata.title} />
+
 <article class="wrap pb-16">
 	<div class="prose py-10 sm:py-14">
 		<Writeup />

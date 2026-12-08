@@ -1,6 +1,6 @@
 <script lang="ts">
-	import './layout.css';
-	import Palette from '#lib/components/Palette.svelte';
+	import '../styles/index.css';
+	import Palette from '#lib/components/palette/Palette.svelte';
 	import { prefersReducedMotion } from '#lib/motion/env.js';
 	import { mountMotion } from '#lib/motion/index.js';
 	import { palette } from '#lib/state.svelte.js';
@@ -8,6 +8,12 @@
 	import { onNavigate } from '$app/navigation';
 	import { site } from '#lib/site.js';
 	import type { LayoutProps } from './$types';
+
+	// The two faces the page is set in. They are asked for here, by the same paths the stylesheet
+	// uses, so that the browser starts fetching them with the document rather than after it has
+	// read the stylesheet and worked out that it needs them.
+	import geistUrl from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+	import geistMonoUrl from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
 
 	let { children }: LayoutProps = $props();
 
@@ -54,6 +60,27 @@
 		address: { '@type': 'PostalAddress', addressLocality: site.location },
 		sameAs: [site.github]
 	};
+
+	/*
+	 * Every page here is built ahead of time, so the next one is already on the server: the
+	 * browser is told to fetch it as soon as the pointer rests on a link to it. Nothing is
+	 * prefetched that the visitor has not shown an interest in, and nothing off the site is.
+	 */
+	const speculation = {
+		prefetch: [
+			{
+				source: 'document',
+				where: {
+					and: [
+						{ href_matches: '/*' },
+						{ not: { href_matches: '/casts/*' } },
+						{ not: { selector_matches: '[download]' } }
+					]
+				},
+				eagerness: 'moderate'
+			}
+		]
+	};
 	// Every page is the same black surface, so there is no theme to choose between.
 </script>
 
@@ -62,15 +89,25 @@
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={site.url + page.url.pathname} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-	<link
-		rel="alternate"
-		type="application/rss+xml"
-		title="{site.name} · notes"
-		href="/rss.xml"
+	<!--
+		One image for the whole site, so every page carries it rather than only the home page. A
+		page that has a picture of its own says so in its own head.
+	-->
+	<meta property="og:image" content="{site.url}/media/refinery-hero.jpg" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="refinery’s terminal UI: a tool call waiting above the input box for the user’s answer"
 	/>
+	<meta name="twitter:image" content="{site.url}/media/refinery-hero.jpg" />
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="alternate" type="application/rss+xml" title="{site.name} · notes" href="/rss.xml" />
+	<link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+	<link rel="preload" href={geistMonoUrl} as="font" type="font/woff2" crossorigin="anonymous" />
 	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->
 	{@html `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`}
+	{@html `<script type="speculationrules">${JSON.stringify(speculation)}</script>`}
 </svelte:head>
 
 <div class="site">

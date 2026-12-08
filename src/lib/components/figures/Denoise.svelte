@@ -13,8 +13,14 @@
 		again = 'Draw it again',
 		width = 512,
 		height = 512
-	}: { src: string; alt: string; caption: string; again?: string; width?: number; height?: number } =
-		$props();
+	}: {
+		src: string;
+		alt: string;
+		caption: string;
+		again?: string;
+		width?: number;
+		height?: number;
+	} = $props();
 
 	// How long the pass takes, and the reach of the pointer.
 	const PASS = 2200;

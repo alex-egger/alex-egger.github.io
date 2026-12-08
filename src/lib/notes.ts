@@ -20,9 +20,7 @@ const slugOf = (path: string) =>
 		.replace(/\.md$/, '')
 		.replace(/^\d{4}-\d{2}-\d{2}-/, '');
 
-const bySlug = new Map(
-	Object.entries(modules).map(([path, mod]) => [slugOf(path), mod] as const)
-);
+const bySlug = new Map(Object.entries(modules).map(([path, mod]) => [slugOf(path), mod] as const));
 
 /** Every note, newest first. */
 export const notes: Note[] = [...bySlug]

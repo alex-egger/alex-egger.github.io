@@ -1,0 +1,39 @@
+<script lang="ts">
+	import { refinery } from '#lib/refinery.js';
+
+	// Counted in the repository as it stands; the figures live with the rest of what the page says
+	// about refinery.
+	type Spec = { value: number; suffix: string; label: string };
+
+	const specs: Spec[] = [
+		{ value: refinery.tools, suffix: '', label: 'native tools' },
+		{ value: refinery.unsafe, suffix: '', label: 'unsafe blocks' },
+		{ value: refinery.tests, suffix: '', label: 'tests passing' },
+		{ value: refinery.lines, suffix: 'k', label: 'lines of Rust' }
+	];
+</script>
+
+<section class="wrap pt-10 sm:pt-14" aria-label="refinery, by the numbers">
+	<div class="label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-(--muted)">
+		<p>refinery, by the numbers</p>
+		<p>as of {refinery.counted}</p>
+	</div>
+	<ul class="specs mt-4" data-in-children>
+		{#each specs as stat (stat.label)}
+			<li class="stat">
+				<p class="stat-value">
+					<!--
+						The script counts the figure up, and it starts at zero. The counting span is
+						therefore hidden from assistive technology and the true figure is kept beside
+						it, so that the number announced is the number that is true.
+					-->
+					<span data-count={stat.value} data-suffix={stat.suffix} aria-hidden="true">
+						{stat.value}{stat.suffix}
+					</span>
+					<span class="sr-only">{stat.value}{stat.suffix}</span>
+				</p>
+				<p class="label mt-2 text-(--muted)">{stat.label}</p>
+			</li>
+		{/each}
+	</ul>
+</section>

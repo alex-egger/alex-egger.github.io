@@ -1,10 +1,15 @@
 <script lang="ts">
-	import Denoise from '#lib/components/Denoise.svelte';
-	import Pipeline from '#lib/components/Pipeline.svelte';
+	import Denoise from '#lib/components/figures/Denoise.svelte';
+	import Pipeline from '#lib/components/figures/Pipeline.svelte';
+	import LinkList from '#lib/components/ui/LinkList.svelte';
 	import { refinery } from '#lib/refinery.js';
 
 	// Two pieces of work, each with what it is, one picture, and where to read more. What refinery
 	// can do is in its README, and it runs at the top of the page; this says only what it is.
+	const refineryLinks = [
+		{ label: 'refinery on GitHub ↗', href: refinery.repo },
+		{ label: 'What it can do ↗', href: `${refinery.repo}#local-first` }
+	];
 </script>
 
 <div class="work">
@@ -18,17 +23,16 @@
 			</div>
 			<div class="prose mt-3">
 				<p>
-					A coding agent that lives in the terminal, built to run on your own machine first. With
-					no API key it thinks with a model on the machine and draws with an engine on the CPU, and
+					A coding agent that lives in the terminal, built to run on your own machine first. With no
+					API key it thinks with a model on the machine and draws with an engine on the CPU, and
 					nothing leaves the computer. Around the agent are the parts I care most about: a gate
-					where no tool runs until you answer, budgets on turns, tokens and dollars, and swarms
-					of subagents whose work lands only after the tests pass. I’m its only author.
+					where no tool runs until you answer, budgets on turns, tokens and dollars, and swarms of
+					subagents whose work lands only after the tests pass. I’m its only author.
 				</p>
 			</div>
-			<ul class="label mt-5 flex flex-wrap gap-x-7 gap-y-2">
-				<li><a class="link" href={refinery.repo}>refinery on GitHub ↗</a></li>
-				<li><a class="link" href="{refinery.repo}#local-first">What it can do ↗</a></li>
-			</ul>
+			<div class="mt-5">
+				<LinkList links={refineryLinks} />
+			</div>
 		</header>
 
 		<Denoise
@@ -49,9 +53,9 @@
 			</div>
 			<div class="prose mt-3">
 				<p>
-					Hundreds of pages of drawings in, a compliance report out, every finding tied to its
-					page. I was the founding engineer, and for most of its life the only one. The code
-					belongs to the company. The story doesn’t need it.
+					Hundreds of pages of drawings in, a compliance report out, every finding tied to its page.
+					I was the founding engineer, and for most of its life the only one. The code belongs to
+					the company. The story doesn’t need it.
 				</p>
 				<p><a class="link" href="/plansmart/">How PlanSmart worked →</a></p>
 			</div>

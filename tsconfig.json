@@ -1,7 +1,10 @@
 {
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
-		"strict": true
+		"strict": true,
+		// The base config asks only for $app/types. Node's are added for scripts/, which runs
+		// outside the browser and is type-checked along with everything else.
+		"types": ["$app/types", "node"]
 	},
-	"include": ["src", "vite.config.ts"]
+	"include": ["src", "scripts", "vite.config.ts"]
 }
