@@ -4,7 +4,8 @@ import type { Cleanup } from './reveal.js';
 export function readout(): Cleanup {
 	const el = document.querySelector<HTMLElement>('[data-readout]');
 	if (!el) return () => {};
-	const [where, howFar] = el.children as HTMLCollectionOf<HTMLElement>;
+	const [where, howFar] = [el.children[0], el.children[1]];
+	if (!(where instanceof HTMLElement) || !(howFar instanceof HTMLElement)) return () => {};
 	const marks = [...document.querySelectorAll<HTMLElement>('[data-section]')];
 	let queued = 0;
 

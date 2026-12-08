@@ -4,72 +4,26 @@
 	import Work from '#lib/components/Work.svelte';
 	import { notes, formatDate } from '#lib/notes.js';
 	import { refinery } from '#lib/refinery.js';
+	import { roles, skills } from '#lib/resume.js';
 	import { sessions } from '#lib/sessions.js';
 	import { site } from '#lib/site.js';
 
 	// Counted in the repository as it stands; the figures live with the rest of what the page says
 	// about refinery.
-	const specs = [
+	type Spec = { value: number; suffix: string; label: string };
+
+	const specs: Spec[] = [
 		{ value: refinery.tools, suffix: '', label: 'native tools' },
 		{ value: refinery.unsafe, suffix: '', label: 'unsafe blocks' },
 		{ value: refinery.tests, suffix: '', label: 'tests passing' },
 		{ value: refinery.lines, suffix: 'k', label: 'lines of Rust' }
 	];
 
-	// The résumé's facts, in its words, so the two never disagree. This is the short version;
-	// /resume/ has the bullets and the months.
-	const roles = [
-		{
-			when: '2025 – 2026',
-			role: 'Founding Engineer',
-			org: '2Build AI · PlanSmart',
-			line: 'A plan-review platform, built end to end: the analysis pipeline, billing and access control, and the test gate.'
-		},
-		{
-			when: '2025',
-			role: 'AI Automation Engineer',
-			org: 'Independent Consultant',
-			line: 'OCR and validation pipelines that took a logistics client’s payment cycle from five days to same-day.'
-		},
-		{
-			when: '2024',
-			role: 'Full Stack Engineer, Financial Analytics',
-			org: 'APX Financial Analytics',
-			line: 'An analytics platform for internal trading teams, and the options-volatility models behind it.'
-		},
-		{
-			when: '2023',
-			role: 'Quantitative Analyst',
-			org: 'Independent Research',
-			line: 'Options-volatility forecasting. Finalist, Optiver Quantitative Finance Competition.'
-		}
-	];
+	// The résumé's entries and skills, in its words, so the two never disagree: this is the short
+	// form, and /resume/ has the bullets and the months. Both come from src/lib/resume.ts.
+	type Fact = { label: string; value: string };
 
-	const skills = [
-		{
-			name: 'Languages',
-			items: 'Python, Rust, TypeScript/JavaScript, SQL'
-		},
-		{
-			name: 'Agents & LLM',
-			items:
-				'agent loops in Python and in Rust on tokio, bounded execution, tool routing, context pruning and compaction, eval and bake-off harnesses'
-		},
-		{
-			name: 'Inference',
-			items: 'vLLM, SGLang, llama.cpp; self-hosted and open-weight models'
-		},
-		{
-			name: 'Backend & data',
-			items: 'FastAPI, Pydantic, PostgreSQL, Redis, ChromaDB; JWT/RBAC, multi-tenant scoping'
-		},
-		{
-			name: 'Tooling',
-			items: 'Docker, Caddy, GitHub Actions, Linux, Cargo, pytest, Playwright; SvelteKit, TypeScript'
-		}
-	];
-
-	const facts = [
+	const facts: Fact[] = [
 		{ label: 'Location', value: site.location },
 		{ label: 'Focus', value: 'Agent systems: bounded execution, tool routing, evals' },
 		{ label: 'Clearance', value: 'U.S. citizen, eligible for a DoD security clearance' },
@@ -148,7 +102,7 @@
 		<ul class="item-list" data-in-children>
 			{#each roles as role (role.when)}
 				<li class="item">
-					<span class="label pt-0.5 text-(--muted)">{role.when}</span>
+					<span class="label pt-0.5 text-(--muted)">{role.years}</span>
 					<span>
 						<span class="font-medium text-(--strong)">{role.role}</span>
 						<span class="text-(--muted)"> · {role.org}</span>
@@ -171,7 +125,7 @@
 			{#each skills as skill (skill.name)}
 				<div class="border-t border-(--rule) pt-3">
 					<dt class="label text-(--muted)">{skill.name}</dt>
-					<dd class="mt-1">{skill.items}</dd>
+					<dd class="mt-1">{skill.short}</dd>
 				</div>
 			{/each}
 		</dl>

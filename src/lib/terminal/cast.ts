@@ -11,16 +11,48 @@ export type CastEvent =
 
 export type Cast = { width: number; height: number; title: string; events: CastEvent[] };
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' && value !== null && !Array.isArray(value);
+
+function isMarker(data: unknown): data is Marker {
+	if (!isRecord(data)) return false;
+	return (
+		(data.name === 'approval' || data.name === 'end') &&
+		(data.text === undefined || typeof data.text === 'string')
+	);
+}
+
+// A line of a cast is `[time, kind, data]`. It comes off the wire, so it is checked rather than
+// taken on trust; a line that is not one is left out.
+function toEvent(line: string): CastEvent | undefined {
+	const parsed: unknown = JSON.parse(line);
+	if (!Array.isArray(parsed)) return undefined;
+	const [t, kind, data]: unknown[] = parsed;
+	if (typeof t !== 'number') return undefined;
+	if (kind === 'm' && isMarker(data)) return { t, kind, data };
+	if (kind === 'o' && typeof data === 'string') return { t, kind, data };
+	if (kind === 'i' && typeof data === 'string') return { t, kind, data };
+	return undefined;
+}
+
 export function parseCast(text: string): Cast {
 	const lines = text.split('\n');
-	const head = JSON.parse(lines[0]) as { width: number; height: number; title?: string };
+	const head: unknown = JSON.parse(lines[0]);
+	if (!isRecord(head) || typeof head.width !== 'number' || typeof head.height !== 'number') {
+		throw new Error('this is not an asciinema v2 cast');
+	}
 	const events: CastEvent[] = [];
 	for (const line of lines.slice(1)) {
 		if (!line) continue;
-		const [t, kind, data] = JSON.parse(line) as [number, CastEvent['kind'], string | Marker];
-		events.push({ t, kind, data } as CastEvent);
+		const event = toEvent(line);
+		if (event) events.push(event);
 	}
-	return { width: head.width, height: head.height, title: head.title ?? '', events };
+	return {
+		width: head.width,
+		height: head.height,
+		title: typeof head.title === 'string' ? head.title : '',
+		events
+	};
 }
 
 // A cast as it is stored: gzip, under a name no host recognises, so that every host sends it as it

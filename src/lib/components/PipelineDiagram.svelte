@@ -1,17 +1,9 @@
 <script lang="ts">
+	import { stages } from '#lib/pipeline.js';
+
 	// The write-up's pipeline as the diagram itself: seven stages in order, a mark at each, and a
 	// note on what happens there. Every word is on the page it sits on. The home page's strip is
-	// this, as a teaser.
-	const stages = [
-		{ name: 'Upload', note: ['a plan set'] },
-		{ name: 'Context', note: ['per project'] },
-		{ name: 'PDF map-reduce', note: ['per page:', 'tiled vision, cached'] },
-		// How many of the forty-nine analyses run, tier by tier. The bar beside each is that share.
-		{ name: '49 expert analyses', note: ['tiered bands:'], tiers: [15, 44, 47, 49] },
-		{ name: 'Synthesis', note: ['merge + QA passes'] },
-		{ name: 'Validators', note: ['annotate, never drop'] },
-		{ name: 'Report', note: ['page references'] }
-	];
+	// this, as a teaser. The stages are in src/lib/pipeline.ts.
 
 	// The caption names the figure, and has to be pointed at by id for that to happen.
 	const uid = $props.id();

@@ -41,6 +41,21 @@ refinery's own feature list stays in its README; here it gets a paragraph, a few
 terminal. The figures live in `src/lib/refinery.ts`, counted in the repository (`cargo test`, `wc`
 over `src`, a grep for `unsafe`).
 
+## Data
+
+What the pages say lives in `src/lib/`, typed, so that nothing is written twice:
+
+- `site.ts` — the name, the address, the links.
+- `resume.ts` — the résumé's entries, education and skills, in the words of the one-page PDF. The
+  home page shows the short form of the same entries: `years` in place of the months, `line` in
+  place of the bullets, and a skill's `short` list.
+- `refinery.ts` — refinery's figures, counted in its repository; the résumé's refinery entry reads
+  them from here, so they are counted once.
+- `pipeline.ts` — the seven stages of PlanSmart's analysis, as the write-up's diagram gives them and
+  as the home page's strip does.
+- `sessions.ts` — the three recorded sessions. `notes.ts` — the notes, their dates and the shared
+  `Piece` type that the feed uses for the write-up too.
+
 ## The terminal
 
 `src/lib/components/Terminal.svelte` replays real refinery sessions in xterm.js, from asciinema v2

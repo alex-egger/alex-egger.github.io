@@ -1,19 +1,18 @@
 import type { Component } from 'svelte';
 
-export type Note = {
-	slug: string;
+/** What every piece of writing has: a note, or the PlanSmart write-up. */
+export type Piece = {
 	title: string;
+	description: string;
 	/** ISO date, `YYYY-MM-DD`. */
 	date: string;
-	description: string;
 };
 
-type NoteMeta = Omit<Note, 'slug'>;
-type NoteModule = { default: Component; metadata: NoteMeta };
+export type Note = Piece & { slug: string };
 
-const modules = import.meta.glob('../content/notes/*.md', {
-	eager: true
-}) as Record<string, NoteModule>;
+type NoteModule = { default: Component; metadata: Piece };
+
+const modules = import.meta.glob<NoteModule>('../content/notes/*.md', { eager: true });
 
 const slugOf = (path: string) =>
 	path

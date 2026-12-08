@@ -18,9 +18,9 @@ export function countUp(root: ParentNode): Cleanup {
 	const counter = new IntersectionObserver(
 		(entries) => {
 			for (const entry of entries) {
-				if (!entry.isIntersecting) continue;
+				if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
 				counter.unobserve(entry.target);
-				run(entry.target as HTMLElement);
+				run(entry.target);
 			}
 		},
 		{ threshold: 0.5 }

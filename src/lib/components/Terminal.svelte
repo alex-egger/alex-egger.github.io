@@ -290,7 +290,9 @@
 	}
 
 	function scrub(event: Event) {
-		replay?.seek(Number((event.target as HTMLInputElement).value));
+		const input = event.currentTarget;
+		if (!(input instanceof HTMLInputElement)) return;
+		replay?.seek(Number(input.value));
 	}
 
 	function cycleSpeed() {
@@ -307,7 +309,7 @@
 	// browser's, unless the screen itself has the focus.
 	function onWindowKey(event: KeyboardEvent) {
 		if (palette.open || !inView || replay?.state !== 'waiting') return;
-		const target = event.target as HTMLElement | null;
+		const target = event.target instanceof Element ? event.target : null;
 		if (target?.closest('input, textarea, select, [contenteditable="true"], a, button')) return;
 		if (event.key === 'y' || event.key === 'a' || event.key === 'Enter') {
 			event.preventDefault();

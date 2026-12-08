@@ -9,8 +9,8 @@ export function decode(headline: HTMLElement | null): () => void {
 	const nodes: Text[] = [];
 	const walker = document.createTreeWalker(headline, NodeFilter.SHOW_TEXT);
 	while (walker.nextNode()) {
-		const node = walker.currentNode as Text;
-		if (node.data.trim()) nodes.push(node);
+		const node = walker.currentNode;
+		if (node instanceof Text && node.data.trim()) nodes.push(node);
 	}
 	if (!nodes.length) return () => {};
 	headline.classList.add('ready');

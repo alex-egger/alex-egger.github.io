@@ -1,5 +1,5 @@
 import Writeup, { metadata as plansmart } from '../../content/plansmart.md';
-import { notes } from '#lib/notes.js';
+import { notes, type Piece } from '#lib/notes.js';
 import { site } from '#lib/site.js';
 
 export const prerender = true;
@@ -15,13 +15,13 @@ const escape = (text: string) =>
 const pubDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toUTCString();
 
 export function GET() {
-	const item = (path: string, note: { title: string; description: string; date: string }) => `
+	const item = (path: string, piece: Piece) => `
 		<item>
-			<title>${escape(note.title)}</title>
+			<title>${escape(piece.title)}</title>
 			<link>${site.url}${path}</link>
 			<guid isPermaLink="true">${site.url}${path}</guid>
-			<pubDate>${pubDate(note.date)}</pubDate>
-			<description>${escape(note.description)}</description>
+			<pubDate>${pubDate(piece.date)}</pubDate>
+			<description>${escape(piece.description)}</description>
 		</item>`;
 	const items = [
 		...notes.map((note) => item(`/notes/${note.slug}/`, note)),

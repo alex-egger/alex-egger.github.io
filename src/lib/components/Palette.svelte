@@ -82,7 +82,7 @@
 	let held: HTMLElement | null = null;
 	$effect(() => {
 		if (!palette.open) return;
-		held = document.activeElement as HTMLElement | null;
+		held = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 		query = '';
 		chosen = 0;
 		const overflow = document.documentElement.style.overflow;
@@ -100,7 +100,7 @@
 
 	function openOn(event: KeyboardEvent) {
 		if (palette.open) return;
-		const target = event.target as HTMLElement | null;
+		const target = event.target instanceof Element ? event.target : null;
 		if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
 		const key = event.key.toLowerCase();
 		if (key === '/' || (key === 'k' && (event.metaKey || event.ctrlKey))) {
