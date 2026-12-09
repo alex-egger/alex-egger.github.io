@@ -120,14 +120,21 @@
 		overflow: hidden;
 		outline-offset: -3px;
 	}
-	.term :global(.xterm) {
+	/*
+	 * The emulator's own parts. This is a global stylesheet, so `:global()` is not a thing here
+	 * and the browser drops the rule as an invalid selector: these three were dead, and the
+	 * viewport was left black and scrolling, which puts a black screen inside a frame drawn in
+	 * the emulator's ink, and a scrollbar inside a terminal that has nothing to scroll. Cleared,
+	 * the frame's own colour is what shows through.
+	 */
+	.term .xterm {
 		height: 100%;
 	}
-	.term :global(.xterm .xterm-viewport) {
+	.term .xterm .xterm-viewport {
 		scrollbar-width: none;
-		background-color: var(--color-ink) !important;
+		background-color: transparent !important;
 	}
-	.term :global(.xterm .xterm-viewport::-webkit-scrollbar) {
+	.term .xterm .xterm-viewport::-webkit-scrollbar {
 		display: none;
 	}
 	/*

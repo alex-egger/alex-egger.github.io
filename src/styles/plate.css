@@ -7,7 +7,13 @@
 	 */
 	.plate {
 		position: absolute;
-		top: 0;
+		/*
+		 * Stood a little off the top, not flush with it. The plate's centre is the fix, and the
+		 * headline's last line runs to within a few pixels of it between 1280 and 1700 wide: at
+		 * 1600 the ring touched the full stop. This is the room the mark needs to stay clear of
+		 * the type at every width the mark is drawn at.
+		 */
+		top: 1.75rem;
 		right: 0;
 		width: min(46rem, 96vw);
 		aspect-ratio: 1;

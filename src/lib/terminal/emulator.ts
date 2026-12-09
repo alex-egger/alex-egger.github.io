@@ -91,7 +91,18 @@ export function fitEmulator(term: XTerm, host: HTMLElement): void {
 	const fontSize = width / (term.cols * measureType());
 	// Set only when it changes, so that the observer's second look is the last.
 	if (Math.abs((term.options.fontSize ?? 0) - fontSize) > 0.01) term.options.fontSize = fontSize;
-	// Asked of the emulator's own layout, so that it holds however tall its cells came out.
+	/*
+	 * Asked of the emulator's own layout, so that it holds however tall its cells came out.
+	 *
+	 * The grid is 110 columns at the type's own line, which comes out about five percent taller
+	 * than the frame's 1100 by 496, so the drawn grid is scaled to fit. That scale is what puts a
+	 * hairline between every pair of block glyphs: each cell is resampled on its own, and at a
+	 * fractional scale the cells no longer meet. The alternatives all cost more than the seam does
+	 * — the emulator will not set a row closer than the type's own line, so the rows cannot be
+	 * tightened to fit, and letting the frame grow to the grid would crop the posters, which are
+	 * drawn at 1100 by 496. A renderer with custom glyphs would draw the blocks as cell-filling
+	 * shapes; the DOM renderer, which is what this builds, draws them with the font.
+	 */
 	const scale = (width * FRAME) / grid.offsetHeight;
 	term.element.style.transform = scale < 0.999 ? `scale(${scale})` : '';
 	term.element.style.transformOrigin = 'top left';
