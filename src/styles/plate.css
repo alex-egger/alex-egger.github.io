@@ -117,8 +117,106 @@
 			transform: rotate(360deg);
 		}
 	}
+	/*
+	 * What the sweep finds. A contact lights as the wedge's leading edge reaches it, holds while
+	 * the wedge is still on it and fades behind it; the echo is the ping, and the trace is the
+	 * track it leaves on its own range. Each is timed to the sweep's own 26 seconds and delayed by
+	 * its bearing, so the plate needs no clock of its own and nothing is repainted but a handful
+	 * of marks.
+	 */
+	.plate .contact {
+		fill: var(--color-accent);
+		opacity: 0;
+		animation: plate-contact 26s linear infinite;
+		animation-delay: calc(var(--at) * 26s);
+	}
+	.plate .trace,
+	.plate .echo {
+		fill: none;
+		stroke: var(--color-accent);
+		stroke-width: 1;
+		vector-effect: non-scaling-stroke;
+		opacity: 0;
+		animation-delay: calc(var(--at) * 26s);
+		animation-duration: 26s;
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+	}
+	.plate .trace {
+		animation-name: plate-trace;
+	}
+	.plate .echo {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation-name: plate-echo;
+	}
+	@keyframes plate-contact {
+		0% {
+			opacity: 0;
+		}
+		1% {
+			opacity: 1;
+		}
+		22% {
+			opacity: 0.55;
+		}
+		55% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+	@keyframes plate-trace {
+		0% {
+			opacity: 0;
+		}
+		2% {
+			opacity: 0.7;
+		}
+		30% {
+			opacity: 0.32;
+		}
+		70% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+	@keyframes plate-echo {
+		0% {
+			opacity: 0;
+			transform: scale(1);
+		}
+		1.5% {
+			opacity: 0.8;
+		}
+		12% {
+			opacity: 0;
+			transform: scale(7);
+		}
+		100% {
+			opacity: 0;
+			transform: scale(7);
+		}
+	}
+	/*
+	 * A mark on the type is a mistake rather than a detail, so the contacts wait for more room
+	 * than the fix does: at the widths below this the headline's longest line runs past the
+	 * plate's centre, and the contacts stand further in than the line does.
+	 */
+	.plate .contacts {
+		display: none;
+	}
+	@media (min-width: 72rem) {
+		.plate .contacts {
+			display: block;
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
-		.plate .sweep {
+		.plate .sweep,
+		.plate .contacts {
 			display: none;
 		}
 	}

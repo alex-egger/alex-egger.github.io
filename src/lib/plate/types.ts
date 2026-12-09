@@ -40,3 +40,30 @@ export type RulerOptions = {
 	tick: number;
 	majorTick: number;
 };
+
+/** One thing the sweep finds. */
+export type Contact = {
+	/** Where it stands. */
+	x: number;
+	y: number;
+	/** The track it leaves along its own range, as a path. */
+	d: string;
+	/** How far around a turn the sweep reaches it, zero to one. */
+	at: number;
+};
+
+/** What a set of contacts needs to be drawn. */
+export type ContactOptions = {
+	/** How many. */
+	count: number;
+	/** Where the sweep turns. */
+	centre: Point;
+	/** The nearest and the farthest range a contact may stand at. */
+	inner: number;
+	outer: number;
+	/** The first and last bearing, in degrees clockwise from north. */
+	from: number;
+	to: number;
+	/** The same seed always finds the same contacts. */
+	seed: number;
+};

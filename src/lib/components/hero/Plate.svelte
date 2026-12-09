@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { contacts } from '#lib/plate/contacts.js';
 	import { contourFamily } from '#lib/plate/contours.js';
 	import { ruler } from '#lib/plate/ruler.js';
 
@@ -16,6 +17,19 @@
 		outer: 268,
 		seed: 20261208
 	});
+	// What the sweep finds, kept to the part of the plate the mask leaves standing: the top and
+	// the right. Bearings run clockwise from north, and the sweep takes 26 seconds a turn. The
+	// band is as close in as the headline's longest line reaches at the widths the marks are
+	// drawn at, so a contact is never a dot on the type.
+	const found = contacts({
+		count: 6,
+		centre: CENTRE,
+		inner: 140,
+		outer: 210,
+		from: 8,
+		to: 112,
+		seed: 20261214
+	});
 </script>
 
 <div class="plate" aria-hidden="true">
@@ -29,6 +43,13 @@
 		<path class="ticks" d="{ruler('x', EDGE)}{ruler('y', EDGE)}" />
 		<circle class="fix-ring" cx={CENTRE.x} cy={CENTRE.y} r="10" />
 		<circle class="fix" cx={CENTRE.x} cy={CENTRE.y} r="2.5" />
+		<g class="contacts">
+			{#each found as contact, i (i)}
+				<path class="trace" d={contact.d} style="--at: {contact.at}" />
+				<circle class="echo" cx={contact.x} cy={contact.y} r="3" style="--at: {contact.at}" />
+				<circle class="contact" cx={contact.x} cy={contact.y} r="2.2" style="--at: {contact.at}" />
+			{/each}
+		</g>
 	</svg>
 	<div class="sweep"></div>
 </div>
