@@ -31,10 +31,11 @@
 			</span>
 		</h1>
 		<p class="mt-7 max-w-3xl text-lg leading-relaxed text-muted-dark sm:text-xl" data-in>
-			I’m a software engineer in Kansas City who ships AI systems end to end. I was the founding
-			engineer of PlanSmart, a plan-review platform, and I write
-			<a class="link" href={site.refinery}>refinery</a>, an open-source coding agent in Rust. I
-			design for what production exposes: runaway outputs, hung jobs, cost per page.
+			I’m a software engineer in Kansas City. For most of its life I was the only engineer at
+			PlanSmart, where I built a system that reads building plans and tells a reviewer what to
+			check. Now I write <a class="link" href={site.refinery}>refinery</a>, a coding agent that runs
+			in your terminal on your own machine. Most of the work is in what happens when things go
+			wrong: a model that won’t stop, a job that hangs, a page that costs a dollar.
 		</p>
 		<div class="mt-8">
 			<LinkList {links} reveal />

@@ -1,19 +1,20 @@
-// What the home page says about refinery, in one place. The figures are the project's own, read
-// from its README rather than counted here, so that the page and the repository cannot drift
-// apart: seventy-six native tools, 144k lines, 1,172 tests, no unsafe, 5 ms to start, and a
-// 59 MB release binary. What refinery can do is in its README, not here.
+// What the home page says about refinery, in one place. The figures are counted in the repository
+// on the date below rather than read from its README, so they are true as of that date and are
+// meant to be recounted: the tools the root registry mounts (`refinery bench`, mount row), every
+// `.rs` file under `src/`, `crates/` and `tests/`, the tests `cargo test --workspace -- --list`
+// reports, and the `unsafe` blocks in all of it. What refinery can do is in its README, not here.
 export const refinery = {
 	repo: 'https://github.com/alex-egger/refinery',
-	counted: 'December 2026',
-	// "seventy-six workspace-sandboxed native tools".
+	counted: '9 December 2026',
+	// The mount row of `refinery bench`: "mount 76 tools".
 	tools: 76,
-	// "no unsafe", across the four crates.
+	// No `unsafe` block in any crate.
 	unsafe: 0,
-	// "1,172 tests".
-	tests: 1172,
-	// "Edition 2024, on tokio, 144k lines".
-	lines: 144,
-	// "5 ms to start", and "the release binary is 59 MB".
+	// `cargo test --workspace --locked -- --list`, counted.
+	tests: 1341,
+	// Every `.rs` file under src/, crates/ and tests/: 155,951 lines.
+	lines: 156,
+	// docs/BENCHMARKS.md: 4.99 ms median of 30 warm starts, and a 58.8 MB release binary.
 	start: '5 ms',
 	size: '59 MB'
 } as const;

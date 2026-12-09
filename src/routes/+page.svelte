@@ -7,6 +7,7 @@
 	import Writing from '#lib/components/sections/Writing.svelte';
 	import Row from '#lib/components/ui/Row.svelte';
 	import Work from '#lib/components/sections/Work.svelte';
+	import Why from '#lib/components/sections/Why.svelte';
 	import { site } from '#lib/site.js';
 
 	// The home page, in the order it is read: what I do, the proof, the figures, and then the
@@ -26,13 +27,14 @@
 <Stats />
 
 <div class="wrap">
+	<Why />
 	<Experience />
 </div>
 
 <!-- One band of the page turns over to a sheet. Nothing inside it knows. -->
 <div class="paper" data-sheet>
 	<div class="wrap">
-		<Row label="Selected work" index="02" roomy>
+		<Row label="Selected work" index="03" roomy>
 			<Work />
 		</Row>
 	</div>

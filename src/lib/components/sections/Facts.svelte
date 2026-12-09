@@ -5,12 +5,12 @@
 
 	const items = [
 		{ label: 'Location', value: site.location },
-		{ label: 'Focus', value: 'Agent systems: bounded execution, tool routing, evals' },
+		{ label: 'Focus', value: 'Agent systems — the guardrails around a model, more than the model' },
 		{ label: 'Clearance', value: 'U.S. citizen, eligible for a DoD security clearance' },
-		{ label: 'Open to', value: 'AI engineering roles; relocation' }
+		{ label: 'Open to', value: 'AI engineering roles, and I’d move for the right one' }
 	];
 </script>
 
-<Row label="Facts" index="05">
+<Row label="Facts" index="06">
 	<DefinitionGrid {items} />
 </Row>

@@ -8,7 +8,7 @@
 	const specs: Spec[] = [
 		{ value: refinery.tools, suffix: '', label: 'native tools' },
 		{ value: refinery.unsafe, suffix: '', label: 'unsafe blocks' },
-		{ value: refinery.tests, suffix: '', label: 'tests passing' },
+		{ value: refinery.tests, suffix: '', label: 'tests' },
 		{ value: refinery.lines, suffix: 'k', label: 'lines of Rust' }
 	];
 </script>

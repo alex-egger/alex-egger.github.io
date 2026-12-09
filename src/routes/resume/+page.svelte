@@ -5,10 +5,10 @@
 	import { site } from '#lib/site.js';
 
 	// The entries, the education and the skills are in src/lib/resume.ts, in the words of the
-	// one-page PDF (docs/resume-v9.tex, December 2026), so the two never disagree.
+	// one-page PDF (docs/resume-v10.tex, December 2026), so the two never disagree.
 	const title = `Résumé · ${site.name}`;
 	const description =
-		'AI/agent engineer: founding engineer of PlanSmart, author of refinery. Rust, Python, agent systems.';
+		'The résumé of Alexander Egger: PlanSmart, refinery, and the work behind them.';
 </script>
 
 <svelte:head>

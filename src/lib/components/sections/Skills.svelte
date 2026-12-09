@@ -7,6 +7,6 @@
 	const items = skills.map((skill) => ({ label: skill.name, value: skill.short }));
 </script>
 
-<Row label="Skills" index="03">
+<Row label="Skills" index="04">
 	<DefinitionGrid {items} />
 </Row>

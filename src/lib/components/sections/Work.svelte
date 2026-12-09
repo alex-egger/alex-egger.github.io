@@ -23,11 +23,12 @@
 			</div>
 			<div class="prose mt-3">
 				<p>
-					A coding agent that lives in the terminal, built to run on your own machine first. With no
-					API key it thinks with a model on the machine and draws with an engine on the CPU, and
-					nothing leaves the computer. Around the agent are the parts I care most about: a gate
-					where no tool runs until you answer, budgets on turns, tokens and dollars, and swarms of
-					subagents whose work lands only after the tests pass. I’m its only author.
+					A coding agent that lives in your terminal and runs on your own machine. Give it no API
+					key and it still works: a small model on your CPU does the thinking, and it can draw
+					pictures too, without anything leaving the computer. The parts I care most about are the
+					ones that keep it honest. No tool runs until you say yes, a run stops when it hits its
+					budget, and a swarm’s work only lands once the tests pass. I’m the only one who has worked
+					on it.
 				</p>
 			</div>
 			<div class="mt-5">

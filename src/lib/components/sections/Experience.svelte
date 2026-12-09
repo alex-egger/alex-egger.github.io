@@ -7,7 +7,7 @@
 	// /resume/ has the bullets and the months. Both come from src/lib/resume.ts.
 </script>
 
-<Row label="Experience" index="01">
+<Row label="Experience" index="02">
 	<ItemList items={roles} key={(role) => role.when}>
 		{#snippet aside(role)}{role.years}{/snippet}
 		{#snippet children(role)}

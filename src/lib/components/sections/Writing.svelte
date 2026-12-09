@@ -4,7 +4,7 @@
 	import { notes, formatDate } from '#lib/notes.js';
 </script>
 
-<Row label="Writing" index="04">
+<Row label="Writing" index="05">
 	<ItemList items={notes} key={(note) => note.slug}>
 		{#snippet aside(note)}
 			<time datetime={note.date}>{formatDate(note.date)}</time>
