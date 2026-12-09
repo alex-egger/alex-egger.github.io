@@ -101,7 +101,15 @@
 		content="refinery’s terminal UI: a tool call waiting above the input box for the user’s answer"
 	/>
 	<meta name="twitter:image" content="{site.url}/media/refinery-hero.jpg" />
+	<!--
+		The mark in every size that asks for one: PNG for the browsers that do not draw an SVG
+		icon, the SVG for the ones that do, and the touch icon, which is square because iOS rounds
+		it for itself.
+	-->
+	<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+	<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 	<link rel="alternate" type="application/rss+xml" title="{site.name} · notes" href="/rss.xml" />
 	<link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="preload" href={geistMonoUrl} as="font" type="font/woff2" crossorigin="anonymous" />
