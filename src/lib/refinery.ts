@@ -11,11 +11,12 @@ export const refinery = {
 	// No `unsafe` block in any crate.
 	unsafe: 0,
 	// `cargo test --workspace --locked -- --list`, counted.
-	tests: 1341,
-	// Every `.rs` file under src/, crates/ and tests/: 155,951 lines.
-	lines: 156,
-	// docs/BENCHMARKS.md: 4.99 ms median of 30 warm starts, and a 58.8 MB release binary.
+	tests: 1362,
+	// Every `.rs` file under src/, crates/ and tests/: 157,106 lines.
+	lines: 157,
+	// docs/BENCHMARKS.md: 4.99 ms median of 30 warm starts, 13.2 MiB at peak, a 58.8 MB binary.
 	start: '5 ms',
+	memory: '14 MB',
 	size: '59 MB'
 } as const;
 

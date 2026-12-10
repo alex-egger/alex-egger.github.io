@@ -48,15 +48,18 @@
 		<header data-in>
 			<div class="entry-head">
 				<h3 class="entry-title">
-					PlanSmart <span class="org">· a first pass for building-plan reviewers</span>
+					PlanSmart <span class="org">
+						· a platform for building plans, from review through permitting
+					</span>
 				</h3>
 				<span class="entry-when">2025 – 2026</span>
 			</div>
 			<div class="prose mt-3">
 				<p>
 					Hundreds of pages of drawings in, a compliance report out, every finding tied to its page.
-					I was the founding engineer, and for most of its life the only one. The code belongs to
-					the company. The story doesn’t need it.
+					I built the validation and permitting rules, the CAD work and the automation that carried
+					a set of drawings through review. I was the founding engineer, and for most of its life
+					the only one. The code belongs to the company. The story doesn’t need it.
 				</p>
 				<p><a class="link" href="/plansmart/">How PlanSmart worked →</a></p>
 			</div>

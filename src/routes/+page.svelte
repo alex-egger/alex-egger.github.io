@@ -4,10 +4,11 @@
 	import Facts from '#lib/components/sections/Facts.svelte';
 	import Skills from '#lib/components/sections/Skills.svelte';
 	import Stats from '#lib/components/sections/Stats.svelte';
-	import Writing from '#lib/components/sections/Writing.svelte';
+	import PlanSmart from '#lib/components/sections/PlanSmart.svelte';
 	import Row from '#lib/components/ui/Row.svelte';
 	import Work from '#lib/components/sections/Work.svelte';
 	import Why from '#lib/components/sections/Why.svelte';
+	import WhyBand from '#lib/components/sections/WhyBand.svelte';
 	import { site } from '#lib/site.js';
 
 	// The home page, in the order it is read: what I do, the proof, the figures, and then the
@@ -28,6 +29,14 @@
 
 <div class="wrap">
 	<Why />
+</div>
+
+<WhyBand
+	src="/media/why-band-workstation.webp"
+	alt="A generated picture of a workstation at night: a mechanical keyboard, a small machine tower with one lime-green status light, a coiled cable and an open notebook on a dark desk, with the rest of the room in shadow."
+/>
+
+<div class="wrap">
 	<Experience />
 </div>
 
@@ -40,9 +49,10 @@
 	</div>
 </div>
 
+<PlanSmart />
+
 <div class="wrap pb-16 sm:pb-24">
 	<Skills />
-	<Writing />
 	<Facts />
 </div>
 

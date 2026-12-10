@@ -1,6 +1,6 @@
 # alex-egger.github.io
 
-Personal site: home, résumé, the PlanSmart write-up, and notes. Static SvelteKit in TypeScript with
+Personal site: home, résumé and the PlanSmart write-up. Static SvelteKit in TypeScript with
 Tailwind. Every page is prerendered to HTML and then hydrated: Svelte runs on the client for what
 moves, and xterm.js loads as a chunk of its own for the terminal on the home page. Without
 JavaScript every page still reads in full and the terminal shows its poster; with
@@ -64,7 +64,7 @@ npm run preview
 
 ## The home page
 
-A résumé in page form: what I do, where I've worked, what I built, what I know, what I've written.
+A résumé in page form: what I do, where I've worked, what I built and what I know.
 refinery's own feature list stays in its README; here it gets a paragraph, a few figures and a
 terminal. The figures live in `src/lib/refinery.ts`, counted in the repository (`cargo test`, `wc`
 over `src`, a grep for `unsafe`).
@@ -73,7 +73,7 @@ over `src`, a grep for `unsafe`).
 
 Nothing here is written twice, and no file does more than one thing:
 
-- `src/lib/` — what the pages say (`site`, `resume`, `refinery`, `pipeline`, `sessions`, `notes`)
+- `src/lib/` — what the pages say (`site`, `resume`, `refinery`, `pipeline`, `sessions`, `piece`)
   and what they do (`motion/`, `terminal/`, `palette/`, `plate/`). Plain modules, typed, no DOM unless
   the thing they do is the DOM.
 - `src/lib/components/` — every component, grouped by what it is. Nothing sits loose at the root.
@@ -81,8 +81,8 @@ Nothing here is written twice, and no file does more than one thing:
     `PageBand` (the title band every reading page opens with), `ItemList` (a row with something on
     the left and the words on the right, generic over its item), `DefinitionGrid` (labelled facts on
     their own rules) and `LinkList`.
-  - `sections/` — the home page, one file per section: `Experience`, `Work`, `Skills`, `Writing`,
-    `Facts` and `Stats`.
+  - `sections/` — the home page, one file per section: `Why`, `Experience`, `Work`, `PlanSmart`,
+    `Skills`, `Facts`, `Stats` and `WhyBand`.
   - `hero/` — `Hero` is the opening, `HeroField` its light, and `Plate` the survey plate behind it,
     over `src/lib/plate/`.
   - `figures/` — the things that illustrate: `Denoise` (a picture resolving out of noise), `Pipeline`
@@ -108,8 +108,8 @@ What the pages say lives in `src/lib/`, typed, so that nothing is written twice:
   them from here, so they are counted once.
 - `pipeline.ts` — the seven stages of PlanSmart's analysis, as the write-up's diagram gives them and
   as the home page's strip does.
-- `sessions.ts` — the three recorded sessions. `notes.ts` — the notes, their dates and the shared
-  `Piece` type that the feed uses for the write-up too.
+- `sessions.ts` — the three recorded sessions. `piece.ts` — the shared `Piece` type and the date
+  formatter the write-up's page band and the feed use.
 
 ## The terminal
 
@@ -139,9 +139,8 @@ until the emulator is up.
 
 ## The command palette
 
-`/` or Ctrl/Cmd+K, as in the TUI. The palette lists the pages, the notes, the three sessions and two
-links, and the letters of a query match in order, so `ligh` finds the lighthouse. It only goes where
-the site already goes. What the commands are is `src/lib/palette/commands.ts`, how a query is
+`/` or Ctrl/Cmd+K, as in the TUI. The palette lists the pages and two links, and the letters of a
+query match in order. It only goes where the site already goes. What the commands are is `src/lib/palette/commands.ts`, how a query is
 matched is `src/lib/palette/search.ts`, and `src/lib/components/palette/Palette.svelte` is the
 window: that it is open, what has been typed, and which row is chosen.
 
@@ -166,8 +165,8 @@ one whose browser has no script: the words are all in the HTML, and the movement
 
 ## Writing
 
-Notes are Markdown files in `src/content/notes/`, named `YYYY-MM-DD-slug.md`. Each one
-exports its metadata from a module script:
+The PlanSmart write-up is one Markdown file, `src/content/plansmart.md`, which exports its
+metadata from a module script for the page band, the feed and the sitemap to read:
 
 ```md
 <script module>
@@ -179,7 +178,6 @@ exports its metadata from a module script:
 </script>
 ```
 
-A note becomes `/notes/slug/`, and is picked up by the notes index, the feed and the sitemap.
 For a pipeline, use `PipelineDiagram.svelte`: a list of stages that runs across the page on a wide
 screen and down a rule on a phone. A small box-drawing diagram can still go in a fenced code block,
 so the whitespace survives.

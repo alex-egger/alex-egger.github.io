@@ -1,6 +1,5 @@
 <script lang="ts">
-	import { page } from '$app/state';
-	import { commandsFor } from '#lib/palette/commands.js';
+		import { commandsFor } from '#lib/palette/commands.js';
 	import { search } from '#lib/palette/search.js';
 	import type { Command } from '#lib/palette/types.js';
 	import { palette } from '#lib/state.svelte.js';
@@ -14,7 +13,7 @@
 	let query = $state('');
 	let chosen = $state(0);
 
-	const commands = $derived(commandsFor(page.url.pathname));
+	const commands = $derived(commandsFor());
 	const found = $derived(search(commands, query));
 
 	// A new list can be shorter than the row that was chosen, so the row on screen is worked out

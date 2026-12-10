@@ -80,6 +80,67 @@
 	}
 
 	/*
+	 * A clip that stands as a picture on the page: the write-up's opener, and the PlanSmart band
+	 * on the home page, which shows the same picture the write-up opens with. Both stand at the
+	 * prose's measure and not at the page column's, since at the full column the opener pushed the
+	 * first paragraph below the fold on a short laptop screen, and both take the prose's own size
+	 * so that 68ch is the same width here as it is there and the picture's left edge is the
+	 * paragraph's. In a hairline frame, so that it reads as a picture on the page and not as the
+	 * page's own surface. Where the browser will not play it, the poster is that picture already.
+	 */
+	.writeup-opener,
+	.plansmart {
+		font-size: 1.0625rem;
+	}
+	.writeup-clip,
+	.plansmart-clip {
+		display: block;
+		width: 100%;
+		max-width: 68ch;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		border: 1px solid var(--color-line-dark);
+		border-radius: 4px;
+		background: var(--color-void);
+	}
+
+	/*
+	 * The figures stand over the thing they count. The clip behind them is dimmed and masked at
+	 * the top and the bottom, so that it reads as a field behind the numbers and never as a
+	 * picture with an edge. Where the browser will not play it, the poster is that field already.
+	 */
+	.stats {
+		position: relative;
+		overflow: hidden;
+	}
+	.stats-field {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		/* Down a phone the whole frame fits, so the picture is placed by its left edge: the light then stands clear of the label under it. */
+		object-position: left top;
+		opacity: 0.42;
+		mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 76%, transparent 100%);
+		pointer-events: none;
+	}
+	/*
+	 * Where the figures stand four across, the band is a wide, shallow strip and the picture is
+	 * cropped to a slice of it. The slice is chosen by its one bright thing: the signal light sits
+	 * a fixed distance down the band, clear of the label row and the figures' rules, whatever the
+	 * width of the window. A percentage crop would let it drift into a figure. The figure in the
+	 * sum is the light's own row in the clip, 58 of its 1344 pixels across. The minimum holds the
+	 * picture's top edge at the band's where the band is too shallow to give the light that room
+	 * without showing the page behind it.
+	 */
+	@media (min-width: 48rem) {
+		.stats-field {
+			object-position: 50% min(0px, calc(3rem - 58 / 1344 * 100vw));
+		}
+	}
+
+	/*
 	 * The pipeline: seven steps along a rule, a mark at each. A mark is lit once its step has come
 	 * up; with the script the strip starts dark and lights in sequence as it arrives.
 	 */

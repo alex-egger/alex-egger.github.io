@@ -47,8 +47,7 @@
 
 	const nav = [
 		{ href: '/resume/', label: 'Résumé' },
-		{ href: '/plansmart/', label: 'PlanSmart' },
-		{ href: '/notes/', label: 'Notes' }
+		{ href: '/plansmart/', label: 'PlanSmart' }
 	];
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -57,7 +56,19 @@
 		url: site.url,
 		email: `mailto:${site.email}`,
 		jobTitle: 'AI / agent engineer',
+		description: site.description,
 		address: { '@type': 'PostalAddress', addressLocality: site.location },
+		/* The résumé's own Skills section, as the things a search may ask about. */
+		knowsAbout: [
+			'Python',
+			'Rust',
+			'TypeScript',
+			'SQL',
+			'AI agents',
+			'Large language model inference',
+			'PostgreSQL',
+			'Docker'
+		],
 		sameAs: [site.github]
 	};
 
@@ -110,7 +121,7 @@
 	<link rel="icon" href="/favicon-16x16.png" sizes="16x16" type="image/png" />
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-	<link rel="alternate" type="application/rss+xml" title="{site.name} · notes" href="/rss.xml" />
+	<link rel="alternate" type="application/rss+xml" title="{site.name} · writing" href="/rss.xml" />
 	<link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
 	<link rel="preload" href={geistMonoUrl} as="font" type="font/woff2" crossorigin="anonymous" />
 	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->

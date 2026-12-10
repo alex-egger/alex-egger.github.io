@@ -8,6 +8,5 @@
 	</p>
 	<p class="label mt-8 flex flex-wrap gap-x-6 gap-y-2">
 		<a class="link" href="/">← Home</a>
-		<a class="link" href="/notes/">Notes</a>
 	</p>
 </PageBand>

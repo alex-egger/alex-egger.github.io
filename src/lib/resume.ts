@@ -1,4 +1,4 @@
-// The résumé, in the words of the one-page PDF (docs/resume-v10.tex, December 2026), so that the
+// The résumé, in the words of the one-page PDF (docs/resume-v11.tex, December 2026), so that the
 // two never disagree. The home page shows the short form of the same entries: the years in place
 // of the months, and one line in place of the bullets.
 import { refinery, unsafeBlocks } from './refinery.js';
@@ -34,6 +34,10 @@ export type Skill = {
 	/** The same list, shorter, for the home page. */
 	short: string;
 };
+
+/** The three facts that stand under the name, on the page, in the PDF and in the text file. */
+export const clearance =
+	'U.S. Citizen · Eligible for DoD Security Clearance · Open to Relocation';
 
 export const summary =
 	'I build AI systems that have to survive real work. Most recently that was PlanSmart, where I was the founding engineer and, for most of its life, the only one: a platform that reads hundreds of pages of building plans and tells a reviewer what to check. I write async Rust and Python, and I spend most of my time on what goes wrong: a model that won’t stop, a job that hangs, a page that costs a dollar.';
@@ -97,7 +101,7 @@ export const projects: Entry[] = [
 		bullets: [
 			`Built a local-first terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result; ${refinery.tools} workspace-sandboxed native tools; with no API key it runs a local model engine (about 50 tokens a second on a laptop CPU) and image model, and nothing leaves the machine.`,
 			'Built the guardrails: a fail-closed approval gate where every tool, not only the shell, waits for the user’s answer; process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.',
-			`Built git-worktree-native swarms — dependency-aware DAGs dispatched in path-disjoint waves — and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. ${refinery.lines}k lines, ${refinery.tests} tests, ${unsafeBlocks(refinery.unsafe)}; ${refinery.start} start, ${refinery.size}.`,
+			`Built git-worktree-native swarms — dependency-aware DAGs dispatched in path-disjoint waves — and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. ${refinery.lines}k lines, ${refinery.tests.toLocaleString('en-US')} tests, ${unsafeBlocks(refinery.unsafe)}; ${refinery.start} to start, ${refinery.memory} peak memory, ${refinery.size} binary.`,
 			'Added forty read-only specialist roles (OSINT, quant research, radar, sonar, CFO and more), each with its own tools and method; forty-five skills loaded on demand; and SQLite memory on sqlx, every query checked against the schema at compile time.'
 		],
 		stack: 'github.com/alex-egger/refinery'

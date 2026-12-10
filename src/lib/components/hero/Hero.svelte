@@ -1,7 +1,6 @@
 <script lang="ts">
-	import Terminal from '#lib/components/terminal/Terminal.svelte';
+	import Demo from '#lib/components/terminal/Demo.svelte';
 	import LinkList from '#lib/components/ui/LinkList.svelte';
-	import { sessions } from '#lib/sessions.js';
 	import { site } from '#lib/site.js';
 	import HeroField from './HeroField.svelte';
 
@@ -22,19 +21,15 @@
 			<p class="tag">AI / agent engineer</p>
 			<p class="tag tabular-nums">39.10° N · 94.58° W</p>
 		</div>
-		<h1 class="display mt-6" data-decode>
-			<span class="block">A language model</span>
-			<span class="block">is not a product.</span>
-			<span class="block">
-				<span class="sm:inline">The system</span>
-				<span class="block sm:inline">around it is.</span>
-			</span>
+		<h1 class="display-md mt-6" data-decode>
+			Conjuring intelligence from&nbsp;silicon for the physical world.
 		</h1>
 		<p class="mt-7 max-w-3xl text-lg leading-relaxed text-muted-dark sm:text-xl" data-in>
 			I’m a software engineer in Kansas City. For most of its life I was the only engineer at
-			PlanSmart, where I built a system that reads building plans and tells a reviewer what to
-			check. Now I write <a class="link" href={site.refinery}>refinery</a>, a coding agent that runs
-			in your terminal on your own machine. Most of the work is in what happens when things go
+			PlanSmart, which took in building plans and sent back a compliance report. I built the
+			validation and permitting rules, the CAD work, and the workflow automation that sat in
+			between. Now I write <a class="link" href={site.refinery}>refinery</a>, a coding agent that
+			runs in your terminal on your own machine. Most of the work is in what happens when things go
 			wrong: a model that won’t stop, a job that hangs, a page that costs a dollar.
 		</p>
 		<div class="mt-8">
@@ -42,11 +37,11 @@
 		</div>
 	</div>
 
-	<Terminal
+	<Demo
 		wide
 		class="mt-8 sm:mt-10"
-		{sessions}
-		caption="refinery, replayed · the y is yours"
-		note="real sessions, byte for byte"
+		src="/media/refinery-demo.gif"
+		poster="/media/refinery-demo-poster.webp"
+		alt="refinery in a terminal: a prompt typed with an @ mention, the agent's first read waiting for an answer, then a table that maps the crate; a fan-out starts three research subagents, one per layer of the crate, each in its own git worktree; and a shell command asks before it runs and prints three commits."
 	/>
 </section>

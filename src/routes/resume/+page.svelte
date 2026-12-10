@@ -1,7 +1,14 @@
 <script lang="ts">
 	import Row from '#lib/components/ui/Row.svelte';
 	import PageBand from '#lib/components/ui/PageBand.svelte';
-	import { education, projects, roles as experience, skills, summary } from '#lib/resume.js';
+	import {
+		clearance,
+		education,
+		projects,
+		roles as experience,
+		skills,
+		summary
+	} from '#lib/resume.js';
 	import { site } from '#lib/site.js';
 
 	// The entries, the education and the skills are in src/lib/resume.ts, in the words of the
@@ -16,6 +23,7 @@
 	<meta name="description" content={description} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
+	<link rel="alternate" type="text/plain" href="/resume.txt" title="Résumé, plain text" />
 </svelte:head>
 
 <PageBand label="Résumé" title={site.name}>
@@ -26,9 +34,7 @@
 		<span aria-hidden="true"> · </span>
 		<a class="link" href={site.github}>github.com/alex-egger</a>
 	</p>
-	<p class="label mt-3 text-muted-dark">
-		U.S. Citizen · Eligible for DoD Security Clearance · Open to Relocation
-	</p>
+	<p class="label mt-3 text-muted-dark">{clearance}</p>
 	<p class="no-print label mt-8 flex flex-wrap gap-x-6 gap-y-2">
 		<a class="link" href="/alexander-egger-resume.pdf" download>
 			Download the PDF (December 2026) ↓

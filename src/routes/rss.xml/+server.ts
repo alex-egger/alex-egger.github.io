@@ -1,5 +1,5 @@
 import { metadata as plansmart } from '../../content/plansmart.md';
-import { notes, type Piece } from '#lib/notes.js';
+import type { Piece } from '#lib/piece.js';
 import { site } from '#lib/site.js';
 
 export const prerender = true;
@@ -23,16 +23,13 @@ export function GET() {
 			<pubDate>${pubDate(piece.date)}</pubDate>
 			<description>${escape(piece.description)}</description>
 		</item>`;
-	const items = [
-		...notes.map((note) => item(`/notes/${note.slug}/`, note)),
-		item('/plansmart/', plansmart)
-	].join('');
+	const items = item('/plansmart/', plansmart);
 
 	const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>${escape(site.name)} · writing</title>
-		<link>${site.url}/notes/</link>
+		<link>${site.url}/</link>
 		<description>${escape(site.description)}</description>
 		<language>en-us</language>
 		<atom:link rel="self" type="application/rss+xml" href="${site.url}/rss.xml" />${items}
