@@ -75,6 +75,9 @@
 %  - (2026-12-10) istari's tests follow the repository: 144 -> 187 -> 212, which is what pytest
 %    collects.
 %  - (2026-12-10) refinery recounted after the TUI refactor: 1,362 -> 1,366 tests.
+%  - (2026-12-10) lembas: the 62 tests are the whole workspace (10 in core, 52 in machine). The
+%    sentence set them beside the nine tools, which are machine's alone, so it read as theirs.
+%    It now says "62 tests across the workspace".
 
 \documentclass[letterpaper, 10pt]{article}
 
@@ -230,7 +233,7 @@
 
 	\role{\textbf{lembas} --- small, dense MCP servers in Rust \ $|$ \ \href{https://github.com/alex-egger/lembas-mcp}{\emph{github.com/alex-egger/lembas-mcp}}}{2026}
 	\resumeItemListStart
-	\resumeItem{Built MCP servers that treat the answer as the product: typed args and answers with a published \texttt{outputSchema}, a byte ceiling that says what it left out, and read-only by construction. Nine tools over \texttt{/proc} and \texttt{/sys}, 62 tests, MIT.}
+	\resumeItem{Built MCP servers that treat the answer as the product: typed args and answers with a published \texttt{outputSchema}, a byte ceiling that says what it left out, and read-only by construction. Nine tools over \texttt{/proc} and \texttt{/sys}; 62 tests across the workspace, MIT.}
 	\resumeItemListEnd
 
 	\role{\textbf{istari} --- local-first ReAct agents on llama.cpp \ $|$ \ \href{https://github.com/alex-egger/istari}{\emph{github.com/alex-egger/istari}}}{2026}

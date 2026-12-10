@@ -110,7 +110,7 @@ export const projects: Entry[] = [
 		when: '2026',
 		url: site.lembas,
 		bullets: [
-			'Built MCP servers that treat the answer as the product: typed args and answers with a published <code>outputSchema</code>, a byte ceiling that says what it left out, and read-only by construction. Nine tools over <code>/proc</code> and <code>/sys</code>, 62 tests, MIT.'
+			'Built MCP servers that treat the answer as the product: typed args and answers with a published <code>outputSchema</code>, a byte ceiling that says what it left out, and read-only by construction. Nine tools over <code>/proc</code> and <code>/sys</code>; 62 tests across the workspace, MIT.'
 		],
 		stack: 'github.com/alex-egger/lembas-mcp'
 	},
