@@ -130,13 +130,6 @@ It is split three ways, so that each part can be read on its own:
   the largest thing the page loads and nothing on it is needed to read the page, so it is imported
   after the first frame and an idle moment rather than while the page is still arriving.
 
-Two casts were recorded against a scripted stand-in model. The third ran with no API key, on the
-model the TUI runs on this machine. To record one, the TUI runs on a pty with a scratch `HOME`, a
-scratch workspace and a fake key; a script types the prompt, keeps everything the TUI writes with
-its timing, and marks each approval (`m` events, named `approval`, with the call's text). The cast
-ends at an `end` marker. The poster in `static/media/` is a frame of the same session and stands in
-until the emulator is up.
-
 ## The command palette
 
 `/` or Ctrl/Cmd+K, as in the TUI. The palette lists the pages and two links, and the letters of a
