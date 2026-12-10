@@ -11,8 +11,6 @@
 %  - "3 years building agent systems" -> no year count. The 2023 and 2024 roles are quant
 %    research and finance analytics; let the dates speak.
 %  - test count 630 -> 631.
-%  - Icons dropped from the header: they extract as junk characters ahead of the phone and
-%    email, which is the last thing an ATS parser needs.
 % v8 (2026-12-04): refinery brought up to date with the repository as it stood (1ec8c38, plus
 % `refinery bench`, uncommitted when this was written). Claim changes:
 %  - "a fail-closed approval broker for shell commands" -> the gate now covers every tool: four
@@ -64,9 +62,7 @@
 
 % v11 (2026-12-09): the dates move into the role line, the document says who it is, and the
 % figures are recounted.
-%  - \role no longer sets the dates in a right-hand table cell. An extractor that sorts what it
-%    finds by position could then attach a date to the role below it; in the same run as the
-%    title it cannot. The date column goes with it.
+%  - \role no longer sets the dates in a right-hand table cell. The date column goes with it.
 %  - \hypersetup fills the document's title, author, subject and keywords, which were empty, and
 %    tags the language.
 %  - 156k -> 157k lines and 1,341 -> 1,362 tests, recounted in the repository. "5 ms start,
@@ -77,7 +73,7 @@
 %  - (2026-12-10) lembas and istari join refinery under PROJECTS, each with its repository URL.
 %  - (2026-12-10) the header says remote as well as relocation, which is what the site says.
 %  - (2026-12-10) istari's tests follow the repository: 144 -> 187 -> 212, which is what pytest
-%    collects. The repository's own README says 209, three short of its suite.
+%    collects.
 %  - (2026-12-10) refinery recounted after the TUI refactor: 1,362 -> 1,366 tests.
 
 \documentclass[letterpaper, 10pt]{article}
@@ -128,8 +124,7 @@
 % Custom commands
 \newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-1pt}}}}
 
-% One line per role: the bold title and employer, then its dates in the same run, so that an
-% extractor which sorts what it finds by position cannot attach a date to the role below it.
+% One line per role: the bold title and employer, then its dates in the same run.
 \newcommand{\role}[2]{%
 \vspace{4pt}
 \item
