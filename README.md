@@ -185,18 +185,3 @@ so the whitespace survives.
 Italics are `_underscores_`. mdsvex 1.2 turns a single asterisk into `<strong>`, so `*text*`
 comes out bold, the same as `**text**`. A write-up that opens with an italic paragraph gets the
 standfirst treatment from `src/styles/prose.css`.
-
-## Publish
-
-`.github/workflows/deploy.yml` checks formatting, lints, type-checks and builds every push and pull
-request, and publishes the result when a push lands on `main`. The publish job needs the repository to be named
-`alex-egger.github.io` and Pages set to **GitHub Actions** as its source, so the site is
-served from the domain root.
-
-1. Create the public repository `alex-egger.github.io`.
-2. In the repository settings, Pages → Source → **GitHub Actions**.
-3. Push `main`. The build runs `npm ci`, `npm run format:check`, `npm run lint`, `npm run check`
-   and `npm run build`, uploads `build/`, and deploys it.
-
-A push to any other branch builds and checks, and publishes nothing, so work that should go out
-has to reach `main` first.
