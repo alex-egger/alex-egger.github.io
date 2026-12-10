@@ -11,6 +11,7 @@ export function commandsFor(): Command[] {
 		{ label: 'Home', hint: '/', run: () => void goto('/') },
 		{ label: 'Résumé', hint: '/resume/', run: () => void goto('/resume/') },
 		{ label: 'PlanSmart', hint: '/plansmart/', run: () => void goto('/plansmart/') },
+		{ label: 'How refinery works', hint: '/refinery/', run: () => void goto('/refinery/') },
 		{ label: 'Email me', hint: 'mailto', run: () => void (location.href = `mailto:${site.email}`) },
 		{
 			label: 'refinery on GitHub',

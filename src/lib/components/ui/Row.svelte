@@ -28,9 +28,12 @@
 	data-draw
 	data-section={index ? `${index} · ${label}` : undefined}
 >
-	<h2 class="row-label tag">
-		{#if index}<span class="row-index" aria-hidden="true">{index}</span>{/if}{label}
-	</h2>
+	<!--
+		The number is drawn by the stylesheet rather than written here. It is decoration: it was
+		already hidden from assistive technology, and in the text of the page it made a label read
+		as "01Why" to anything that reads a page as words.
+	-->
+	<h2 class="row-label tag" data-index={index}>{label}</h2>
 	<div class="min-w-0">
 		{@render children()}
 	</div>

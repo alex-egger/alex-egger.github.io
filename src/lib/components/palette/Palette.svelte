@@ -1,5 +1,5 @@
 <script lang="ts">
-		import { commandsFor } from '#lib/palette/commands.js';
+	import { commandsFor } from '#lib/palette/commands.js';
 	import { search } from '#lib/palette/search.js';
 	import type { Command } from '#lib/palette/types.js';
 	import { palette } from '#lib/state.svelte.js';

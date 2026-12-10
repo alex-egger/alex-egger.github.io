@@ -63,10 +63,16 @@ export default ts.config(
 	{
 		/*
 		 * Every {@html} on this site renders markup written in this repository: the résumé's
-		 * bullets and skill lists in src/lib/resume.ts, and the two <script> tags the layout
-		 * builds from JSON. Nothing a visitor types or uploads reaches any of them.
+		 * bullets and skill lists in src/lib/resume.ts, and the <script> tags the layout and the
+		 * pages build from JSON. Nothing a visitor types or uploads reaches any of them.
 		 */
-		files: ['src/routes/+layout.svelte', 'src/routes/resume/+page.svelte'],
+		files: [
+			'src/routes/+layout.svelte',
+			'src/routes/+page.svelte',
+			'src/routes/resume/+page.svelte',
+			'src/routes/refinery/+page.svelte',
+			'src/routes/plansmart/+page.svelte'
+		],
 		rules: { 'svelte/no-at-html-tags': 'off' }
 	},
 	prettier,

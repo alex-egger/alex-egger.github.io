@@ -1,4 +1,4 @@
-import { clearance, education, projects, roles, skills, summary } from '#lib/resume.js';
+import { clearance, coursework, projects, roles, skills, summary } from '#lib/resume.js';
 import { site } from '#lib/site.js';
 
 export const prerender = true;
@@ -30,16 +30,13 @@ export function GET() {
 		]),
 		'PROJECTS',
 		...projects.flatMap((entry) => [
-			`${entry.role} — ${entry.org} | ${[entry.stack, entry.when].filter(Boolean).join(' | ')}`,
+			`${entry.role} — ${entry.org} | ${[entry.url ?? entry.stack, entry.when].filter(Boolean).join(' | ')}`,
 			...entry.bullets.map((bullet) => `- ${plain(bullet)}`),
 			''
 		]),
-		'EDUCATION & COURSEWORK',
-		...education.flatMap((item) => [
-			`${item.title} — ${item.detail}`,
-			...(item.note ? [item.note] : []),
-			''
-		]),
+		'COURSEWORK',
+		coursework,
+		'',
 		'SKILLS',
 		...skills.map((skill) => `${skill.name}: ${plain(skill.items)}`)
 	];

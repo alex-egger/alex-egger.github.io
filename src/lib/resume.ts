@@ -2,6 +2,7 @@
 // two never disagree. The home page shows the short form of the same entries: the years in place
 // of the months, and one line in place of the bullets.
 import { refinery, unsafeBlocks } from './refinery.js';
+import { site } from './site.js';
 
 export type Entry = {
 	role: string;
@@ -11,6 +12,8 @@ export type Entry = {
 	/** A bullet may carry inline markup, which the résumé page renders as HTML. */
 	bullets: string[];
 	stack?: string;
+	/** Where the code is. A project links its stack to it; a role has none. */
+	url?: string;
 };
 
 /** An entry as the home page gives it. */
@@ -19,12 +22,6 @@ export type Role = Entry & {
 	years: string;
 	/** The entry in one line, in place of the bullets. */
 	line: string;
-};
-
-export type Education = {
-	title: string;
-	detail: string;
-	note?: string;
 };
 
 export type Skill = {
@@ -37,7 +34,7 @@ export type Skill = {
 
 /** The three facts that stand under the name, on the page, in the PDF and in the text file. */
 export const clearance =
-	'U.S. Citizen · Eligible for DoD Security Clearance · Open to Relocation';
+	'U.S. Citizen · Eligible for DoD Security Clearance · Open to Remote or Relocation';
 
 export const summary =
 	'I build AI systems that have to survive real work. Most recently that was PlanSmart, where I was the founding engineer and, for most of its life, the only one: a platform that reads hundreds of pages of building plans and tells a reviewer what to check. I write async Rust and Python, and I spend most of my time on what goes wrong: a model that won’t stop, a job that hangs, a page that costs a dollar.';
@@ -98,6 +95,7 @@ export const projects: Entry[] = [
 		role: 'refinery',
 		org: 'open-source coding-agent harness in Rust',
 		when: '2026',
+		url: site.refinery,
 		bullets: [
 			`Built a local-first terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result; ${refinery.tools} workspace-sandboxed native tools; with no API key it runs a local model engine (about 50 tokens a second on a laptop CPU) and image model, and nothing leaves the machine.`,
 			'Built the guardrails: a fail-closed approval gate where every tool, not only the shell, waits for the user’s answer; process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.',
@@ -105,21 +103,36 @@ export const projects: Entry[] = [
 			'Added forty read-only specialist roles (OSINT, quant research, radar, sonar, CFO and more), each with its own tools and method; forty-five skills loaded on demand; and SQLite memory on sqlx, every query checked against the schema at compile time.'
 		],
 		stack: 'github.com/alex-egger/refinery'
+	},
+	{
+		role: 'lembas',
+		org: 'small, dense MCP servers in Rust',
+		when: '2026',
+		url: site.lembas,
+		bullets: [
+			'Built MCP servers that treat the answer as the product: typed args and answers with a published <code>outputSchema</code>, a byte ceiling that says what it left out, and read-only by construction. Nine tools over <code>/proc</code> and <code>/sys</code>, 62 tests, MIT.'
+		],
+		stack: 'github.com/alex-egger/lembas-mcp'
+	},
+	{
+		role: 'istari',
+		org: 'local-first ReAct agents on llama.cpp',
+		when: '2026',
+		url: site.istari,
+		bullets: [
+			'Built a benchmark that measures what a machine can serve — which weights fit, which models really call tools, how throughput scales — and a ReAct agent on the configuration those measurements justify, reporting through a typed artifact a validator checks without trusting the model. 212 tests; local by default.'
+		],
+		stack: 'github.com/alex-egger/istari'
 	}
 ];
 
-export const education: Education[] = [
-	{
-		title: 'Park University',
-		detail: 'Business & Finance coursework · 2022 – 2025',
-		note: 'Left the MBA track to build AI systems full-time.'
-	},
-	{
-		title: 'Online',
-		detail:
-			'DeepLearning.AI Deep Learning Specialization; Stanford Online Data Science & ML; HarvardX Machine Learning'
-	}
-];
+/**
+ * The coursework, as the one line the résumé gives it. It was a section until the two projects
+ * took its room: it carries no degree, and the page has none to spare. The label is the résumé's
+ * own word for it, so a parser looking for an education field still finds one.
+ */
+export const coursework =
+	'Park University — Business & Finance, 2022–2025; DeepLearning.AI, Stanford Online and HarvardX ML.';
 
 export const skills: Skill[] = [
 	{

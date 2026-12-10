@@ -22,7 +22,13 @@
 		object-fit: cover;
 		/* The band is a window on a picture wider than itself, and it keeps the middle of the frame. */
 		object-position: 50% 50%;
-		opacity: 0.85;
+		/*
+		 * Dimmed rather than made translucent. At 85% opacity the page's own frame rules, which
+		 * stand at the edge of the text column behind everything, read through the picture as a
+		 * hairline down it. Brightness dims it by the same amount and leaves it opaque, so the
+		 * frame stays behind the band where it belongs.
+		 */
+		filter: brightness(0.85);
 		mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 80%, transparent 100%);
 	}
 </style>

@@ -4,9 +4,12 @@
 	import LinkList from '#lib/components/ui/LinkList.svelte';
 	import { refinery } from '#lib/refinery.js';
 
-	// Two pieces of work, each with what it is, one picture, and where to read more. What refinery
-	// can do is in its README, and it runs at the top of the page; this says only what it is.
+	// The two pieces of work that have a write-up of their own, each with what it is and where to
+	// read more. What refinery can do is in its README, and it runs at the top of the page; this
+	// says only what it is. lembas and istari have sections further down the page, so that nothing
+	// here is said twice.
 	const refineryLinks = [
+		{ label: 'How refinery works →', href: '/refinery/' },
 		{ label: 'refinery on GitHub ↗', href: refinery.repo },
 		{ label: 'What it can do ↗', href: `${refinery.repo}#local-first` }
 	];
@@ -24,11 +27,11 @@
 			<div class="prose mt-3">
 				<p>
 					A coding agent that lives in your terminal and runs on your own machine. Give it no API
-					key and it still works: a small model on your CPU does the thinking, and it can draw
-					pictures too, without anything leaving the computer. The parts I care most about are the
-					ones that keep it honest. No tool runs until you say yes, a run stops when it hits its
-					budget, and a swarm’s work only lands once the tests pass. I’m the only one who has worked
-					on it.
+					key and it still works: a small model on your CPU does the thinking, and it draws pictures
+					too — a 512-pixel image in about thirteen seconds, on the same laptop, with nothing
+					leaving it. The parts I care most about are the ones that keep it honest. No tool runs
+					until you say yes, a run stops when it hits its budget, and a swarm’s work only lands once
+					the tests pass. One person has built it so far; issues and pull requests are welcome.
 				</p>
 			</div>
 			<div class="mt-5">

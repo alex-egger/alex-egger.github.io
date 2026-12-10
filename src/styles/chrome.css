@@ -246,7 +246,8 @@
 		white-space: nowrap;
 	}
 	/* The section's number is the one white thing inside the brackets. */
-	.row-index {
+	.row-label[data-index]::before {
+		content: attr(data-index);
 		margin-inline-end: 0.9em;
 		color: var(--color-paper);
 		transition: color 0.4s var(--ease-out);
@@ -255,7 +256,7 @@
 	 * The section that is on the page takes the state colour, as the readout at the edge does.
 	 * Only one is ever current, and it changes as the page is read rather than all at once.
 	 */
-	.row[data-current] .row-index {
+	.row[data-current] .row-label::before {
 		color: var(--color-accent);
 	}
 

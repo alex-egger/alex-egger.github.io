@@ -22,7 +22,7 @@
 			<p class="tag tabular-nums">39.10° N · 94.58° W</p>
 		</div>
 		<h1 class="display-md mt-6" data-decode>
-			Conjuring intelligence from&nbsp;silicon for the physical world.
+			Software for the physical&nbsp;world, built to last.
 		</h1>
 		<p class="mt-7 max-w-3xl text-lg leading-relaxed text-muted-dark sm:text-xl" data-in>
 			I’m a software engineer in Kansas City. For most of its life I was the only engineer at
@@ -35,13 +35,17 @@
 		<div class="mt-8">
 			<LinkList {links} reveal />
 		</div>
+		<p class="mt-6 flex items-center gap-2.5 text-base text-paper" data-in>
+			<span class="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+			Open to AI engineering roles — remote, on-site, or relocated. Flexible on the rest.
+		</p>
 	</div>
 
 	<Demo
 		wide
 		class="mt-8 sm:mt-10"
-		src="/media/refinery-demo.gif"
+		src="/media/refinery-demo.mp4"
 		poster="/media/refinery-demo-poster.webp"
-		alt="refinery in a terminal: a prompt typed with an @ mention, the agent's first read waiting for an answer, then a table that maps the crate; a fan-out starts three research subagents, one per layer of the crate, each in its own git worktree; and a shell command asks before it runs and prints three commits."
+		alt="refinery in a terminal: it opens on a full-screen factory scene that fades as the prompt is typed; a prompt typed with an @ mention, the agent's first read waiting for an answer, then a table that maps the crate; a fan-out starts three research subagents, one per layer of the crate, each in its own git worktree; and a shell command asks before it runs and prints three commits."
 	/>
 </section>

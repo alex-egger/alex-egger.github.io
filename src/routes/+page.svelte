@@ -1,6 +1,8 @@
 <script lang="ts">
 	import Hero from '#lib/components/hero/Hero.svelte';
 	import Experience from '#lib/components/sections/Experience.svelte';
+	import Istari from '#lib/components/sections/Istari.svelte';
+	import Lembas from '#lib/components/sections/Lembas.svelte';
 	import Facts from '#lib/components/sections/Facts.svelte';
 	import Skills from '#lib/components/sections/Skills.svelte';
 	import Stats from '#lib/components/sections/Stats.svelte';
@@ -10,6 +12,7 @@
 	import Why from '#lib/components/sections/Why.svelte';
 	import WhyBand from '#lib/components/sections/WhyBand.svelte';
 	import { site } from '#lib/site.js';
+	import { istariCode, lembasCode, refineryCode } from '#lib/structured.js';
 
 	// The home page, in the order it is read: what I do, the proof, the figures, and then the
 	// sections, each of which is a component of its own under src/lib/components.
@@ -19,8 +22,13 @@
 	<title>{site.title}</title>
 	<meta name="description" content={site.description} />
 	<meta name="theme-color" content="#050506" />
+	<meta property="og:type" content="website" />
 	<meta property="og:title" content={site.title} />
 	<meta property="og:description" content={site.description} />
+	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->
+	{@html `<script type="application/ld+json">${JSON.stringify(refineryCode)}</script>`}
+	{@html `<script type="application/ld+json">${JSON.stringify(lembasCode)}</script>`}
+	{@html `<script type="application/ld+json">${JSON.stringify(istariCode)}</script>`}
 </svelte:head>
 
 <Hero />
@@ -50,6 +58,14 @@
 </div>
 
 <PlanSmart />
+
+<div class="wrap">
+	<Lembas />
+</div>
+
+<div class="wrap">
+	<Istari />
+</div>
 
 <div class="wrap pb-16 sm:pb-24">
 	<Skills />

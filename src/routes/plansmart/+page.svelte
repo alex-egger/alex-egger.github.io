@@ -4,13 +4,19 @@
 	import PageBand from '#lib/components/ui/PageBand.svelte';
 	import { formatDate } from '#lib/piece.js';
 	import { site } from '#lib/site.js';
+	import { article } from '#lib/structured.js';
 </script>
 
 <svelte:head>
 	<title>{metadata.title} · {site.name}</title>
 	<meta name="description" content={metadata.description} />
+	<meta property="og:type" content="article" />
 	<meta property="og:title" content={metadata.title} />
 	<meta property="og:description" content={metadata.description} />
+	<meta property="article:published_time" content={metadata.date} />
+	<meta property="article:author" content={site.name} />
+	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->
+	{@html `<script type="application/ld+json">${JSON.stringify(article(metadata, '/plansmart/'))}</script>`}
 </svelte:head>
 
 <PageBand label={`Write-up · ${formatDate(metadata.date)}`} title={metadata.title} />

@@ -7,10 +7,10 @@
 		{ label: 'Location', value: site.location },
 		{ label: 'Focus', value: 'Agent systems: harness, tools and limits' },
 		{ label: 'Clearance', value: 'U.S. citizen, eligible for a DoD security clearance' },
-		{ label: 'Open to', value: 'AI engineering roles, and I’d move for the right one' }
+		{ label: 'Open to', value: 'AI engineering roles — remote, on-site, or relocated' }
 	];
 </script>
 
-<Row label="Facts" index="05">
+<Row label="Facts" index="07">
 	<DefinitionGrid {items} />
 </Row>

@@ -47,7 +47,8 @@
 
 	const nav = [
 		{ href: '/resume/', label: 'Résumé' },
-		{ href: '/plansmart/', label: 'PlanSmart' }
+		{ href: '/plansmart/', label: 'PlanSmart' },
+		{ href: '/refinery/', label: 'refinery' }
 	];
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -97,8 +98,13 @@
 
 <svelte:head>
 	<meta property="og:site_name" content={site.name} />
-	<meta property="og:type" content="website" />
+	<!-- og:type is not set here: a page says what it is, so that the write-ups can be articles. -->
 	<meta property="og:url" content={site.url + page.url.pathname} />
+	<!--
+		The one address this page is meant to be found at, whatever else points at it: a query
+		string, or the plain-text and PDF twins of a page that has an address of its own.
+	-->
+	<link rel="canonical" href={site.url + page.url.pathname} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<!--
 		One image for the whole site, so every page carries it rather than only the home page. A

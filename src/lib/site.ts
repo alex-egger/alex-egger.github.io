@@ -7,5 +7,9 @@ export const site = {
 	email: 'alexegger117@pm.me',
 	github: 'https://github.com/alex-egger',
 	refinery: 'https://github.com/alex-egger/refinery',
-	location: 'Kansas City'
+	lembas: 'https://github.com/alex-egger/lembas-mcp',
+	istari: 'https://github.com/alex-egger/istari',
+	location: 'Kansas City',
+	/** The day the words on the site last changed, which the sitemap reports as their lastmod. */
+	updated: '2026-12-10'
 } as const;

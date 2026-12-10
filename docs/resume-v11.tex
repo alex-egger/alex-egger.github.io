@@ -72,6 +72,13 @@
 %  - 156k -> 157k lines and 1,341 -> 1,362 tests, recounted in the repository. "5 ms start,
 %    14 MB" said nothing about what the 14 MB was; the line now reads "5 ms to start, 14 MB peak
 %    memory, 59 MB binary", which is what docs/BENCHMARKS.md measures.
+%  - (2026-12-10) $\sim$ -> \textasciitilde{} on the two approximate figures. The math tilde
+%    extracted as U+223C, so a search for "~105k" found nothing, and the site says "~105k".
+%  - (2026-12-10) lembas and istari join refinery under PROJECTS, each with its repository URL.
+%  - (2026-12-10) the header says remote as well as relocation, which is what the site says.
+%  - (2026-12-10) istari's tests follow the repository: 144 -> 187 -> 212, which is what pytest
+%    collects. The repository's own README says 209, three short of its suite.
+%  - (2026-12-10) refinery recounted after the TUI refactor: 1,362 -> 1,366 tests.
 
 \documentclass[letterpaper, 10pt]{article}
 
@@ -115,7 +122,7 @@
 {\titlerule[2pt]}
 \vspace{-3pt}
 ]
-\titlespacing*{\section}{0pt}{6pt}{2pt}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
 
 %-------------------------
 % Custom commands
@@ -124,10 +131,10 @@
 % One line per role: the bold title and employer, then its dates in the same run, so that an
 % extractor which sorts what it finds by position cannot attach a date to the role below it.
 \newcommand{\role}[2]{%
-\vspace{5pt}
+\vspace{4pt}
 \item
 \noindent #1 \ $|$ \ {\color{dark-grey}\small #2}\par
-\vspace{4pt}%
+\vspace{3pt}%
 }
 
 \newcommand{\techstack}[1]{\vspace{0pt}\small\textit{\color{dark-grey}Stack: #1}\vspace{-2pt}}
@@ -153,7 +160,7 @@
 		\ \ $|$ \ \ \href{https://alex-egger.github.io}{alex-egger.github.io}
 		\\
 		\vspace{1pt}
-		U.S. Citizen \ $|$ \ Eligible for DoD Security Clearance \ $|$ \ Open to Relocation
+		U.S. Citizen \ $|$ \ Eligible for DoD Security Clearance \ $|$ \ Open to Remote or Relocation
 		\ $|$ \ \href{https://github.com/alex-egger}{github.com/alex-egger}
 	\end{center}
 	\vspace{-12pt}
@@ -191,7 +198,7 @@
 	\resumeItem{Designed for the failure modes production exposed: capped vision output after 65k-token runaway responses, bounded structured-output retries that never retry on truncation, and wall-clock budgets whose consistency is checked at import.}
 	\resumeItem{Built a model bake-off harness that replays the production extraction path and scores cost per page, first-try schema rate, and numeric recall, to evaluate cheaper vision models against the incumbent.}
 	\resumeItem{Built billing and access control: Stripe subscriptions plus a prepaid credit wallet priced per page by tier, with webhook idempotency; JWT auth, org API keys, and a per-member permission catalog.}
-	\resumeItem{Set the test gate --- ruff, mypy, pyright, pytest with coverage floors on money paths, Playwright e2e --- across $\sim$105k lines of non-test Python, 59 tables, and $\sim$4,300 API tests; hired and onboarded the second engineer.}
+	\resumeItem{Set the test gate --- ruff, mypy, pyright, pytest with coverage floors on money paths, Playwright e2e --- across \textasciitilde{}105k lines of non-test Python, 59 tables, and \textasciitilde{}4,300 API tests; hired and onboarded the second engineer.}
 	\resumeItemListEnd \techstack{Python, FastAPI, LangGraph, PostgreSQL, ChromaDB, PyMuPDF, Stripe, SvelteKit, TypeScript, Docker, Caddy}
 
 	\role{\textbf{AI Automation Engineer}, Independent Consultant}{Feb. 2025 -- Sep. 2025}
@@ -214,24 +221,31 @@
 
 	%-----------PROJECTS-----------
 	% v6: public, tested, and every claim here is backed by the repository.
+	% The entries mirror src/lib/resume.ts, which the site renders and resume.txt serves. Adding a
+	% repository means adding it in both places; the page has no slack, so re-check the page count.
 	\section{PROJECTS}
 	\resumeSubHeadingListStart
 	\role{\textbf{refinery} --- open-source coding-agent harness in Rust \ $|$ \ \href{https://github.com/alex-egger/refinery}{\emph{github.com/alex-egger/refinery}}}{2026}
 	\resumeItemListStart
 	\resumeItem{Built a local-first terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result; 76 workspace-sandboxed native tools; with no API key it runs a local model engine (about 50 tokens a second on a laptop CPU) and image model, and nothing leaves the machine.}
 	\resumeItem{Built the guardrails: a fail-closed approval gate where every tool, not only the shell, waits for the user's answer; process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.}
-	\resumeItem{Built git-worktree-native swarms --- dependency-aware DAGs dispatched in path-disjoint waves --- and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. 157k lines, 1,362 tests, no unsafe; 5 ms to start, 14 MB peak memory, 59 MB binary.}
+	\resumeItem{Built git-worktree-native swarms --- dependency-aware DAGs dispatched in path-disjoint waves --- and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. 157k lines, 1,366 tests, no unsafe; 5 ms to start, 14 MB peak memory, 59 MB binary.}
 	\resumeItem{Added forty read-only specialist roles (OSINT, quant research, radar, sonar, CFO and more), each with its own tools and method; forty-five skills loaded on demand; and SQLite memory on sqlx, every query checked against the schema at compile time.}
+	\resumeItemListEnd
+
+	\role{\textbf{lembas} --- small, dense MCP servers in Rust \ $|$ \ \href{https://github.com/alex-egger/lembas-mcp}{\emph{github.com/alex-egger/lembas-mcp}}}{2026}
+	\resumeItemListStart
+	\resumeItem{Built MCP servers that treat the answer as the product: typed args and answers with a published \texttt{outputSchema}, a byte ceiling that says what it left out, and read-only by construction. Nine tools over \texttt{/proc} and \texttt{/sys}, 62 tests, MIT.}
+	\resumeItemListEnd
+
+	\role{\textbf{istari} --- local-first ReAct agents on llama.cpp \ $|$ \ \href{https://github.com/alex-egger/istari}{\emph{github.com/alex-egger/istari}}}{2026}
+	\resumeItemListStart
+	\resumeItem{Built a benchmark that measures what a machine can serve --- which weights fit, which models really call tools, how throughput scales --- and a ReAct agent on the configuration those measurements justify, reporting through a typed artifact a validator checks without trusting the model. 212 tests; local by default.}
 	\resumeItemListEnd
 	\resumeSubHeadingListEnd
 
-	%-----------EDUCATION & COURSEWORK-----------
-	\section{EDUCATION \& COURSEWORK}
-	\resumeSubHeadingListStart
-	\role{Park University --- Business \& Finance coursework}{2022 -- 2025}
-	\resumeItemListStart \resumeItem{Left the MBA track to build AI systems full-time.} \resumeItemListEnd
-	\item \small \textbf{Online}: DeepLearning.AI Deep Learning Specialization; Stanford Online Data Science \& ML; HarvardX Machine Learning.
-	\resumeSubHeadingListEnd
+	% (2026-12-10) EDUCATION & COURSEWORK became the one line at the foot of the page. It carried
+	% no degree, and the two projects that took its room are proof a reader can go and check.
 
 	%-----------SKILLS-----------
 	\section{SKILLS}
@@ -242,4 +256,9 @@
 		\skill{Backend \& data}{FastAPI, Pydantic, PostgreSQL (job queues with \texttt{SKIP LOCKED}), Redis, ChromaDB; JWT/RBAC, multi-tenant scoping}
 		\skill{Tooling}{Docker, Caddy, GitHub Actions, Linux, uv, ruff, Cargo, pytest, Playwright; SvelteKit, TypeScript}
 	\end{itemize}
+
+	\vspace{2pt}
+	\begin{flushleft}
+		\small \textbf{Coursework}: Park University --- Business \& Finance, 2022--2025; DeepLearning.AI, Stanford Online and HarvardX ML.
+	\end{flushleft}
 \end{document}

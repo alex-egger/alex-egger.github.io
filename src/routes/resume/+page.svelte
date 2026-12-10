@@ -3,16 +3,17 @@
 	import PageBand from '#lib/components/ui/PageBand.svelte';
 	import {
 		clearance,
-		education,
+		coursework,
 		projects,
 		roles as experience,
 		skills,
 		summary
 	} from '#lib/resume.js';
 	import { site } from '#lib/site.js';
+	import { profile } from '#lib/structured.js';
 
-	// The entries, the education and the skills are in src/lib/resume.ts, in the words of the
-	// one-page PDF (docs/resume-v10.tex, December 2026), so the two never disagree.
+	// The entries, the coursework and the skills are in src/lib/resume.ts, in the words of the
+	// one-page PDF (docs/resume-v11.tex, December 2026), so the two never disagree.
 	const title = `Résumé · ${site.name}`;
 	const description =
 		'The résumé of Alexander Egger: PlanSmart, refinery, and the work behind them.';
@@ -21,9 +22,12 @@
 <svelte:head>
 	<title>{title}</title>
 	<meta name="description" content={description} />
+	<meta property="og:type" content="website" />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<link rel="alternate" type="text/plain" href="/resume.txt" title="Résumé, plain text" />
+	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->
+	{@html `<script type="application/ld+json">${JSON.stringify(profile)}</script>`}
 </svelte:head>
 
 <PageBand label="Résumé" title={site.name}>
@@ -81,26 +85,19 @@
 				</ul>
 				{#if entry.stack}
 					<p class="entry-stack">
-						<a class="link" href={site.refinery}>{entry.stack}</a>
+						{#if entry.url}
+							<a class="link" href={entry.url}>{entry.stack}</a>
+						{:else}
+							{entry.stack}
+						{/if}
 					</p>
 				{/if}
 			</article>
 		{/each}
 	</Row>
 
-	<Row label="Education">
-		<ul class="prose">
-			{#each education as item (item.title)}
-				<li>
-					<strong>{item.title}</strong>
-					<span class="text-muted"> — {item.detail}</span>
-					{#if item.note}
-						<br />
-						<span class="text-muted">{item.note}</span>
-					{/if}
-				</li>
-			{/each}
-		</ul>
+	<Row label="Coursework">
+		<p class="prose">{coursework}</p>
 	</Row>
 
 	<Row label="Skills">

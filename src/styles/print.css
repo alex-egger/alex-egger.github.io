@@ -92,11 +92,23 @@
 	.entry + .entry {
 		margin-block-start: 1.25rem;
 	}
+	/* A table is whole on paper: nothing scrolls, and the pinned column goes back into the flow. */
+	.measure-scroll {
+		overflow: visible;
+		background: none;
+	}
+	.measure th[scope='row'],
+	.measure thead th:first-child {
+		position: static;
+	}
+	.measure {
+		break-inside: avoid;
+	}
 	.row {
 		grid-template-columns: 5rem 1fr;
 		padding-block: 0.75rem;
 	}
-	.row-index {
+	.row-label::before {
 		display: none;
 	}
 	a {

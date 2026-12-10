@@ -1,4 +1,4 @@
-/** What a piece of writing on this site has: the PlanSmart write-up, and whatever follows it. */
+/** What a piece of writing on this site has: the PlanSmart and refinery write-ups, and whatever follows them. */
 export type Piece = {
 	title: string;
 	description: string;
