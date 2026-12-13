@@ -2,8 +2,9 @@
 	/*
 	 * The plate behind the hero: a square survey plate stood in the top right corner, so that its
 	 * subject is never cropped however narrow the window is. It is masked away from the left and
-	 * the bottom, where the words and the terminal are, and it is a picture rather than a
-	 * statement, so it is hidden from assistive technology and takes no pointer.
+	 * the bottom, where the words and the terminal are. The names it writes are the paragraph's
+	 * own words a second time, so the paragraph says them for it: the plate is taken as a
+	 * picture, hidden from assistive technology, and takes no pointer.
 	 */
 	.plate {
 		position: absolute;
@@ -78,36 +79,56 @@
 		vector-effect: non-scaling-stroke;
 	}
 	/*
-	 * Where the plate's centre falls depends on the window: on a narrow one it lands inside the
-	 * headline, and a mark on the type is a mistake rather than a detail. The linework stays and
-	 * the mark waits for room.
+	 * Where the plate's centre falls depends on the window, and a mark on the type is a mistake
+	 * rather than a detail. The centre stands level with the paragraph, so it has to wait for
+	 * the width at which the paragraph's longest line stops short of it: every width short of
+	 * that puts it on a line somewhere, on a tablet inside the paragraph and on a small laptop
+	 * just inside its last word. The linework stays, and the mark and its dial wait for room.
 	 */
 	.plate .fix,
-	.plate .fix-ring {
+	.plate .fix-ring,
+	.plate .dial {
 		display: none;
 	}
-	@media (min-width: 40rem) {
+	@media (min-width: 80rem) {
 		.plate .fix,
 		.plate .fix-ring {
 			display: block;
 		}
+		.plate .dial {
+			display: flex;
+		}
 	}
 
 	/*
-	 * The sweep: a wedge of the state colour turning once around the fix. It is a gradient on a
-	 * layer of its own, so turning it is the compositor's work and never a repaint, and it is
-	 * gone for a visitor who has asked for less movement.
+	 * The sweep: a wedge of the state colour turning once around the fix, brightest on the line
+	 * that leads. That line is drawn as a hairline sector of its own, with a short afterglow
+	 * close behind it over the long, faint wedge, so the edge reads as an edge at any size the
+	 * plate is drawn at. It is all gradient on a layer of its own, so turning it is the
+	 * compositor's work and never a repaint, and it is gone for a visitor who has asked for
+	 * less movement.
 	 */
 	.plate .sweep {
 		position: absolute;
 		inset: 0;
 		border-radius: 50%;
-		background: conic-gradient(
-			from 0deg at 50% 50%,
-			transparent 0deg,
-			transparent 280deg,
-			color-mix(in oklab, var(--color-accent) 34%, transparent) 360deg
-		);
+		background:
+			conic-gradient(
+				from 0deg at 50% 50%,
+				transparent 0deg 359.4deg,
+				color-mix(in oklab, var(--color-accent) 88%, transparent) 360deg
+			),
+			conic-gradient(
+				from 0deg at 50% 50%,
+				transparent 0deg 318deg,
+				color-mix(in oklab, var(--color-accent) 14%, transparent) 344deg,
+				color-mix(in oklab, var(--color-accent) 58%, transparent) 360deg
+			),
+			conic-gradient(
+				from 0deg at 50% 50%,
+				transparent 0deg 280deg,
+				color-mix(in oklab, var(--color-accent) 26%, transparent) 360deg
+			);
 		mask-image: radial-gradient(closest-side, #000 26%, transparent 90%);
 		animation: plate-sweep 26s linear infinite;
 		will-change: transform;
@@ -202,6 +223,132 @@
 		}
 	}
 	/*
+	 * What a contact is called: the paragraph's own words for it, set in the plate's units so the
+	 * name grows and shrinks with the plate. It arrives with its mark, holds while the mark is
+	 * lit and goes before the trace does, timed like everything else the sweep finds.
+	 */
+	.plate .name {
+		font-family: var(--font-mono);
+		font-size: 9px;
+		font-weight: 500;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		fill: var(--color-accent);
+		opacity: 0;
+		animation: plate-name 26s linear infinite;
+		animation-delay: calc(var(--at) * 26s);
+	}
+	@keyframes plate-name {
+		0% {
+			opacity: 0;
+		}
+		1.5% {
+			opacity: 1;
+		}
+		28% {
+			opacity: 0.85;
+		}
+		45% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 0;
+		}
+	}
+	/*
+	 * The dial beside the fix: the sweep's bearing, and the range of whatever it found last.
+	 * Both are counters fed by registered custom properties, so they tick with the same 26
+	 * seconds as the sweep and no script keeps time. This is the one thing on the plate that
+	 * repaints as it moves: a few dozen pixels of type, about fourteen times a second.
+	 *
+	 * The bearing is counted in hundreds and the rest, because a counter pads itself only to two
+	 * figures, and a hundred degrees is not a quarter of a turn: each of the first three hundreds
+	 * lasts a ninth of a turn more than the last does, and the last only counts to sixty. Each is
+	 * stopped a hair short of its end, so a turn ends on 359 and never shows 360, and the figure
+	 * shown is the sweep's own bearing to within a degree.
+	 */
+	.plate .dial {
+		position: absolute;
+		left: calc(50% + 1.25rem);
+		top: 50%;
+		translate: 0 -50%;
+		gap: 1rem;
+		font-family: var(--font-mono);
+		font-size: 0.6875rem;
+		font-weight: 500;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		white-space: nowrap;
+		color: color-mix(in oklab, var(--color-accent) 62%, var(--color-ink));
+		/* A halo of the page's own colour, so the figures keep their edge while the sweep is under them. */
+		text-shadow:
+			0 0 0.25rem var(--color-ink),
+			0 0 0.5rem var(--color-ink);
+	}
+	.plate .bearing,
+	.plate .range {
+		color: var(--color-accent);
+	}
+	.plate .bearing::before {
+		content: counter(hundreds) counter(rest, decimal-leading-zero);
+		counter-reset: hundreds var(--hundreds) rest var(--rest);
+		animation:
+			plate-hundreds 26s linear infinite,
+			plate-rest 26s linear infinite;
+	}
+	.plate .range::before {
+		content: counter(kilometres) '.' counter(tenths);
+		counter-reset: kilometres var(--kilometres) tenths var(--tenths);
+		animation: plate-range 26s linear infinite;
+	}
+	@keyframes plate-hundreds {
+		0%,
+		27.777% {
+			--hundreds: 0;
+		}
+		27.778%,
+		55.555% {
+			--hundreds: 1;
+		}
+		55.556%,
+		83.333% {
+			--hundreds: 2;
+		}
+		83.334%,
+		100% {
+			--hundreds: 3;
+		}
+	}
+	@keyframes plate-rest {
+		0% {
+			--rest: 0;
+		}
+		27.777% {
+			--rest: 99;
+		}
+		27.778% {
+			--rest: 0;
+		}
+		55.555% {
+			--rest: 99;
+		}
+		55.556% {
+			--rest: 0;
+		}
+		83.333% {
+			--rest: 99;
+		}
+		83.334% {
+			--rest: 0;
+		}
+		99.999% {
+			--rest: 59;
+		}
+		100% {
+			--rest: 0;
+		}
+	}
+	/*
 	 * A mark on the type is a mistake rather than a detail, so the contacts wait for more room
 	 * than the fix does: at the widths below this the headline's longest line runs past the
 	 * plate's centre, and the contacts stand further in than the line does.
@@ -214,10 +361,44 @@
 			display: block;
 		}
 	}
+	/*
+	 * A browser too old to register a custom property, before Safari 16.4 and Firefox 128, would
+	 * step the dial's numbers instead of counting them. CSS cannot ask whether it can, so the line
+	 * in the head answers for it, and there the dial stays out of the way.
+	 */
+	.no-counters .plate .dial {
+		display: none;
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.plate .sweep,
-		.plate .contacts {
+		.plate .contacts,
+		.plate .dial {
 			display: none;
 		}
 	}
+}
+
+/*
+ * The dial's numbers. Each is registered as a whole number, which is what lets a keyframe
+ * carry it from one value to the next and a counter print it.
+ */
+@property --hundreds {
+	syntax: '<integer>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --rest {
+	syntax: '<integer>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --kilometres {
+	syntax: '<integer>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --tenths {
+	syntax: '<integer>';
+	inherits: false;
+	initial-value: 0;
 }

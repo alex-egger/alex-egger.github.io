@@ -4,8 +4,8 @@
 	import { site } from '#lib/site.js';
 	import HeroField from './HeroField.svelte';
 
-	// Where the home page opens: what I do, in one sentence the headline sets up, and then the
-	// terminal, which is the proof. The light behind it is in HeroField.
+	// Where the home page opens: the craft in one line, the proof in three sentences, the facts a
+	// reader scans for, and then the terminal. The light behind it is in HeroField.
 	const links = [
 		{ label: 'refinery on GitHub ↗', href: site.refinery },
 		{ label: 'Email', href: `mailto:${site.email}` },
@@ -13,12 +13,14 @@
 	];
 
 	/*
-	 * The four things a reader scanning for a fit wants before the story: where, what may be
-	 * cleared, how long, and in what. They used to sit at the foot of the page, below the work.
+	 * The four things a reader scanning for a fit wants before the story: where, that no visa is
+	 * needed, how long, and in what. They used to sit at the foot of the page, below the work. The
+	 * clearance line waits down there for the reader it is meant for: up here it told everyone
+	 * else that this is a defense candidate.
 	 */
 	const facts = [
 		site.location,
-		site.clearance,
+		site.citizenship,
 		`In software since ${site.since}`,
 		'Rust and Python'
 	];
@@ -30,23 +32,36 @@
 	<div class="wrap pt-8 sm:pt-12">
 		<div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2" data-in>
 			<p class="tag">AI / agent engineer</p>
-			<p class="tag tabular-nums">39.10° N · 94.58° W</p>
+			<!--
+				Where the plate's fix stands, for a reader who wants it. On a phone it cost a line of
+				the first screen and said nothing that line was for.
+			-->
+			<p class="tag tabular-nums hidden sm:block">39.10° N · 94.58° W</p>
 		</div>
-		<h1 class="display-md mt-6" data-decode>AI systems that have to survive real&nbsp;work.</h1>
-		<p class="mt-7 max-w-3xl text-lg leading-relaxed text-muted-dark sm:text-xl" data-in>
-			I’m a software engineer in Kansas City. For most of its life I was the only engineer at
-			PlanSmart, which took in building plans and sent back a compliance report. I built the
-			validation and permitting rules, the CAD work, and the workflow automation that sat in
-			between. Now I write <a class="link" href={site.refinery}>refinery</a>, a coding agent that
-			runs in your terminal on your own machine. Most of the work is in what happens when things go
-			wrong: a model that won’t stop, a job that hangs, a page that costs a dollar.
+		<h1 class="display-md mt-6" data-decode>
+			I build the part of an AI system that isn’t the model.
+		</h1>
+		<!--
+			Set to 44rem rather than the 48 the measure allows: the plate's centre mark stands
+			level with this paragraph, and at the narrower measure its longest line stops short of
+			the mark from 1280 wide, where the 48 ran into it until about 1360.
+		-->
+		<p class="mt-7 max-w-[44rem] text-lg leading-relaxed text-muted-dark sm:text-xl" data-in>
+			I’m a software engineer in Kansas City. I build agent harnesses, the code around a model:
+			which tools it can call, what it has to ask before doing, how much it’s allowed to spend, and
+			how you know the job actually got done. Before that I was the founding engineer at
+			<a class="link" href="/plansmart/">PlanSmart</a>, which read building plans and sent back a
+			compliance report. Now I write <a class="link" href={site.refinery}>refinery</a>, an
+			open-source coding agent in Rust that runs in your terminal. Most of the work is in what
+			happens when things go wrong: a model that won’t stop, a job that hangs, a page that costs a
+			dollar to read.
 		</p>
 		<div class="mt-8">
 			<LinkList {links} reveal />
 		</div>
 		<p class="mt-6 flex items-center gap-2.5 text-base text-paper" data-in>
 			<span class="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
-			Open to AI engineering roles — remote, on-site, or relocated. Flexible on the rest.
+			Open to AI engineering roles and contract work. Remote, on-site, or relocated. Flexible on the rest.
 		</p>
 		<ul class="facts mt-4 flex flex-wrap gap-x-3 gap-y-1" aria-label="At a glance" data-in>
 			{#each facts as fact, at (fact)}

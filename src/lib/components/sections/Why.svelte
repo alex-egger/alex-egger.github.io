@@ -9,19 +9,21 @@
 <Row label="Why" index="05">
 	<div class="prose">
 		<p>
-			I started in finance: volatility models and an analytics platform for trading desks. I learned
-			a lot there, and I could not tell you who the work was for, so I left.
+			I started out in finance, building volatility models and an analytics platform for trading
+			desks. The longer I looked at what the industry actually does, the less I wanted any part of
+			it, so I left.
 		</p>
 		<p>
 			I want to build things that exist. A ship, an aircraft, the software that runs a factory
-			floor; work where you can stand next to the output, and where doing it well matters to the
-			person who uses it. That is why I have taken an interest in defense and manufacturing: the
-			work itself is the point.
+			floor. Things you can stand next to, where doing the job well actually matters to the person
+			using it. That’s a lot of why defense and manufacturing have my attention these days. The
+			buyers are slower and the feedback loop is brutal, and the work itself is the point.
 		</p>
 		<p>
 			I also want to push the state of the art forward, not just apply it. Most of what gets written
-			about agents is a demo with the failure modes left out. I would rather find out what breaks,
-			because in my experience the harness is where the value is made or lost.
+			about agents is a demo with the failure modes left out. I’d rather find out what breaks.
+			Everyone talks about the applications of AI and LLMs, but in my experience the harness is
+			where the value is made or lost: the devil is in the details nobody mentions.
 		</p>
 	</div>
 </Row>

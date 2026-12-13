@@ -50,20 +50,17 @@ export type Contact = {
 	d: string;
 	/** How far around a turn the sweep reaches it, zero to one. */
 	at: number;
+	/** What it is called on the plate. */
+	label: string;
+	/** Where that name starts: a little way out from the mark, on the side away from the type. */
+	tx: number;
+	ty: number;
+	/** Its range as the dial writes it, in whole tenths of a kilometre. */
+	tenths: number;
 };
 
-/** What a set of contacts needs to be drawn. */
+/** What the contacts on a plate need to be placed. */
 export type ContactOptions = {
-	/** How many. */
-	count: number;
 	/** Where the sweep turns. */
 	centre: Point;
-	/** The nearest and the farthest range a contact may stand at. */
-	inner: number;
-	outer: number;
-	/** The first and last bearing, in degrees clockwise from north. */
-	from: number;
-	to: number;
-	/** The same seed always finds the same contacts. */
-	seed: number;
 };

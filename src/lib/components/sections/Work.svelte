@@ -27,11 +27,11 @@
 			<div class="prose mt-3">
 				<p>
 					A coding agent that lives in your terminal and runs on your own machine. Give it no API
-					key and it still works: a small model on your CPU does the thinking, and it draws pictures
-					too — a 512-pixel image in about thirteen seconds, on the same laptop, with nothing
-					leaving it. The parts I care most about are the ones that keep it honest. No tool runs
-					until you say yes, a run stops when it hits its budget, and a swarm’s work only lands once
-					the tests pass. One person has built it so far; issues and pull requests are welcome.
+					key and it still works: a small model on your CPU does the thinking. It draws pictures
+					too: a 512-pixel image in about thirteen seconds, on the same laptop, with nothing leaving
+					it. The parts I care most about are the ones that keep it honest. No tool runs until you
+					say yes, a run stops when it hits its budget, and a swarm’s work only lands once the tests
+					pass. One person has built it so far; issues and pull requests are welcome.
 				</p>
 			</div>
 			<div class="mt-5">

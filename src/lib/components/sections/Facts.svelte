@@ -7,7 +7,10 @@
 		{ label: 'Location', value: site.location },
 		{ label: 'Focus', value: 'Agent systems: harness, tools and limits' },
 		{ label: 'Clearance', value: site.clearance },
-		{ label: 'Open to', value: 'AI engineering roles — remote, on-site, or relocated' }
+		{
+			label: 'Open to',
+			value: 'AI engineering roles and contract work, remote, on-site, or relocated'
+		}
 	];
 </script>
 

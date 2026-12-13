@@ -5,10 +5,15 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="theme-color" content="#050506" />
 		<script>
-			// The one line that runs before the first paint. It lets the stylesheet hold the hero
+			// The lines that run before the first paint. The first lets the stylesheet hold the hero
 			// back until the page is live; without it nothing is ever hidden, and if the app never
-			// arrives the stylesheet shows everything again by itself.
+			// arrives the stylesheet shows everything again by itself. The second says whether this
+			// browser can register a custom property, which the dial on the plate counts with and
+			// which a stylesheet cannot ask about for itself.
 			document.documentElement.classList.add('js');
+			if (!(window.CSS && CSS.registerProperty)) {
+				document.documentElement.classList.add('no-counters');
+			}
 		</script>
 		%sveltekit.head%
 	</head>

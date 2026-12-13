@@ -13,6 +13,10 @@ export function decode(headline: HTMLElement | null): () => void {
 		if (node instanceof Text && node.data.trim()) nodes.push(node);
 	}
 	if (!nodes.length) return () => {};
+	// While the letters scramble each one is a box of its own, which some screen readers take a
+	// letter at a time. The headline says its finished sentence instead, and keeps quiet about the
+	// boxes until they are plain text again.
+	headline.setAttribute('aria-label', headline.textContent?.replace(/\s+/g, ' ').trim() ?? '');
 	headline.classList.add('ready');
 
 	// Noise glyphs no wider than the cell they land in, so that the scramble stays tidy.
@@ -45,6 +49,7 @@ export function decode(headline: HTMLElement | null): () => void {
 			}
 			const word = document.createElement('span');
 			word.className = 'w';
+			word.setAttribute('aria-hidden', 'true');
 			for (const glyph of piece) {
 				const cell = document.createElement('span');
 				const width = widths[at++];
@@ -92,6 +97,7 @@ export function decode(headline: HTMLElement | null): () => void {
 			cell.textContent = final[i];
 		}
 		headline.querySelectorAll('.w').forEach((word) => word.replaceWith(word.textContent ?? ''));
+		headline.removeAttribute('aria-label');
 	};
 	raf = requestAnimationFrame(tick);
 	return finish;
