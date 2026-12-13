@@ -45,7 +45,7 @@
 		'The two fail rows failed the tool-calling gate, which is why their weights are no longer kept. The lfm2.5 row is flagged by the harness: that model reasons unconditionally, so that cell measured reasoning tokens rather than an artifact.';
 </script>
 
-<Row label="istari" index="05">
+<Row label="istari" index="04">
 	<div class="prose">
 		<p>
 			Twenty-four threads is about thirteen times slower than twelve on this laptop, so the thread

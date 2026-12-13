@@ -2,7 +2,7 @@
 	export const metadata = {
 		title: 'How PlanSmart worked',
 		description:
-			"What it took to build an AI plan-review platform as its only engineer: what it was for, why it was hard, what went wrong, and what I'd do differently. No code, no prompts, no customer details.",
+			"What it took to build an AI plan-review platform as its founding engineer: what it was for, why it was hard, what went wrong, and what I'd do differently. No code, no prompts, no customer details.",
 		date: '2026-12-02'
 	};
 </script>

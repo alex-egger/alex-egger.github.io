@@ -166,6 +166,19 @@
 	}
 
 	/*
+	 * The facts under the hero's status line: where, what may be cleared, how long, and in what.
+	 * They are short sentences rather than labels, so they take the mono face at a reading size,
+	 * in sentence case, and the hairline grey the section labels have.
+	 */
+	.facts {
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		line-height: 1.6;
+		letter-spacing: 0.01em;
+		color: var(--muted);
+	}
+
+	/*
 	 * The readout: which section is on the page, and how far down it is, running up the left edge
 	 * the way the TUI keeps its status deck. Only the script can keep it true, and only a wide
 	 * window has room for it at the edge.

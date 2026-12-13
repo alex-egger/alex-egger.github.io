@@ -25,7 +25,7 @@
 	<Clip
 		class="writeup-clip"
 		src="/media/plans-read-by-a-lime-light.mp4"
-		poster="/media/plans-read-by-a-lime-light-poster.jpg"
+		poster="/media/plans-read-by-a-lime-light-poster.webp"
 	/>
 	<figcaption class="label mt-3 text-(--muted)">
 		Illustration · a plan set being read, line by line

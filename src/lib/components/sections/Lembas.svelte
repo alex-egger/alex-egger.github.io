@@ -46,7 +46,7 @@
 	const note = 'The shell column is raw stdout from the command a person would reach for.';
 </script>
 
-<Row label="lembas" index="04">
+<Row label="lembas" index="03">
 	<div class="prose">
 		<p>
 			A tool result is not printed for a person with a scrollbar: it goes into a context window, and

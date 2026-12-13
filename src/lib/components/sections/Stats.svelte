@@ -18,7 +18,7 @@
 	<Clip
 		class="stats-field"
 		src="/media/refinery-at-dusk.mp4"
-		poster="/media/refinery-at-dusk-poster.jpg"
+		poster="/media/refinery-at-dusk-poster.webp"
 	/>
 	<div class="wrap pt-10 sm:pt-14">
 		<div class="label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-(--muted)">

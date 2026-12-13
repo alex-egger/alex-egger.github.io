@@ -55,6 +55,15 @@
 		text-transform: uppercase;
 		color: var(--muted);
 	}
+	/*
+	 * On a phone the figures scroll behind the first column, so a column name has the room to be
+	 * set at the size of the other captions, where at reading distance the smaller one was a strain.
+	 */
+	@media (max-width: 39.99rem) {
+		.measure thead th {
+			font-size: 0.75rem;
+		}
+	}
 	/* A figure's column name is short enough to hold one line, and reads as a mistake when it does not. */
 	.measure thead th.numeric {
 		white-space: nowrap;

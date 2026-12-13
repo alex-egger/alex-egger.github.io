@@ -14,8 +14,9 @@
 	import { site } from '#lib/site.js';
 	import { istariCode, lembasCode, refineryCode } from '#lib/structured.js';
 
-	// The home page, in the order it is read: what I do, the proof, the figures, and then the
-	// sections, each of which is a component of its own under src/lib/components.
+	// The home page, in the order it is read: what I do and the facts a reader scans for, the
+	// terminal and the figures as proof, the record, the work, and then why. Each section is a
+	// component of its own under src/lib/components.
 </script>
 
 <svelte:head>
@@ -35,10 +36,7 @@
 
 <Stats />
 
-<div class="wrap">
-	<Why />
-</div>
-
+<!-- One band of the page turns over to a picture. Nothing inside it knows. -->
 <WhyBand
 	src="/media/why-band-workstation.webp"
 	alt="A generated picture of a workstation at night: a mechanical keyboard, a small machine tower with one lime-green status light, a coiled cable and an open notebook on a dark desk, with the rest of the room in shadow."
@@ -51,7 +49,7 @@
 <!-- One band of the page turns over to a sheet. Nothing inside it knows. -->
 <div class="paper" data-sheet>
 	<div class="wrap">
-		<Row label="Selected work" index="03" roomy>
+		<Row label="Selected work" index="02" roomy>
 			<Work />
 		</Row>
 	</div>
@@ -65,6 +63,10 @@
 
 <div class="wrap">
 	<Istari />
+</div>
+
+<div class="wrap">
+	<Why />
 </div>
 
 <div class="wrap pb-16 sm:pb-24">

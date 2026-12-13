@@ -146,10 +146,27 @@
 	<header class="site-header grain">
 		<nav
 			aria-label="Main"
-			class="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-3 sm:py-4"
+			class="wrap grid grid-cols-[1fr_auto] items-center gap-x-8 gap-y-1 py-3 sm:flex sm:items-center sm:justify-between sm:py-4"
 		>
 			<a href="/" class="label link text-paper/90 hover:text-paper">Alexander Egger</a>
-			<ul class="flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-6 lg:gap-x-8">
+			<!--
+				On a phone the name and the GitHub link share the first row and the pages share the
+				second, spread across the width: the five links do not fit on one row, and a list left
+				to wrap for itself leaves the last link alone on a row of its own. From the small size
+				up the GitHub link stands back in among the others, so it is in the markup twice and
+				only one of the two is ever showing. Each is where it is read: the focus order follows
+				the rows on a phone and the one line on a wider page.
+			-->
+			<a
+				href={site.github}
+				rel="me"
+				class="label link text-muted-dark hover:text-paper col-start-2 row-start-1 justify-self-end sm:hidden"
+			>
+				GitHub <span aria-hidden="true">↗</span>
+			</a>
+			<ul
+				class="col-span-2 row-start-2 flex w-full flex-wrap justify-between gap-x-3 gap-y-1 sm:w-auto sm:justify-start sm:gap-x-6 lg:gap-x-8"
+			>
 				{#each nav as item (item.href)}
 					<li>
 						<a
@@ -172,7 +189,7 @@
 						<span class="sr-only">Commands</span>
 					</button>
 				</li>
-				<li>
+				<li class="hidden sm:block">
 					<a href={site.github} rel="me" class="label link text-muted-dark hover:text-paper">
 						GitHub <span aria-hidden="true">↗</span>
 					</a>

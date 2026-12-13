@@ -6,7 +6,7 @@
 	const items = [
 		{ label: 'Location', value: site.location },
 		{ label: 'Focus', value: 'Agent systems: harness, tools and limits' },
-		{ label: 'Clearance', value: 'U.S. citizen, eligible for a DoD security clearance' },
+		{ label: 'Clearance', value: site.clearance },
 		{ label: 'Open to', value: 'AI engineering roles — remote, on-site, or relocated' }
 	];
 </script>

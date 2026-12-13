@@ -13,7 +13,7 @@
 			<Clip
 				class="plansmart-clip"
 				src="/media/plans-read-by-a-lime-light.mp4"
-				poster="/media/plans-read-by-a-lime-light-poster.jpg"
+				poster="/media/plans-read-by-a-lime-light-poster.webp"
 			/>
 		</figure>
 		<p class="label mt-4">

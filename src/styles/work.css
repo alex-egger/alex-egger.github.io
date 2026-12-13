@@ -153,6 +153,15 @@
 	.pipeline .label {
 		font-size: 0.6875rem;
 	}
+	/*
+	 * Down a phone the steps stand one under another, so each has the whole column to itself and its
+	 * name can be set at the size of every other caption on the page rather than a step below it.
+	 */
+	@media (max-width: 39.99rem) {
+		.pipeline .label {
+			font-size: 0.75rem;
+		}
+	}
 	.pipeline li {
 		position: relative;
 		padding-block: 0.5rem;
@@ -283,6 +292,12 @@
 		font-size: 0.6875rem;
 		letter-spacing: 0.04em;
 		color: var(--muted);
+	}
+	/* On a phone the figures are a step below the reading size, so the tier counts come up to it. */
+	@media (max-width: 39.99rem) {
+		.diagram .tier {
+			font-size: 0.75rem;
+		}
 	}
 	.diagram .tier i {
 		display: block;

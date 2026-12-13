@@ -11,6 +11,17 @@
 		{ label: 'Email', href: `mailto:${site.email}` },
 		{ label: 'Résumé', href: '/resume/' }
 	];
+
+	/*
+	 * The four things a reader scanning for a fit wants before the story: where, what may be
+	 * cleared, how long, and in what. They used to sit at the foot of the page, below the work.
+	 */
+	const facts = [
+		site.location,
+		site.clearance,
+		`In software since ${site.since}`,
+		'Rust and Python'
+	];
 </script>
 
 <section class="hero grain">
@@ -21,9 +32,7 @@
 			<p class="tag">AI / agent engineer</p>
 			<p class="tag tabular-nums">39.10° N · 94.58° W</p>
 		</div>
-		<h1 class="display-md mt-6" data-decode>
-			Software for the physical&nbsp;world, built to last.
-		</h1>
+		<h1 class="display-md mt-6" data-decode>AI systems that have to survive real&nbsp;work.</h1>
 		<p class="mt-7 max-w-3xl text-lg leading-relaxed text-muted-dark sm:text-xl" data-in>
 			I’m a software engineer in Kansas City. For most of its life I was the only engineer at
 			PlanSmart, which took in building plans and sent back a compliance report. I built the
@@ -39,6 +48,20 @@
 			<span class="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
 			Open to AI engineering roles — remote, on-site, or relocated. Flexible on the rest.
 		</p>
+		<ul class="facts mt-4 flex flex-wrap gap-x-3 gap-y-1" aria-label="At a glance" data-in>
+			{#each facts as fact, at (fact)}
+				<li class="flex items-center">
+					<!--
+						The dots part facts that share a line. On a phone few of them do, and a dot that
+						began a line on its own read as a stray mark, so there the space does it alone.
+					-->
+					{#if at > 0}<span class="mr-3 hidden select-none sm:inline" aria-hidden="true">
+							·
+						</span>{/if}
+					{fact}
+				</li>
+			{/each}
+		</ul>
 	</div>
 
 	<Demo
