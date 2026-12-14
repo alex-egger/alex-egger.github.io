@@ -30,7 +30,7 @@ export function GET() {
 		]),
 		'PROJECTS',
 		...projects.flatMap((entry) => [
-			`${entry.role} — ${entry.org} | ${[entry.url ?? entry.stack, entry.when].filter(Boolean).join(' | ')}`,
+			`${entry.role} · ${entry.org} | ${[entry.url ?? entry.stack, entry.when].filter(Boolean).join(' | ')}`,
 			...entry.bullets.map((bullet) => `- ${plain(bullet)}`),
 			''
 		]),

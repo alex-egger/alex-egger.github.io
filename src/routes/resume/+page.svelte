@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Row from '#lib/components/ui/Row.svelte';
 	import PageBand from '#lib/components/ui/PageBand.svelte';
+	import PreviewImage from '#lib/components/ui/PreviewImage.svelte';
 	import {
 		clearance,
 		coursework,
@@ -9,7 +10,7 @@
 		skills,
 		summary
 	} from '#lib/resume.js';
-	import { site } from '#lib/site.js';
+	import { previews, site } from '#lib/site.js';
 	import { profile } from '#lib/structured.js';
 
 	// The entries, the coursework and the skills are in src/lib/resume.ts, in the words of the
@@ -17,6 +18,18 @@
 	const title = `Résumé · ${site.name}`;
 	const description =
 		'The résumé of Alexander Egger: PlanSmart, refinery, and the work behind them.';
+
+	/*
+	 * The write-up behind an entry, where there is one, found by the entry's organisation or its
+	 * name. It is a way round the site and not a line of the résumé, so it stays off paper, where
+	 * the page has to match the PDF.
+	 */
+	const writeups: Record<string, { href: string; label: string }> = {
+		'2Build AI · PlanSmart': { href: '/plansmart/', label: 'How PlanSmart worked →' },
+		refinery: { href: '/refinery/', label: 'How refinery works →' }
+	};
+	const writeupFor = (entry: { org: string; role: string }) =>
+		writeups[entry.org] ?? writeups[entry.role];
 </script>
 
 <svelte:head>
@@ -29,6 +42,9 @@
 	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->
 	{@html `<script type="application/ld+json">${JSON.stringify(profile)}</script>`}
 </svelte:head>
+
+<!-- Outside the head: a component carries its own head tags up, and cannot stand inside the head. -->
+<PreviewImage {...previews.resume} />
 
 <PageBand label="Résumé" title={site.name}>
 	<p class="mt-5">
@@ -54,6 +70,7 @@
 
 	<Row label="Experience">
 		{#each experience as entry (entry.when)}
+			{@const writeup = writeupFor(entry)}
 			<article class="entry">
 				<div class="entry-head">
 					<h3 class="entry-title">{entry.role} <span class="org">· {entry.org}</span></h3>
@@ -67,12 +84,16 @@
 				{#if entry.stack}
 					<p class="entry-stack">{entry.stack}</p>
 				{/if}
+				{#if writeup}
+					<p class="no-print mt-2"><a class="link" href={writeup.href}>{writeup.label}</a></p>
+				{/if}
 			</article>
 		{/each}
 	</Row>
 
 	<Row label="Projects">
 		{#each projects as entry (entry.role)}
+			{@const writeup = writeupFor(entry)}
 			<article class="entry">
 				<div class="entry-head">
 					<h3 class="entry-title">{entry.role} <span class="org">· {entry.org}</span></h3>
@@ -91,6 +112,9 @@
 							{entry.stack}
 						{/if}
 					</p>
+				{/if}
+				{#if writeup}
+					<p class="no-print mt-2"><a class="link" href={writeup.href}>{writeup.label}</a></p>
 				{/if}
 			</article>
 		{/each}

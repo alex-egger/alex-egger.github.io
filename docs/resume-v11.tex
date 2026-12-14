@@ -78,6 +78,24 @@
 %  - (2026-12-10) lembas: the 62 tests are the whole workspace (10 in core, 52 in machine). The
 %    sentence set them beside the nine tools, which are machine's alone, so it read as theirs.
 %    It now says "62 tests across the workspace".
+% v11 (2026-12-12): a copy pass, so the page reads the way its owner talks. No em-dashes anywhere;
+% the role and its organisation are now joined by a middle dot, as on the site. Claim changes:
+%  - A sixth PlanSmart bullet with the outcome: it reviewed residential and commercial plans,
+%    among them a 1.1 GB skyscraper PDF, a Chick-fil-A and a Holiday Inn; a commercial set of
+%    800-plus megabytes went through in about four hours; a defense contractor used it for
+%    military work; the company ended for lack of funding. The dates stay Oct 2025 to
+%    Sep 2026. The forty man-hours he guesses a manual review would have taken is a guess, so
+%    it is not here.
+%  - (2026-12-14) The contractor lost its nationality, so the sentence says "a defense
+%    contractor". The nationality was the one detail that could name a customer, and to a
+%    reader who looks for discretion it read as one.
+%  - The summary is rewritten around the site's headline: agent harnesses, PlanSmart, refinery,
+%    and what goes wrong. Four sentences, one colon.
+%  - (2026-12-14) The site's headline is now "I build agent harnesses. The model is the easy
+%    part.", so the summary opens on the same words rather than on the older line about the part
+%    of an AI system that is not the model.
+%  - The pipeline, failure-mode, billing and test-gate bullets, the specialist bullet and the
+%    swarm and istari bullets are rewritten to read on a first pass. Every figure stayed.
 
 \documentclass[letterpaper, 10pt]{article}
 
@@ -125,11 +143,11 @@
 
 %-------------------------
 % Custom commands
-\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-1pt}}}}
+\newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
 
 % One line per role: the bold title and employer, then its dates in the same run.
 \newcommand{\role}[2]{%
-\vspace{4pt}
+\vspace{3pt}
 \item
 \noindent #1 \ $|$ \ {\color{dark-grey}\small #2}\par
 \vspace{3pt}%
@@ -166,11 +184,10 @@
 	%----------SUMMARY----------
 	\section{SUMMARY}
 	\begin{flushleft}
-		\small I build AI systems that have to survive real work. Most recently that was PlanSmart,
-		where I was the founding engineer and, for most of its life, the only one: a platform that
-		reads hundreds of pages of building plans and tells a reviewer what to check. I write async
-		Rust and Python, and I spend most of my time on what goes wrong: a model that won't stop, a
-		job that hangs, a page that costs a dollar.
+		\small I build agent harnesses: the code around a model. As PlanSmart's founding engineer,
+		I built one that read building plans and sent back a compliance report. I also write
+		refinery, an open-source coding agent in Rust. Most of my time goes to what goes wrong,
+		whether that's a model that won't stop, a job that hangs, or a page that costs a dollar.
 	\end{flushleft}
 	\vspace{-4pt}
 
@@ -190,13 +207,14 @@
 	%    pgvector -> ChromaDB.  "row-level tenant isolation" -> no RLS; org scoping is in application code.
 	%  - GitHub Actions gating every deploy -> workflow files are absent from this copy; confirm before sending.
 	% End date Oct -> Sep 2026 to match what you told me; background checks verify dates.
-	\role{\textbf{Founding Engineer}, 2Build AI --- PlanSmart}{Oct. 2025 -- Sep. 2026}
+	\role{\textbf{Founding Engineer}, 2Build AI \textperiodcentered{} PlanSmart}{Oct. 2025 -- Sep. 2026}
 	\resumeItemListStart
-	\resumeItem{Built the analysis pipeline: a Postgres-backed job queue (\texttt{FOR UPDATE SKIP LOCKED}, leased tasks with heartbeats) driving a PDF map-reduce with tiled vision into a 49-expert analysis graph with tiered expert bands and cross-expert deduplication.}
-	\resumeItem{Designed for the failure modes production exposed: capped vision output after 65k-token runaway responses, bounded structured-output retries that never retry on truncation, and wall-clock budgets whose consistency is checked at import.}
+	\resumeItem{Built the analysis pipeline. A Postgres-backed job queue (\texttt{FOR UPDATE SKIP LOCKED}, leased tasks with heartbeats) drove a PDF map-reduce with tiled vision, which fed a 49-expert analysis graph with tiered expert bands and cross-expert deduplication.}
+	\resumeItem{Designed for the failure modes production exposed. Vision output is capped after 65k-token runaway responses, structured-output retries are bounded and never retry on truncation, and wall-clock budgets are checked for consistency at import.}
 	\resumeItem{Built a model bake-off harness that replays the production extraction path and scores cost per page, first-try schema rate, and numeric recall, to evaluate cheaper vision models against the incumbent.}
-	\resumeItem{Built billing and access control: Stripe subscriptions plus a prepaid credit wallet priced per page by tier, with webhook idempotency; JWT auth, org API keys, and a per-member permission catalog.}
-	\resumeItem{Set the test gate --- ruff, mypy, pyright, pytest with coverage floors on money paths, Playwright e2e --- across \textasciitilde{}105k lines of non-test Python, 59 tables, and \textasciitilde{}4,300 API tests; hired and onboarded the second engineer.}
+	\resumeItem{Built billing and access control. Stripe subscriptions and a prepaid credit wallet priced per page by tier, with webhook idempotency, handled the money. JWT auth, org API keys, and a per-member permission catalog handled access.}
+	\resumeItem{Set the test gate: ruff, mypy, pyright, pytest with coverage floors on money paths, and Playwright e2e. It ran across \textasciitilde{}105k lines of non-test Python, 59 tables, and \textasciitilde{}4,300 API tests. Hired and onboarded the second engineer.}
+	\resumeItem{Reviewed residential and commercial building plans, among them a 1.1 GB skyscraper PDF, a Chick-fil-A, and a Holiday Inn. A commercial set of 800-plus megabytes went through in about four hours. A defense contractor used it for military work. The company ended for lack of funding.}
 	\resumeItemListEnd \techstack{Python, FastAPI, LangGraph, PostgreSQL, ChromaDB, PyMuPDF, Stripe, SvelteKit, TypeScript, Docker, Caddy}
 
 	\role{\textbf{AI Automation Engineer}, Independent Consultant}{Feb. 2025 -- Sep. 2025}
@@ -223,22 +241,22 @@
 	% repository means adding it in both places; the page has no slack, so re-check the page count.
 	\section{PROJECTS}
 	\resumeSubHeadingListStart
-	\role{\textbf{refinery} --- open-source coding-agent harness in Rust \ $|$ \ \href{https://github.com/alex-egger/refinery}{\emph{github.com/alex-egger/refinery}}}{2026}
+	\role{\textbf{refinery} \textperiodcentered{} open-source coding-agent harness in Rust \ $|$ \ \href{https://github.com/alex-egger/refinery}{\emph{github.com/alex-egger/refinery}}}{2026}
 	\resumeItemListStart
-	\resumeItem{Built a local-first terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result; 76 workspace-sandboxed native tools; with no API key it runs a local model engine (about 50 tokens a second on a laptop CPU) and image model, and nothing leaves the machine.}
-	\resumeItem{Built the guardrails: a fail-closed approval gate where every tool, not only the shell, waits for the user's answer; process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.}
-	\resumeItem{Built git-worktree-native swarms --- dependency-aware DAGs dispatched in path-disjoint waves --- and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. 157k lines, 1,366 tests, no unsafe; 5 ms to start, 14 MB peak memory, 59 MB binary.}
-	\resumeItem{Added forty read-only specialist roles (OSINT, quant research, radar, sonar, CFO and more), each with its own tools and method; forty-five skills loaded on demand; and SQLite memory on sqlx, every query checked against the schema at compile time.}
+	\resumeItem{Built a local-first terminal coding agent on tokio and Ratatui: a streaming multi-turn loop with typed tool arguments, bounded turns, and rate-limit recovery that resumes from the last completed tool result. 76 workspace-sandboxed native tools. With no API key it runs a local model engine (about 50 tokens a second on a laptop CPU) and image model, and nothing leaves the machine.}
+	\resumeItem{Built the guardrails: a fail-closed approval gate where every tool, not only the shell, waits for the user's answer. It adds process-group kill and output caps, secret-path refusal, turn/token/USD budgets, and a verification gate on unverified edits.}
+	\resumeItem{Built git-worktree-native swarms (dependency-aware DAGs dispatched in path-disjoint waves) and a verified merge queue that runs fmt/check/test, bisects failures, and fast-forwards only from a clean host. 157k lines, 1,366 tests, no unsafe. 5 ms to start, 14 MB peak memory, 59 MB binary.}
+	\resumeItem{Added forty read-only specialist roles, from OSINT and quant research to radar, sonar, and CFO, each with its own tools and method. Forty-five skills load on demand. SQLite memory sits on sqlx, every query checked against the schema at compile time.}
 	\resumeItemListEnd
 
-	\role{\textbf{lembas} --- small, dense MCP servers in Rust \ $|$ \ \href{https://github.com/alex-egger/lembas-mcp}{\emph{github.com/alex-egger/lembas-mcp}}}{2026}
+	\role{\textbf{lembas} \textperiodcentered{} small, dense MCP servers in Rust \ $|$ \ \href{https://github.com/alex-egger/lembas-mcp}{\emph{github.com/alex-egger/lembas-mcp}}}{2026}
 	\resumeItemListStart
-	\resumeItem{Built MCP servers that treat the answer as the product: typed args and answers with a published \texttt{outputSchema}, a byte ceiling that says what it left out, and read-only by construction. Nine tools over \texttt{/proc} and \texttt{/sys}; 62 tests across the workspace, MIT.}
+	\resumeItem{Built MCP servers that treat the answer as the product: typed args and answers with a published \texttt{outputSchema}, a byte ceiling that says what it left out, and read-only by construction. Nine tools over \texttt{/proc} and \texttt{/sys}. 62 tests across the workspace, MIT.}
 	\resumeItemListEnd
 
-	\role{\textbf{istari} --- local-first ReAct agents on llama.cpp \ $|$ \ \href{https://github.com/alex-egger/istari}{\emph{github.com/alex-egger/istari}}}{2026}
+	\role{\textbf{istari} \textperiodcentered{} local-first ReAct agents on llama.cpp \ $|$ \ \href{https://github.com/alex-egger/istari}{\emph{github.com/alex-egger/istari}}}{2026}
 	\resumeItemListStart
-	\resumeItem{Built a benchmark that measures what a machine can serve --- which weights fit, which models really call tools, how throughput scales --- and a ReAct agent on the configuration those measurements justify, reporting through a typed artifact a validator checks without trusting the model. 212 tests; local by default.}
+	\resumeItem{Built a benchmark that measures what a machine can serve (which weights fit, which models really call tools, how throughput scales) and a ReAct agent on the configuration those measurements justify, reporting through a typed artifact a validator checks without trusting the model. 212 tests, local by default.}
 	\resumeItemListEnd
 	\resumeSubHeadingListEnd
 
@@ -257,6 +275,6 @@
 
 	\vspace{2pt}
 	\begin{flushleft}
-		\small \textbf{Coursework}: Park University --- Business \& Finance, 2022--2025; DeepLearning.AI, Stanford Online and HarvardX ML.
+		\small \textbf{Coursework}: Park University, Business \& Finance, 2022--2025; DeepLearning.AI, Stanford Online and HarvardX ML.
 	\end{flushleft}
 \end{document}
