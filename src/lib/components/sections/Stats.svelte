@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Clip from '#lib/components/figures/Clip.svelte';
+	import { dusk } from '#lib/media.js';
 	import { refinery } from '#lib/refinery.js';
 
 	// Counted in the repository as it stands; the figures live with the rest of what the page says
@@ -15,11 +16,7 @@
 </script>
 
 <section class="stats" aria-label="refinery, by the numbers">
-	<Clip
-		class="stats-field"
-		src="/media/refinery-at-dusk.mp4"
-		poster="/media/refinery-at-dusk-poster.webp"
-	/>
+	<Clip class="stats-field" sources={dusk} poster="/media/refinery-at-dusk-poster.webp" />
 	<div class="wrap pt-10 sm:pt-14">
 		<div class="label flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-(--muted)">
 			<p>refinery, by the numbers</p>

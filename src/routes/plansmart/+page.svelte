@@ -4,6 +4,7 @@
 	import PageBand from '#lib/components/ui/PageBand.svelte';
 	import PreviewImage from '#lib/components/ui/PreviewImage.svelte';
 	import { formatDate } from '#lib/piece.js';
+	import { planRead } from '#lib/media.js';
 	import { previews, site } from '#lib/site.js';
 	import { article } from '#lib/structured.js';
 </script>
@@ -28,7 +29,7 @@
 <figure class="wrap writeup-opener mt-10 sm:mt-14">
 	<Clip
 		class="writeup-clip"
-		src="/media/plans-read-by-a-lime-light.mp4"
+		sources={planRead}
 		poster="/media/plans-read-by-a-lime-light-poster.webp"
 	/>
 	<figcaption class="label mt-3 text-(--muted)">

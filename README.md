@@ -73,8 +73,8 @@ over `src`, a grep for `unsafe`).
 Nothing here is written twice, and no file does more than one thing:
 
 - `src/lib/` — what the pages say (`site`, `resume`, `refinery`, `pipeline`, `piece`)
-  and what they do (`motion/`, `terminal/`, `palette/`, `plate/`). Plain modules, typed, no DOM unless
-  the thing they do is the DOM.
+  and what they do (`motion/`, `terminal/`, `palette/`, `plate/`, and `media`, the files each clip
+  is kept in). Plain modules, typed, no DOM unless the thing they do is the DOM.
 - `src/lib/components/` — every component, grouped by what it is. Nothing sits loose at the root.
   - `ui/` — the shapes several pages share: `Row` (one section, its label and its number),
     `PageBand` (the title band every reading page opens with), `ItemList` (a row with something on
@@ -84,7 +84,8 @@ Nothing here is written twice, and no file does more than one thing:
     `More`, `Why`, `Skills` and `Contact`.
   - `hero/` — `Hero` is the opening, `HeroField` its light, and `Plate` the survey plate behind it,
     over `src/lib/plate/`.
-  - `figures/` — the things that illustrate: `Denoise` (a picture resolving out of noise), `Pipeline`
+  - `figures/` — the things that illustrate: `Denoise` (a picture resolving out of noise), `Clip`
+    (a clip that plays where it may and is a still where it may not), `Pipeline`
     (the strip on the home page) and `PipelineDiagram` (the same stages in full, in the write-up).
   - `terminal/`, `palette/` — a feature each: the recording in its frame; a window and a list.
   - `error/` — `NotFound`, the body of the error pages.
@@ -115,18 +116,54 @@ What the pages say lives in `src/lib/`, typed, so that nothing is written twice:
 ## The terminal
 
 `src/lib/components/terminal/Demo.svelte` plays a recording of refinery's own TUI inside the frame
-the site draws: the take at `static/media/refinery-demo.mp4`, with `refinery-demo-poster.webp`
-standing in until it does. It is a video rather than a GIF for three reasons: it is rendered at
-the size it is shown at, where a GIF was rendered smaller and scaled up; it runs at 25 frames a
-second rather than 10, so typing looks like typing; and it is streamed rather than downloaded
-whole before it can move. Nothing is fetched until it is asked to play, which is why the poster is
-what the page is built with.
+the site draws, with `static/media/refinery-demo-poster.webp` standing in until it does. It is a
+video rather than a GIF for three reasons: it is rendered at the size it is shown at, where a GIF was
+rendered smaller and scaled up; it runs at 25 frames a second rather than 10, so typing looks like
+typing; and it is streamed rather than downloaded whole before it can move. Nothing is fetched until
+it is asked to play, which is why the poster is what the page is built with. Which file it is taken
+from is the browser's choice; see "The video files" below.
 
-It plays only where it may. For a visitor who has asked for `prefers-reduced-motion`, or whose
-browser reports the data saver, it is a still; off screen it pauses, and without script the poster
-is all there is. The recording is wider than a phone's screen, so `src/lib/terminal/pane.ts`
-watches for that: while the pane runs wider than the screen it marks it and gives the keyboard a
-stop it can scroll from, and the hint under the frame says the rest is a scroll away.
+It plays only where it may. For a visitor who has asked for `prefers-reduced-motion`, whose browser
+reports the data saver, or whose connection the browser rates at 2G or slower, it is a still; off
+screen it pauses, and without script the poster is all there is.
+
+From the small breakpoint up the recording is shown in a screen that scrolls. It is wider than the
+screen, so `src/lib/terminal/pane.ts` watches for that: while the pane runs wider than the screen it
+marks it and gives the keyboard a stop it can scroll from, and the hint under the frame says the
+rest is a scroll away. On a phone there is no room for that, so the whole take is fitted to the
+column and a button over it opens the video in the full screen, where it plays whatever the page
+would have decided for it. `src/styles/terminal-frame.css` says when each of those is; the component
+says what the button does.
+
+## The video files
+
+The three takes on the site are each kept in four files: AV1 and H.264, at the size they are shown
+at from the small breakpoint up and at half of that for a phone. `src/lib/media.ts` lists them for
+each take, and `Clip.svelte` and `Demo.svelte` take a list as `sources` and write each entry as a
+`<source>`. A browser takes the first file that is meant for its screen and whose coding it can
+play. The hero costs a phone that plays AV1 644 KB where it cost 2.8 MB, and an iPhone 1.1 MB.
+Every file opens with its index, so the first frame does not wait for the last.
+
+There are no masters. The files were made from the clips as they were first published, so the
+untouched originals are in this repository's history and nowhere else. Each is made with ffmpeg, and
+a phone file is the same command with `-vf scale=1080:486:flags=lanczos` (the hero) or
+`-vf scale=672:384:flags=lanczos` (the other two) added:
+
+```sh
+ffmpeg -i original.mp4 -c:v libsvtav1 -preset 6 -crf <n> -pix_fmt yuv420p -movflags +faststart -an out.mp4
+ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf <n> -pix_fmt yuv420p -movflags +faststart -an out.mp4
+```
+
+| take                         | AV1, wide | AV1, phone | H.264, wide | H.264, phone |
+| ---------------------------- | --------- | ---------- | ----------- | ------------ |
+| `refinery-demo`              | 40        | 44         | 24          | 22           |
+| `refinery-at-dusk`           | 50        | 46         | 28          | 28           |
+| `plans-read-by-a-lime-light` | 40        | 46         | 28          | 28           |
+
+The hero is kept gentler than its scores alone would ask for. Its opening second is fine lines, and
+they are the first thing a harder setting gives up. The numbers clip sits dimmed behind the figures,
+where nothing of that shows. The codec string in each `type` is read from the file's own header, the
+`av1C` or `avcC` box, level included.
 
 ## The command palette
 

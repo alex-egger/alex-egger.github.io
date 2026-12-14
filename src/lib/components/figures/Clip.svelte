@@ -1,12 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { prefersReducedMotion, savesData } from '#lib/motion/env.js';
+	import { staysStill } from '#lib/motion/env.js';
+	import type { Take } from '#lib/media.js';
 
 	// A clip that plays where it may and is a still where it may not: nothing moves for a visitor
-	// who has asked for less movement, and nothing is fetched for one whose connection is paying
-	// by the byte. It carries no sound and says nothing the words beside it do not, so it is
-	// hidden from assistive technology and takes no pointer.
-	let { src, poster, class: className }: { src: string; poster: string; class?: string } = $props();
+	// who has asked for less movement, and nothing is fetched for one whose connection is slow or
+	// paying by the byte. It carries no sound and says nothing the words beside it do not, so it is
+	// hidden from assistive technology and takes no pointer. Which file it is taken from is the
+	// browser's choice among its sources, in the order they are given (src/lib/media.ts).
+	let {
+		sources,
+		poster,
+		class: className
+	}: { sources: Take; poster: string; class?: string } = $props();
 
 	let video: HTMLVideoElement;
 	// Still until the browser has been asked, which is the only place the answer exists.
@@ -14,7 +20,7 @@
 	let inView = $state(false);
 
 	onMount(() => {
-		still = prefersReducedMotion() || savesData();
+		still = staysStill();
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				inView = entry.isIntersecting;
@@ -41,11 +47,14 @@
 <video
 	bind:this={video}
 	class="clip {className ?? ''}"
-	{src}
 	{poster}
 	muted
 	loop
 	playsinline
 	preload="none"
 	aria-hidden="true"
-></video>
+>
+	{#each sources as source (source.src)}
+		<source src={source.src} type={source.type} media={source.media} />
+	{/each}
+</video>

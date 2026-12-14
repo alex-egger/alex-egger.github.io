@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Demo from '#lib/components/terminal/Demo.svelte';
 	import LinkList from '#lib/components/ui/LinkList.svelte';
+	import { demo } from '#lib/media.js';
 	import { site } from '#lib/site.js';
 	import HeroField from './HeroField.svelte';
 
@@ -31,11 +32,11 @@
 
 	<div class="wrap pt-8 sm:pt-12">
 		<!--
-			A column that can be re-ordered. On a phone the "open to" line comes up under the
-			headline, where a reader scanning for a fit meets it in the first screen. With the
-			headline at four lines and the paragraph under it, the line had fallen off that screen.
-			From the small breakpoint up everything stands in the order it is written here, which
-			is also the order it is read out in.
+			A column that can be re-ordered. On a phone everything a reader can act on comes first:
+			the "open to" line under the headline, then the links and the facts, and only then the
+			paragraph. With the paragraph where it is written, the links had fallen just below the
+			first screen. From the small breakpoint up everything stands in the order it is written
+			here, which is also the order it is read out in.
 		-->
 		<div class="flex flex-col">
 			<div class="order-1 flex flex-wrap items-center justify-between gap-x-6 gap-y-2" data-in>
@@ -60,7 +61,7 @@
 				the mark from 1280 wide, where the 48 ran into it until about 1360.
 			-->
 			<p
-				class="order-4 mt-7 max-w-[44rem] text-lg leading-relaxed text-muted-dark sm:order-3 sm:text-xl"
+				class="order-6 mt-7 max-w-[44rem] text-lg leading-relaxed text-muted-dark sm:order-3 sm:text-xl"
 				data-in
 			>
 				I’m a software engineer in Kansas City. A harness is the code around a model: which tools it
@@ -72,7 +73,7 @@
 				happens when things go wrong: a model that won’t stop, a job that hangs, a page that costs a
 				dollar to read.
 			</p>
-			<div class="order-5 mt-8 sm:order-4">
+			<div class="order-4 mt-8">
 				<LinkList {links} reveal />
 			</div>
 			<p class="order-3 mt-6 flex items-center gap-2.5 text-base text-paper sm:order-5" data-in>
@@ -81,7 +82,7 @@
 				rest.
 			</p>
 			<ul
-				class="facts order-6 mt-4 flex flex-wrap gap-x-3 gap-y-1"
+				class="facts order-5 mt-4 flex flex-wrap gap-x-3 gap-y-1 sm:order-6"
 				aria-label="At a glance"
 				data-in
 			>
@@ -104,7 +105,7 @@
 	<Demo
 		wide
 		class="mt-8 sm:mt-10"
-		src="/media/refinery-demo.mp4"
+		sources={demo}
 		poster="/media/refinery-demo-poster.webp"
 		alt="refinery in a terminal: it opens on a full-screen factory scene that fades as the prompt is typed; a prompt typed with an @ mention, the agent's first read waiting for an answer, then a table that maps the crate; a fan-out starts three research subagents, one per layer of the crate, each in its own git worktree; and a shell command asks before it runs and prints three commits."
 	/>
