@@ -110,10 +110,16 @@
 		color: var(--color-muted-dark);
 		border-top: 1px solid var(--color-line-dark);
 	}
-	/* A thumb picks a row, so the rows are as tall as a thumb is wide. */
+	/*
+	 * A thumb picks a row, so the rows are as tall as a thumb is wide. The keys the footer names
+	 * are no use to one, and on a phone every line above the keyboard is worth more than they are.
+	 */
 	@media (pointer: coarse) {
 		.palette-item {
 			min-height: 2.75rem;
+		}
+		.palette-foot {
+			display: none;
 		}
 	}
 }

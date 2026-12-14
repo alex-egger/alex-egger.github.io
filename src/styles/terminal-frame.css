@@ -115,4 +115,36 @@
 	.stage:has(.screen[data-scrolls]) .pane-hint {
 		display: block;
 	}
+	/*
+	 * On a phone the screen is not a window on a wider pane: the whole take is fitted to the
+	 * column. At that width its type cannot be read, and what it gives is the sight of the thing
+	 * working. The detail is one tap away: over the screen lies a button the size of the screen,
+	 * which opens the take in the full screen, where turning the phone sideways makes it legible.
+	 * From the small breakpoint up the pane keeps the size its type can be read at, and there is no
+	 * button.
+	 */
+	.pane-open {
+		display: none;
+	}
+	@media (max-width: 39.99rem) {
+		.pane {
+			width: 100%;
+		}
+		.pane-open {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			align-items: flex-end;
+			padding: 0.5rem;
+			color: var(--color-paper);
+			background: none;
+			border: 0;
+			cursor: pointer;
+		}
+		.pane-open > span {
+			padding: 0.3rem 0.55rem;
+			background: rgb(5 5 6 / 0.78);
+			border: 1px solid var(--color-line-dark);
+		}
+	}
 }

@@ -41,8 +41,24 @@
 			panel?.classList.add('in');
 			input?.focus();
 		});
+		/*
+		 * On a phone the keyboard takes the lower part of the window, and a window fixed to the page
+		 * does not know it. The part of the window still showing is watched, and the palette is kept
+		 * inside it, so that no row is hidden under the keyboard.
+		 */
+		const view = window.visualViewport;
+		const fit = () => {
+			if (!view || !panel) return;
+			const top = parseFloat(getComputedStyle(panel).top);
+			panel.style.maxHeight = `${Math.max(160, view.height - top - 16)}px`;
+		};
+		fit();
+		view?.addEventListener('resize', fit);
+		view?.addEventListener('scroll', fit);
 		return () => {
 			cancelAnimationFrame(frame);
+			view?.removeEventListener('resize', fit);
+			view?.removeEventListener('scroll', fit);
 			document.documentElement.style.overflow = overflow;
 			held?.focus?.();
 		};

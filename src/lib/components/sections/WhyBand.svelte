@@ -3,11 +3,14 @@
 	// the top and the bottom, so that it reads as a field on the page and never as a picture with
 	// an edge, the way the figures stand over their clip. It is a still, so nothing moves for a
 	// visitor who has asked for less movement, and it is not fetched until it is nearly on screen.
-	let { src, alt }: { src: string; alt: string } = $props();
+	// It is the widest picture on the site and runs the whole width of the window, so it is given
+	// in more than one size and the browser fetches the one the screen can show.
+	let { src, srcset, sizes, alt }: { src: string; srcset?: string; sizes?: string; alt: string } =
+		$props();
 </script>
 
 <figure class="why-band" data-in>
-	<img {src} {alt} width="2400" height="800" loading="lazy" decoding="async" />
+	<img {src} {srcset} {sizes} {alt} width="2400" height="800" loading="lazy" decoding="async" />
 </figure>
 
 <style>

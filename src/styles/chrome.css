@@ -379,14 +379,17 @@
 	 * A thumb needs more room than a pointer does. Where the pointer is coarse, the links in the
 	 * chrome and in the small mono lists grow a hit area to forty-four pixels. The words do not
 	 * move: only the area that answers the touch does. A link inside a sentence is left alone,
-	 * since it is already as tall as the line it sits in.
+	 * since it is already as tall as the line it sits in. The one button that stands alone under a
+	 * figure, which asks for the picture to be drawn again, is among them: it stood on its own line
+	 * and was less than thirty pixels tall.
 	 */
 	@media (pointer: coarse) {
 		.site-header a,
 		.site-header button,
 		.site-footer a,
 		ul.label a,
-		ul.label button {
+		ul.label button,
+		.denoise button.link {
 			display: inline-flex;
 			align-items: center;
 			min-height: 2.75rem;

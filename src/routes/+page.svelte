@@ -41,6 +41,8 @@
 <!-- One band of the page turns over to a picture. Nothing inside it knows. -->
 <WhyBand
 	src="/media/why-band-workstation.webp"
+	srcset="/media/why-band-workstation-960.webp 960w, /media/why-band-workstation-1280.webp 1280w, /media/why-band-workstation.webp 2400w"
+	sizes="100vw"
 	alt="A generated picture of a workstation at night: a mechanical keyboard, a small machine tower with one lime-green status light, a coiled cable and an open notebook on a dark desk, with the rest of the room in shadow."
 />
 
