@@ -59,7 +59,18 @@ wrong. Two of its rules are switched off there, each with the reason written bes
 ```sh
 npm run build    # writes ./build
 npm run preview
+npm run cards    # redraws the four link-preview pictures in static/media
 ```
+
+## Link cards
+
+A chat window or a mail client shows a link's picture a few hundred pixels wide, where a capture of
+the page's first screen is a dark rectangle. So each page's picture is a card: a headline in the
+site's own type over a picture the site already has, at 1200 by 630. `scripts/link-cards.ts` writes
+one HTML file per card, photographs it with headless Chromium and saves it as
+`static/media/preview-<page>.jpg`. It needs `chromium` and `ffmpeg` on the path. The words and the
+layout are in the script, so a card is redrawn whenever its headline changes; `previews` in
+`src/lib/site.ts` names each file and says what is on it.
 
 ## The home page
 
@@ -90,6 +101,8 @@ Nothing here is written twice, and no file does more than one thing:
   - `terminal/`, `palette/` — a feature each: the recording in its frame; a window and a list.
   - `error/` — `NotFound`, the body of the error pages.
 - `src/routes/` — the pages, which are lists of the above.
+- `scripts/` — `postbuild.ts`, which runs after the build, and `link-cards.ts`, which draws the
+  link-preview pictures.
 - `docs/` — what is not the site: the résumé’s LaTeX source, which the PDF in `static/` is built from.
 
 A component draws and passes on what the visitor does; the logic it needs lives in a module beside
@@ -102,7 +115,7 @@ pane runs wider than the screen; `Palette.svelte` is a window around `palette/co
 What the pages say lives in `src/lib/`, typed, so that nothing is written twice:
 
 - `site.ts` — the name, the address, the links, the citizenship and clearance lines, and each
-  page's link-preview picture. Beside it, `analytics` is the page-view counter.
+  page's link-preview card. Beside it, `analytics` is the page-view counter.
 - `resume.ts` — the résumé's entries, education and skills, in the words of the one-page PDF. The
   home page shows the short form of the same entries: `years` in place of the months, `line` in
   place of the bullets, and a skill's `short` list.
@@ -137,17 +150,21 @@ says what the button does.
 
 ## The video files
 
-The three takes on the site are each kept in four files: AV1 and H.264, at the size they are shown
+The four takes on the site are each kept in four files: AV1 and H.264, at the size they are shown
 at from the small breakpoint up and at half of that for a phone. `src/lib/media.ts` lists them for
 each take, and `Clip.svelte` and `Demo.svelte` take a list as `sources` and write each entry as a
 `<source>`. A browser takes the first file that is meant for its screen and whose coding it can
 play. The hero costs a phone that plays AV1 644 KB where it cost 2.8 MB, and an iPhone 1.1 MB.
 Every file opens with its index, so the first frame does not wait for the last.
 
-There are no masters. The files were made from the clips as they were first published, so the
-untouched originals are in this repository's history and nowhere else. Each is made with ffmpeg, and
-a phone file is the same command with `-vf scale=1080:486:flags=lanczos` (the hero) or
-`-vf scale=672:384:flags=lanczos` (the other two) added:
+Three of the takes have no masters. Their files were made from the clips as they were first
+published, so the untouched originals are in this repository's history and nowhere else. The
+fourth, `refinery-signal`, was generated for the site on 2026-12-14: MiniMax's H3 was given a frame
+of `refinery-at-dusk` as first frame and last frame alike and asked for the plant's lamps to come on
+in turn, and its last third of a second was crossed into its first so that the loop has no seam.
+The file it was cut from is not kept in the repository. Each file is made with ffmpeg, and a phone
+file is the same command with `-vf scale=1080:486:flags=lanczos` (the hero) or
+`-vf scale=672:384:flags=lanczos` (the other three) added:
 
 ```sh
 ffmpeg -i original.mp4 -c:v libsvtav1 -preset 6 -crf <n> -pix_fmt yuv420p -movflags +faststart -an out.mp4
@@ -159,6 +176,7 @@ ffmpeg -i original.mp4 -c:v libx264 -preset slow -crf <n> -pix_fmt yuv420p -movf
 | `refinery-demo`              | 40        | 44         | 24          | 22           |
 | `refinery-at-dusk`           | 50        | 46         | 28          | 28           |
 | `plans-read-by-a-lime-light` | 40        | 46         | 28          | 28           |
+| `refinery-signal`            | 46        | 46         | 30          | 28           |
 
 The hero is kept gentler than its scores alone would ask for. Its opening second is fine lines, and
 they are the first thing a harder setting gives up. The numbers clip sits dimmed behind the figures,

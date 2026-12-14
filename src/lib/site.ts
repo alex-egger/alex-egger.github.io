@@ -45,24 +45,25 @@ export const analytics = {
 
 /**
  * The picture a link preview shows for each page, and what is in it. One per page, since a preview
- * of the résumé should not be a picture of refinery's terminal. Each is a capture of that page's
- * first screen, 1200 by 630, kept under static/media.
+ * of the résumé should not be a picture of refinery's terminal. Each is a card, 1200 by 630 under
+ * static/media: a headline in the site's own type over a picture the site already has, drawn by
+ * `npm run cards` (scripts/link-cards.ts) whenever a headline changes.
  */
 export const previews = {
 	home: {
 		image: `${site.url}/media/preview-home.jpg`,
-		alt: 'The first screen of the site: the headline “I build agent harnesses. The model is the easy part.” beside a radar sweep.'
+		alt: 'A card with the headline “I build agent harnesses. The model is the easy part.” over a skyline of a refinery drawn in pixels, the way refinery’s terminal draws it.'
 	},
 	resume: {
 		image: `${site.url}/media/preview-resume.jpg`,
-		alt: 'The head of the résumé: Alexander Egger’s name, Kansas City Metro, and the line “U.S. Citizen · Eligible for DoD Security Clearance · Open to Remote or Relocation.”'
+		alt: 'A card with the name Alexander Egger and the line “AI / agent engineer, Rust and Python. Kansas City, U.S. citizen.” over a desk at night.'
 	},
 	plansmart: {
 		image: `${site.url}/media/preview-plansmart.jpg`,
-		alt: 'The title “How PlanSmart worked” above an illustration of a building plan being read by a scan line.'
+		alt: 'A card with the title “How PlanSmart worked” over a building plan drawn in lime light.'
 	},
 	refinery: {
 		image: `${site.url}/media/preview-refinery.jpg`,
-		alt: 'The title “How refinery works” above the opening paragraph of the write-up.'
+		alt: 'A card with the title “How refinery works” and the line “A coding agent that runs in your terminal, on your own machine.” over the plant at night.'
 	}
 } as const;

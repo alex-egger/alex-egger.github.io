@@ -1,7 +1,9 @@
 <script lang="ts">
 	import Writeup, { metadata } from '../../content/refinery.md';
+	import Clip from '#lib/components/figures/Clip.svelte';
 	import PageBand from '#lib/components/ui/PageBand.svelte';
 	import PreviewImage from '#lib/components/ui/PreviewImage.svelte';
+	import { signal } from '#lib/media.js';
 	import { formatDate } from '#lib/piece.js';
 	import { previews, site } from '#lib/site.js';
 	import { article, refineryCode } from '#lib/structured.js';
@@ -24,6 +26,13 @@
 <PreviewImage {...previews.refinery} />
 
 <PageBand label={`Write-up · ${formatDate(metadata.date)}`} title={metadata.title} />
+
+<figure class="wrap writeup-opener mt-10 sm:mt-14">
+	<Clip class="writeup-clip" sources={signal} poster="/media/refinery-signal-poster.webp" />
+	<figcaption class="label mt-3 text-(--muted)">
+		Illustration · the plant at night, its lamps coming on in turn
+	</figcaption>
+</figure>
 
 <article class="wrap pb-16">
 	<div class="prose py-10 sm:py-14">

@@ -1,5 +1,5 @@
 /*
- * The three takes on the site, each in the files a browser may draw it from. A browser takes the
+ * The four takes on the site, each in the files a browser may draw it from. A browser takes the
  * first file that is meant for its screen and whose coding it can play, so each list is an order
  * of preference: the smaller coding before the larger, and a phone's own file before the one for
  * a wider screen. Every file opens with its index, so the first frame does not wait for the last.
@@ -57,4 +57,24 @@ export const planRead: Take = [
 		media: phone
 	},
 	{ src: '/media/plans-read-by-a-lime-light.mp4', type: 'video/mp4; codecs="avc1.640020"' }
+];
+
+/**
+ * The plant at night with its lamps coming on in turn, at the top of the refinery write-up: 1344
+ * by 768 at 24 a second for 7.7 seconds, half that on a phone. Generated from a frame of the dusk
+ * take, given as first frame and last frame alike, so that it loops.
+ */
+export const signal: Take = [
+	{
+		src: '/media/refinery-signal.av1-small.mp4',
+		type: 'video/mp4; codecs="av01.0.01M.08"',
+		media: phone
+	},
+	{ src: '/media/refinery-signal.av1.mp4', type: 'video/mp4; codecs="av01.0.05M.08"' },
+	{
+		src: '/media/refinery-signal-small.mp4',
+		type: 'video/mp4; codecs="avc1.64001E"',
+		media: phone
+	},
+	{ src: '/media/refinery-signal.mp4', type: 'video/mp4; codecs="avc1.640020"' }
 ];
