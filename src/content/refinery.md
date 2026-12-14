@@ -2,7 +2,7 @@
 	export const metadata = {
 		title: 'How refinery works',
 		description:
-			'What it took to build a coding agent that runs on your own machine: what it is for, why the loop is the easy part, what a measurement got wrong, and what is still broken.',
+			"refinery is a coding agent that runs in your terminal, on your own machine. This page covers what it's for, which parts were harder than they looked, what a measurement got wrong, and what is still broken.",
 		date: '2026-12-10'
 	};
 </script>
@@ -12,21 +12,23 @@
 	import Denoise from '#lib/components/figures/Denoise.svelte';
 </script>
 
-_refinery is a coding agent that runs in your terminal, on your own machine. The [code is public](https://github.com/alex-egger/refinery),
-so this is not a tour of it. It is the part the code does not say: what it is for, which parts were
-harder than they looked, what a measurement got wrong, and what is still broken._
+_refinery is a coding agent that runs in your terminal, on your own machine. The
+[code is public](https://github.com/alex-egger/refinery), so this isn't a tour of it. It's the part
+the code doesn't say: what it's for, which parts were harder than they looked, what a measurement
+got wrong, and what is still broken._
 
 ## What it is for
 
-Most of this category is a loop, a set of tools and a terminal. The loop is the easy part. What I
-wanted was an agent whose work can be checked rather than believed: every tool waits for your
-answer, a run stops when it hits its budget, and a swarm's work lands only after the tests pass.
+Most agents in this category come down to a loop, a set of tools, and a terminal. The loop is the
+easy part. What I wanted was an agent whose work can be checked rather than believed. Every tool
+waits for your answer. A run stops when it hits its budget. A swarm's work lands only after the
+tests pass.
 
-And I wanted it to work with no API key at all. With none, refinery puts a small model on your CPU
-and carries on. It lists, reads, writes and patches files, runs a shell command, and draws a
-picture. Nothing leaves the machine. The model is small, and the README says what that costs: it
-loses the thread on anything that needs arithmetic or counting, the first answer of a session waits
-a few seconds while the prompt is read, and a long session gets slower as its prompt grows.
+And I wanted it to work with no API key at all. Without one, refinery puts a small model on your
+CPU and carries on. It lists, reads, writes and patches files, runs a shell command, and draws a
+picture. Nothing leaves the machine. The model is small, and the README says what that costs. It
+loses the thread on anything that needs arithmetic or counting. The first answer of a session
+waits a few seconds while the prompt is read. A long session gets slower as its prompt grows.
 
 <Denoise
 	src="/media/refinery-lighthouse.webp"
@@ -37,22 +39,22 @@ a few seconds while the prompt is read, and a long session gets slower as its pr
 
 ## Why it was hard
 
-**The gate has a blind spot, and it is written down.** Every tool a session calls asks first: a
-read, a write, a build, a subagent. A subagent's own calls do not. They run under the launch you
-approved when you delegated it, inside its worktree and its tool policy. That is a real gap, and it
-is published rather than papered over.
+**The approval gate has a blind spot, and it's written down.** Every tool a session calls asks
+first: a read, a write, a build, a subagent. A subagent's own calls don't. They run under the
+launch you approved when you delegated it, inside its worktree and its tool policy. That is a real
+gap, and it's published rather than papered over.
 
-**Context is a budget, not a window.** Reads come back with `line#hash` anchors and a patch is
-checked against them; stale tool output is tombstoned and history is compacted.
+**Context is a budget.** Reads come back with `line#hash` anchors, and a patch is checked against
+them. Stale tool output is tombstoned, and history is compacted.
 
-**A swarm is a merge problem.** Fanning work out is easy. Landing it is not: dependency-ready,
-path-disjoint waves run in separate git worktrees, finished branches merge into a staging worktree,
-the merge is verified with fmt, check and test, bisected when it fails, and fast-forwarded only
-from a clean host.
+**A swarm's work has to be merged.** Fanning work out is easy. Landing it is the hard part.
+Dependency-ready, path-disjoint waves run in separate git worktrees, and finished branches merge
+into a staging worktree. The merge is verified with fmt, check and test, bisected when it fails,
+and fast-forwarded only from a clean host.
 
 **A report can be checked by a program.** `/sources check` reads a report's citations and
-quotations with no model in the loop: every `[S#]` has to be a stored source, every quotation has
-to be in a source cited where it stands, and the exit code says whether the report holds.
+quotations with no model in the loop. Every `[S#]` has to be a stored source. Every quotation has
+to be in a source cited where it stands. The exit code says whether the report holds.
 
 ## What a measurement got wrong
 
@@ -60,34 +62,36 @@ Local swarm concurrency buys about 1.8x on this hardware, not 4x. The earlier 4x
 reuse across identical prompts, not parallelism. The same document says why a core-count heuristic
 overshoots by three to six times.
 
-That correction is worth more than the number it fixed. "It got faster" is the easiest claim to
-make in this field and the easiest to get wrong, so the eval layer is built to refuse it. Loop Lab
-runs immutable fixtures in throwaway repositories, holds out a test the agent is never shown, and
-compares against a named baseline in an append-only ledger that survives `cargo clean`. Two runs
-of the same configuration are rejected outright, because there is no delta to attribute, and a pass
-that comes back `inconclusive` means no harm was shown, not that anything improved.
+The correction mattered, and it's part of why the eval layer refuses speed claims. "It got faster"
+is the easiest claim to make in this field and the easiest to get wrong. Loop Lab runs immutable
+fixtures in throwaway repositories, holds out a test the agent is never shown, and compares
+against a named baseline in an append-only ledger that survives `cargo clean`. Two runs of the
+same configuration are rejected outright, because there is no delta to attribute. A pass that
+comes back `inconclusive` means no harm was shown, not that anything improved.
 
 ## What is still broken
 
 The gaps are [published with the project](https://github.com/alex-egger/refinery#known-gaps), and they are not small ones.
 
-- The approval gate covers the session you are talking to and nothing under it.
-- The dollar budget is skipped when the provider reports no cost, so it fails open rather than closed.
+- The approval gate covers the session you're talking to and nothing under it.
+- The dollar budget is skipped when the provider reports no cost, so it fails open rather than
+  closed.
 - Subagent prompts and the HTTP client have no timeout.
-- The merge queue verifies by running the workspace's own `cargo test`, so it cannot verify a
-  repository that is not Cargo, and scope checks are off by default.
-- A picture's price is on its result line but not in the session's spend.
-- A saved note is the model's word for it: nothing checks a note before it goes in front of a later
-  prompt beyond a warning that it may be stale.
-- Screening is not a clearance. `sanctions_check` answers match, possible match or no match against
-  the lists it names, and never "cleared".
+- The merge queue verifies by running the workspace's own `cargo test`, so it can't verify a
+  repository that isn't Cargo, and scope checks are off by default.
+- A picture's price is on its result line, but not in the session's spend.
+- A saved note is the model's word for it. Nothing checks a note before it goes in front of a
+  later prompt, beyond a warning that it may be stale.
+- `sanctions_check` answers match, possible match or no match against the lists it names, and
+  never "cleared". So it can't clear anyone. It can only tell you what those lists say.
 
 ## By the numbers
 
-Four crates, each depending only on the ones below it, with no `unsafe` in any of them: 157k lines
-of Rust on tokio, [seventy-six native tools](https://github.com/alex-egger/refinery/blob/main/src/catalog.rs), 1,366 tests, and CI running the gate on Linux, macOS and
-Windows.
+Four crates, each depending only on the ones below it, with no `unsafe` in any of them. That's
+157k lines of Rust on tokio, [76 native tools](https://github.com/alex-egger/refinery/blob/main/src/catalog.rs), and 1,366
+tests. CI runs the gate on Linux, macOS and Windows.
 
-It starts in about five milliseconds and peaks at 13.2 MiB, [both measured](https://github.com/alex-egger/refinery/blob/main/docs/BENCHMARKS.md); the release binary is 59 MB. The model
-on the machine writes at 44 to 59 tokens a second, and SD-Turbo draws a 512-pixel picture in about
-thirteen seconds. The only C in the build is `ring` and the copy of SQLite that comes with sqlx.
+It starts in about five milliseconds and peaks at 13.2 MiB,
+[both measured](https://github.com/alex-egger/refinery/blob/main/docs/BENCHMARKS.md). The release binary is 59 MB. The model on the machine
+writes at 44 to 59 tokens a second, and SD-Turbo draws a 512-pixel picture in about thirteen
+seconds. The only C in the build is `ring` and the copy of SQLite that comes with sqlx.

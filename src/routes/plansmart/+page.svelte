@@ -2,8 +2,9 @@
 	import Writeup, { metadata } from '../../content/plansmart.md';
 	import Clip from '#lib/components/figures/Clip.svelte';
 	import PageBand from '#lib/components/ui/PageBand.svelte';
+	import PreviewImage from '#lib/components/ui/PreviewImage.svelte';
 	import { formatDate } from '#lib/piece.js';
-	import { site } from '#lib/site.js';
+	import { previews, site } from '#lib/site.js';
 	import { article } from '#lib/structured.js';
 </script>
 
@@ -18,6 +19,9 @@
 	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->
 	{@html `<script type="application/ld+json">${JSON.stringify(article(metadata, '/plansmart/'))}</script>`}
 </svelte:head>
+
+<!-- Outside the head: a component carries its own head tags up, and cannot stand inside the head. -->
+<PreviewImage {...previews.plansmart} />
 
 <PageBand label={`Write-up · ${formatDate(metadata.date)}`} title={metadata.title} />
 

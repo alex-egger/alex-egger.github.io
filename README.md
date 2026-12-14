@@ -1,8 +1,8 @@
 # alex-egger.github.io
 
-Personal site: home, résumé and the PlanSmart write-up. Static SvelteKit in TypeScript with
+Personal site: home, résumé and two write-ups, PlanSmart and refinery. Static SvelteKit in TypeScript with
 Tailwind. Every page is prerendered to HTML and then hydrated: Svelte runs on the client for what
-moves, and xterm.js loads as a chunk of its own for the terminal on the home page. Without
+moves, and the terminal on the home page is a recording that plays where it may. Without
 JavaScript every page still reads in full and the terminal shows its poster; with
 `prefers-reduced-motion` or the browser's data saver on, nothing moves on its own.
 
@@ -11,9 +11,9 @@ JavaScript every page still reads in full and the terminal shows its poster; wit
 Content is white on a near-black page, and everything secondary is a grey, so the things that stand
 out are the ones that are larger or set in the mono face. There is exactly one other colour, and it
 is never used for content: it marks **state**. What is focused, what is current, what is waiting on
-the visitor, what is in motion. The progress hairline, the focus ring, the call that waits for a
-`y`, the marks along the pipeline as they light, the section that is on the page. If a thing is
-lime, something is happening to it.
+the visitor, what is in motion. The progress hairline, the focus ring, the marks along the
+pipeline as they light, the section that is on the page. If a thing is lime, something is happening
+to it.
 
 One band of the page — Selected work on the home page — turns over to a sheet: the same words, the
 same rules and the same signal, printed rather than lit. Lime on paper is a stain and not a signal,
@@ -27,17 +27,16 @@ The home page opens over a field of light — two slow washes, a survey plate in
 spot that follows a fine pointer — which is carried down the page more slowly than the words are.
 
 The styling is a set of layers in `src/styles/`, one file each: `tokens.css` (the palette and the
-measure), `base.css`, `type.css`, `chrome.css` (the frame, header, footer and section rows),
-`prose.css`, `work.css`, `paper.css` (the sheet band), `plate.css` (the plate behind the hero),
-`terminal-frame.css`, `terminal-deck.css` and `terminal-gate.css` (the screen, its deck and the
-call that waits), `palette.css`, `motion.css` and `print.css`.
+measure), `base.css`, `type.css`, `chrome.css` (the frame, header, footer, section rows and the
+keys), `prose.css`, `work.css`, `paper.css` (the sheet band), `plate.css` (the plate behind the
+hero), `terminal-frame.css` (the screen), `palette.css`, `motion.css` and `print.css`.
 `src/styles/index.css` is the one file that imports them, and `src/routes/+layout.svelte` imports
 that and nothing else. Printing turns the whole palette over to black on white, so no rule has to
 know what colour it was on screen.
 
 The terminal is the one thing on the site with colour of its own, and it is not the site's: it is a
-recording of refinery's own TUI, replayed byte for byte. The cursor, the frame and everything around
-the screen are the site's.
+recording of refinery's own TUI, on film. The frame and everything around the screen are the
+site's; everything inside the screen is the recording.
 
 ## Develop
 
@@ -73,34 +72,36 @@ over `src`, a grep for `unsafe`).
 
 Nothing here is written twice, and no file does more than one thing:
 
-- `src/lib/` — what the pages say (`site`, `resume`, `refinery`, `pipeline`, `sessions`, `piece`)
+- `src/lib/` — what the pages say (`site`, `resume`, `refinery`, `pipeline`, `piece`)
   and what they do (`motion/`, `terminal/`, `palette/`, `plate/`). Plain modules, typed, no DOM unless
   the thing they do is the DOM.
 - `src/lib/components/` — every component, grouped by what it is. Nothing sits loose at the root.
   - `ui/` — the shapes several pages share: `Row` (one section, its label and its number),
     `PageBand` (the title band every reading page opens with), `ItemList` (a row with something on
     the left and the words on the right, generic over its item), `DefinitionGrid` (labelled facts on
-    their own rules) and `LinkList`.
-  - `sections/` — the home page, one file per section: `Why`, `Experience`, `Work`, `PlanSmart`,
-    `Skills`, `Facts`, `Stats` and `WhyBand`.
+    their own rules), `LinkList` and `PreviewImage` (the picture a link preview shows for a page).
+  - `sections/` — the home page, one file per section: `Stats`, `WhyBand`, `Experience`, `Work`,
+    `More`, `Why`, `Skills` and `Contact`.
   - `hero/` — `Hero` is the opening, `HeroField` its light, and `Plate` the survey plate behind it,
     over `src/lib/plate/`.
   - `figures/` — the things that illustrate: `Denoise` (a picture resolving out of noise), `Pipeline`
     (the strip on the home page) and `PipelineDiagram` (the same stages in full, in the write-up).
-  - `terminal/`, `palette/` — a feature each: a frame, a deck and a controller; a window and a list.
+  - `terminal/`, `palette/` — a feature each: the recording in its frame; a window and a list.
   - `error/` — `NotFound`, the body of the error pages.
 - `src/routes/` — the pages, which are lists of the above.
 - `docs/` — what is not the site: the résumé’s LaTeX source, which the PDF in `static/` is built from.
 
 A component draws and passes on what the visitor does; the logic it needs lives in a module beside
-it. `Terminal.svelte` is a frame around `controller.svelte.ts`; `Palette.svelte` is a window around
-`palette/commands.ts` and `palette/search.ts`.
+it. `Demo.svelte` is a frame around a recording, with `terminal/pane.ts` beside it to say when the
+pane runs wider than the screen; `Palette.svelte` is a window around `palette/commands.ts` and
+`palette/search.ts`.
 
 ## Data
 
 What the pages say lives in `src/lib/`, typed, so that nothing is written twice:
 
-- `site.ts` — the name, the address, the links.
+- `site.ts` — the name, the address, the links, the citizenship and clearance lines, and each
+  page's link-preview picture.
 - `resume.ts` — the résumé's entries, education and skills, in the words of the one-page PDF. The
   home page shows the short form of the same entries: `years` in place of the months, `line` in
   place of the bullets, and a skill's `short` list.
@@ -108,27 +109,24 @@ What the pages say lives in `src/lib/`, typed, so that nothing is written twice:
   them from here, so they are counted once.
 - `pipeline.ts` — the seven stages of PlanSmart's analysis, as the write-up's diagram gives them and
   as the home page's strip does.
-- `sessions.ts` — the three recorded sessions. `piece.ts` — the shared `Piece` type and the date
-  formatter the write-up's page band and the feed use.
+- `piece.ts` — the shared `Piece` type and the date formatter the write-up's page band and the feed
+  use.
 
 ## The terminal
 
-`src/lib/components/terminal/Terminal.svelte` replays real refinery sessions in xterm.js, from asciinema
-v2 casts in `static/casts/` (gzipped, served as `.cast`). Every byte the TUI wrote is kept, with its
-timing. A pause longer than 2.2 s plays six times faster, and of the wait before the first key only
-a moment is played. Where the session asked for an approval, the replay stops and asks the visitor:
-`y` allows it once, `a` allows that tool for the rest of the run, and the shell never takes `a`,
-as in the TUI. After nine seconds without an answer the replay allows the call itself and says so.
+`src/lib/components/terminal/Demo.svelte` plays a recording of refinery's own TUI inside the frame
+the site draws: the take at `static/media/refinery-demo.mp4`, with `refinery-demo-poster.webp`
+standing in until it does. It is a video rather than a GIF for three reasons: it is rendered at
+the size it is shown at, where a GIF was rendered smaller and scaled up; it runs at 25 frames a
+second rather than 10, so typing looks like typing; and it is streamed rather than downloaded
+whole before it can move. Nothing is fetched until it is asked to play, which is why the poster is
+what the page is built with.
 
-It is split three ways, so that each part can be read on its own:
-
-- `src/lib/terminal/replay.ts` is the clock. It has no DOM, so it can be stepped by hand in Node.
-- `src/lib/terminal/controller.svelte.ts` holds the replay's state — what is on screen, what is
-  waiting, what the visitor said — as runes, so the view updates by reading it. It owns the timers,
-  the "always" rule and the pause that survives scrolling.
-- `src/lib/terminal/emulator.ts` opens xterm.js and fits the grid to the frame. The emulator is
-  the largest thing the page loads and nothing on it is needed to read the page, so it is imported
-  after the first frame and an idle moment rather than while the page is still arriving.
+It plays only where it may. For a visitor who has asked for `prefers-reduced-motion`, or whose
+browser reports the data saver, it is a still; off screen it pauses, and without script the poster
+is all there is. The recording is wider than a phone's screen, so `src/lib/terminal/pane.ts`
+watches for that: while the pane runs wider than the screen it marks it and gives the keyboard a
+stop it can scroll from, and the hint under the frame says the rest is a scroll away.
 
 ## The command palette
 

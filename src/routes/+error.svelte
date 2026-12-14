@@ -2,13 +2,16 @@
 	import { page } from '$app/state';
 	import NotFound from '#lib/components/error/NotFound.svelte';
 	import PageBand from '#lib/components/ui/PageBand.svelte';
-	import { site } from '#lib/site.js';
+	import PreviewImage from '#lib/components/ui/PreviewImage.svelte';
+	import { previews, site } from '#lib/site.js';
 </script>
 
 <svelte:head>
 	<title>{page.status} · {site.name}</title>
 	<meta name="robots" content="noindex" />
 </svelte:head>
+
+<PreviewImage {...previews.home} />
 
 {#if page.status === 404}
 	<NotFound />

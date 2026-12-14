@@ -37,10 +37,10 @@
 		--corner: 1.125rem;
 		transition: --corner 0.45s var(--ease-out);
 		/*
-		 * The grid is 110 columns of asciinema, and it is sized to be read rather than to fit:
-		 * 11px is the smallest the site's type goes. Where the page is narrower than the grid at
-		 * that size, the grid keeps its size and the screen scrolls across it. Shrinking the type
-		 * to fit is what used to happen here, and on a phone it came to three pixels a character.
+		 * The screen is 110 columns wide, and it is sized to be read rather than to fit: 11px is
+		 * the smallest the site's type goes. Where the page is narrower than the screen at that
+		 * size, the screen keeps its size and scrolls across it. Shrinking the type to fit is what
+		 * used to happen here, and on a phone it came to three pixels a character.
 		 */
 		--term-cols: 110;
 		--term-advance: 0.6;
@@ -48,14 +48,11 @@
 		--pane-min: calc(var(--term-cols) * var(--term-advance) * var(--term-min));
 	}
 	/*
-	 * The corners take the state colour while the screen is in use: under the pointer, under the
-	 * keyboard, and while the replay is running or waiting on the visitor. The last of those is
-	 * what the first screen shows, so the state colour is there from the moment the replay starts
-	 * rather than only once something is hovered.
+	 * The corners take the state colour while the screen is in use: under the pointer, or under
+	 * the keyboard where it is a screen that scrolls.
 	 */
 	.terminal:hover,
-	.terminal:focus-within,
-	.terminal[data-live] {
+	.terminal:focus-within {
 		--bezel-color: var(--color-accent);
 		--corner: 1.75rem;
 	}
@@ -76,7 +73,7 @@
 	.screen {
 		position: relative;
 		border: 1px solid var(--color-line-dark);
-		/* The emulator's own ink, so the frame is the same colour as the TUI it holds. */
+		/* The TUI's own ink, so the frame is the same colour as the screen it holds. */
 		background: #171717;
 		/* A lit screen casts a little of its light on the room. */
 		box-shadow:
@@ -92,8 +89,8 @@
 		outline-offset: -3px;
 	}
 	/*
-	 * The pane is the grid itself, at the size the type can be read at, and it keeps the frame's
-	 * shape. Its children are laid over each other, the still under the emulator.
+	 * The pane is the recording at the size the type can be read at, and it keeps the frame's
+	 * shape.
 	 */
 	.pane {
 		position: relative;
@@ -105,37 +102,6 @@
 		width: 100%;
 		height: auto;
 		aspect-ratio: var(--aspect, 1100 / 496);
-	}
-	.poster,
-	.term {
-		position: absolute;
-		inset: 0;
-	}
-	.poster {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.term {
-		overflow: hidden;
-		outline-offset: -3px;
-	}
-	/*
-	 * The emulator's own parts. This is a global stylesheet, so `:global()` is not a thing here
-	 * and the browser drops the rule as an invalid selector: these three were dead, and the
-	 * viewport was left black and scrolling, which puts a black screen inside a frame drawn in
-	 * the emulator's ink, and a scrollbar inside a terminal that has nothing to scroll. Cleared,
-	 * the frame's own colour is what shows through.
-	 */
-	.term .xterm {
-		height: 100%;
-	}
-	.term .xterm .xterm-viewport {
-		scrollbar-width: none;
-		background-color: transparent !important;
-	}
-	.term .xterm .xterm-viewport::-webkit-scrollbar {
-		display: none;
 	}
 	/*
 	 * Where the screen is a window on something wider than itself, it says so. The screen's own

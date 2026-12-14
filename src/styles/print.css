@@ -37,7 +37,6 @@
 	.clip,
 	/* A clip's caption has nothing to caption on paper, so the figure goes with it. */
 	.writeup-opener,
-	.plansmart,
 	/* A dark photograph is only ink on paper, so the band goes with the clips. */
 	.why-band {
 		display: none !important;

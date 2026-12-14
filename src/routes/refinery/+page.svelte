@@ -1,8 +1,9 @@
 <script lang="ts">
 	import Writeup, { metadata } from '../../content/refinery.md';
 	import PageBand from '#lib/components/ui/PageBand.svelte';
+	import PreviewImage from '#lib/components/ui/PreviewImage.svelte';
 	import { formatDate } from '#lib/piece.js';
-	import { site } from '#lib/site.js';
+	import { previews, site } from '#lib/site.js';
 	import { article, refineryCode } from '#lib/structured.js';
 </script>
 
@@ -18,6 +19,9 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(article(metadata, '/refinery/'))}</script>`}
 	{@html `<script type="application/ld+json">${JSON.stringify(refineryCode)}</script>`}
 </svelte:head>
+
+<!-- Outside the head: a component carries its own head tags up, and cannot stand inside the head. -->
+<PreviewImage {...previews.refinery} />
 
 <PageBand label={`Write-up · ${formatDate(metadata.date)}`} title={metadata.title} />
 

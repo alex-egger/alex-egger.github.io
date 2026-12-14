@@ -1,22 +1,21 @@
 <script lang="ts">
 	import Hero from '#lib/components/hero/Hero.svelte';
 	import Experience from '#lib/components/sections/Experience.svelte';
-	import Istari from '#lib/components/sections/Istari.svelte';
-	import Lembas from '#lib/components/sections/Lembas.svelte';
-	import Facts from '#lib/components/sections/Facts.svelte';
+	import More from '#lib/components/sections/More.svelte';
+	import Contact from '#lib/components/sections/Contact.svelte';
 	import Skills from '#lib/components/sections/Skills.svelte';
 	import Stats from '#lib/components/sections/Stats.svelte';
-	import PlanSmart from '#lib/components/sections/PlanSmart.svelte';
+	import PreviewImage from '#lib/components/ui/PreviewImage.svelte';
 	import Row from '#lib/components/ui/Row.svelte';
 	import Work from '#lib/components/sections/Work.svelte';
 	import Why from '#lib/components/sections/Why.svelte';
 	import WhyBand from '#lib/components/sections/WhyBand.svelte';
-	import { site } from '#lib/site.js';
+	import { previews, site } from '#lib/site.js';
 	import { istariCode, lembasCode, refineryCode } from '#lib/structured.js';
 
 	// The home page, in the order it is read: what I do and the facts a reader scans for, the
-	// terminal and the figures as proof, the record, the work, and then why. Each section is a
-	// component of its own under src/lib/components.
+	// terminal and the figures as proof, the record, the work, why, and how to reach me. Each
+	// section is a component of its own under src/lib/components.
 </script>
 
 <svelte:head>
@@ -31,6 +30,9 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(lembasCode)}</script>`}
 	{@html `<script type="application/ld+json">${JSON.stringify(istariCode)}</script>`}
 </svelte:head>
+
+<!-- Outside the head: a component carries its own head tags up, and cannot stand inside the head. -->
+<PreviewImage {...previews.home} />
 
 <Hero />
 
@@ -55,14 +57,8 @@
 	</div>
 </div>
 
-<PlanSmart />
-
 <div class="wrap">
-	<Lembas />
-</div>
-
-<div class="wrap">
-	<Istari />
+	<More />
 </div>
 
 <div class="wrap">
@@ -71,7 +67,7 @@
 
 <div class="wrap pb-16 sm:pb-24">
 	<Skills />
-	<Facts />
+	<Contact />
 </div>
 
 <!-- Which section is on the page, and how far down. The readout in src/lib/motion keeps it true. -->

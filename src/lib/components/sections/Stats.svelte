@@ -35,9 +35,9 @@
 							it, so that the number announced is the number that is true.
 						-->
 						<span data-count={stat.value} data-suffix={stat.suffix} aria-hidden="true">
-							{stat.value}{stat.suffix}
+							{stat.value.toLocaleString('en-US')}{stat.suffix}
 						</span>
-						<span class="sr-only">{stat.value}{stat.suffix}</span>
+						<span class="sr-only">{stat.value.toLocaleString('en-US')}{stat.suffix}</span>
 					</p>
 					<p class="label mt-2 text-(--muted)">{stat.label}</p>
 				</li>

@@ -36,7 +36,8 @@ export function countUp(root: ParentNode): Cleanup {
 			frames.delete(handle);
 			if (over) return;
 			const p = Math.min(1, (now - from) / 1400);
-			el.textContent = `${Math.round(end * (1 - (1 - p) ** 4))}${suffix}`;
+			// The figure is written with its thousands separator all the way up, so the last frame does not change its shape.
+			el.textContent = `${Math.round(end * (1 - (1 - p) ** 4)).toLocaleString('en-US')}${suffix}`;
 			if (p < 1) handle = requestAnimationFrame(tick);
 			else over = true;
 		};
@@ -54,7 +55,7 @@ export function countUp(root: ParentNode): Cleanup {
 	for (const el of root.querySelectorAll<HTMLElement>('[data-count]')) {
 		const end = Number(el.dataset.count);
 		if (!end) continue;
-		final.set(el, `${end}${el.dataset.suffix ?? ''}`);
+		final.set(el, `${end.toLocaleString('en-US')}${el.dataset.suffix ?? ''}`);
 		el.textContent = '0';
 		counter.observe(el);
 	}

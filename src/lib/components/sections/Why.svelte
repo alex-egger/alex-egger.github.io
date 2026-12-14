@@ -6,18 +6,17 @@
 	// first version ran twice as long and opened the page.
 </script>
 
-<Row label="Why" index="05">
+<Row label="Why" index="04">
 	<div class="prose">
 		<p>
 			I started out in finance, building volatility models and an analytics platform for trading
-			desks. The longer I looked at what the industry actually does, the less I wanted any part of
-			it, so I left.
+			desks. The longer I did it, the less I wanted my work measured in basis points, so I left.
 		</p>
 		<p>
 			I want to build things that exist. A ship, an aircraft, the software that runs a factory
 			floor. Things you can stand next to, where doing the job well actually matters to the person
-			using it. That’s a lot of why defense and manufacturing have my attention these days. The
-			buyers are slower and the feedback loop is brutal, and the work itself is the point.
+			using it. That’s a lot of why defense, manufacturing and banking have my attention these days.
+			The buyers are slower and the feedback loop is brutal, and the work itself is the point.
 		</p>
 		<p>
 			I also want to push the state of the art forward, not just apply it. Most of what gets written

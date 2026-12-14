@@ -26,12 +26,12 @@
 			</div>
 			<div class="prose mt-3">
 				<p>
-					A coding agent that lives in your terminal and runs on your own machine. Give it no API
-					key and it still works: a small model on your CPU does the thinking. It draws pictures
-					too: a 512-pixel image in about thirteen seconds, on the same laptop, with nothing leaving
-					it. The parts I care most about are the ones that keep it honest. No tool runs until you
-					say yes, a run stops when it hits its budget, and a swarm’s work only lands once the tests
-					pass. One person has built it so far; issues and pull requests are welcome.
+					A coding agent that runs in your terminal, on your own machine. It works with no API key.
+					A small model on your CPU does the thinking. It draws too: a 512-pixel picture takes about
+					thirteen seconds on a laptop, and nothing leaves the machine. What I care about most is
+					keeping it honest. No tool runs until you say yes. A run stops when it hits its budget. A
+					swarm’s work only lands once the tests pass. I’ve built it on my own so far. Issues and
+					pull requests are welcome.
 				</p>
 			</div>
 			<div class="mt-5">
@@ -59,10 +59,18 @@
 			</div>
 			<div class="prose mt-3">
 				<p>
-					Hundreds of pages of drawings in, a compliance report out, every finding tied to its page.
+					PlanSmart read building plans and sent back a compliance report, with every finding tied
+					to its page. It reviewed residential and commercial work, from a Chick-fil-A and a Holiday
+					Inn to a skyscraper whose drawings came to 1.1 GB. A commercial building’s drawings,
+					800-plus megabytes of them, went through the site in about four hours. I never timed the
+					same review by hand.
+				</p>
+				<p>
 					I built the validation and permitting rules, the CAD work and the automation that carried
-					a set of drawings through review. I was the founding engineer, and for most of its life
-					the only one. The code belongs to the company. The story doesn’t need it.
+					a set of drawings through review. I was the founding engineer. For most of its life I was
+					the only engineer, until I hired and onboarded a second one. A defense contractor used it
+					for military work. It ended when the company ran out of funding. The code was the
+					company’s. The write-up doesn’t need it.
 				</p>
 				<p><a class="link" href="/plansmart/">How PlanSmart worked →</a></p>
 			</div>

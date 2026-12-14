@@ -83,11 +83,7 @@
 			{
 				source: 'document',
 				where: {
-					and: [
-						{ href_matches: '/*' },
-						{ not: { href_matches: '/casts/*' } },
-						{ not: { selector_matches: '[download]' } }
-					]
+					and: [{ href_matches: '/*' }, { not: { selector_matches: '[download]' } }]
 				},
 				eagerness: 'moderate'
 			}
@@ -107,17 +103,9 @@
 	<link rel="canonical" href={site.url + page.url.pathname} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<!--
-		One image for the whole site, so every page carries it rather than only the home page. A
-		page that has a picture of its own says so in its own head.
+		The picture a preview shows is each page's own, said in its own head through PreviewImage,
+		so that a preview of the résumé is not a picture of refinery's terminal.
 	-->
-	<meta property="og:image" content="{site.url}/media/refinery-hero.jpg" />
-	<meta property="og:image:width" content="1200" />
-	<meta property="og:image:height" content="630" />
-	<meta
-		property="og:image:alt"
-		content="refinery’s terminal UI: a tool call waiting above the input box for the user’s answer"
-	/>
-	<meta name="twitter:image" content="{site.url}/media/refinery-hero.jpg" />
 	<!--
 		The mark in every size that asks for one: PNG for the browsers that do not draw an SVG
 		icon, the SVG for the ones that do, and the touch icon, which is square because iOS rounds

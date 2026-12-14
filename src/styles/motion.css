@@ -181,9 +181,7 @@
 	.js [data-in],
 	.js [data-in-children] > *,
 	.js [data-decode],
-	.js .screen-col,
-	.gate,
-	.keys kbd {
+	.js .screen-col {
 		animation: none;
 	}
 	.js .palette[data-in]:not(.in) {

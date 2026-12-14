@@ -80,20 +80,17 @@
 	}
 
 	/*
-	 * A clip that stands as a picture on the page: the write-up's opener, and the PlanSmart band
-	 * on the home page, which shows the same picture the write-up opens with. Both stand at the
-	 * prose's measure and not at the page column's, since at the full column the opener pushed the
-	 * first paragraph below the fold on a short laptop screen, and both take the prose's own size
-	 * so that 68ch is the same width here as it is there and the picture's left edge is the
-	 * paragraph's. In a hairline frame, so that it reads as a picture on the page and not as the
-	 * page's own surface. Where the browser will not play it, the poster is that picture already.
+	 * A clip that stands as a picture on the page: a write-up's opener. It stands at the prose's
+	 * measure and not at the page column's, since at the full column the opener pushed the first
+	 * paragraph below the fold on a short laptop screen, and it takes the prose's own size so that
+	 * 68ch is the same width here as it is there and the picture's left edge is the paragraph's. In
+	 * a hairline frame, so that it reads as a picture on the page and not as the page's own surface.
+	 * Where the browser will not play it, the poster is that picture already.
 	 */
-	.writeup-opener,
-	.plansmart {
+	.writeup-opener {
 		font-size: 1.0625rem;
 	}
-	.writeup-clip,
-	.plansmart-clip {
+	.writeup-clip {
 		display: block;
 		width: 100%;
 		max-width: 68ch;
