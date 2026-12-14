@@ -101,7 +101,7 @@ pane runs wider than the screen; `Palette.svelte` is a window around `palette/co
 What the pages say lives in `src/lib/`, typed, so that nothing is written twice:
 
 - `site.ts` — the name, the address, the links, the citizenship and clearance lines, and each
-  page's link-preview picture.
+  page's link-preview picture. Beside it, `analytics` is the page-view counter.
 - `resume.ts` — the résumé's entries, education and skills, in the words of the one-page PDF. The
   home page shows the short form of the same entries: `years` in place of the months, `line` in
   place of the bullets, and a skill's `short` list.
@@ -134,6 +134,15 @@ stop it can scroll from, and the hint under the frame says the rest is a scroll 
 query match in order. It only goes where the site already goes. What the commands are is `src/lib/palette/commands.ts`, how a query is
 matched is `src/lib/palette/search.ts`, and `src/lib/components/palette/Palette.svelte` is the
 window: that it is open, what has been typed, and which row is chosen.
+
+## The counter
+
+Page views are counted by Umami, a hosted counter that sets no cookie: one request for each page
+viewed, and nothing kept in the browser. What it notes is written out on `/privacy/`. The whole of
+it is `analytics` in `src/lib/site.ts`: the script's address, the site's id, and the one host it
+answers for. With the id empty nothing is loaded, nothing is counted and the footer says the site
+tracks nothing; with the id filled in, the footer says there are no cookies and links to that page.
+A browser set to ask sites not to track it is left out of the count.
 
 ## Motion
 

@@ -29,6 +29,20 @@ export const site = {
 	updated: '2026-12-14'
 } as const;
 
+/*
+ * The page-view counter. It is Umami, hosted: one request for each page viewed, and no cookie, so
+ * nothing is kept in the browser and a visitor cannot be followed on to another site. The id is
+ * this site's own at Umami and is not a secret, since every page that loads the counter carries it.
+ * While it is empty nothing is loaded, nothing is counted, and the footer still says that the site
+ * tracks nothing. The host is the one address the counter answers for, so a copy of the site
+ * running somewhere else, on a laptop or a preview, is left out of the count.
+ */
+export const analytics = {
+	script: 'https://cloud.umami.is/script.js',
+	id: '',
+	host: new URL(site.url).hostname
+} as const;
+
 /**
  * The picture a link preview shows for each page, and what is in it. One per page, since a preview
  * of the résumé should not be a picture of refinery's terminal. Each is a capture of that page's

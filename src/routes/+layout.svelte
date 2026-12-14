@@ -6,7 +6,7 @@
 	import { palette } from '#lib/state.svelte.js';
 	import { page } from '$app/state';
 	import { onNavigate } from '$app/navigation';
-	import { site } from '#lib/site.js';
+	import { analytics, site } from '#lib/site.js';
 	import type { LayoutProps } from './$types';
 
 	// The two faces the page is set in. They are asked for here, by the same paths the stylesheet
@@ -121,6 +121,15 @@
 	<!-- Svelte leaves a non-JavaScript script tag as raw text, so the tag has to go out whole. -->
 	{@html `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`}
 	{@html `<script type="speculationrules">${JSON.stringify(speculation)}</script>`}
+	{#if analytics.id}
+		<!--
+			The counter's script, once, in the document the server sends. It goes out whole like the two
+			above it. It keeps its own watch on the address, so a change of page on the client is counted
+			without anything here being mounted again. A browser that asks not to be tracked is left out
+			of the count, and so is any address that is not the site's own.
+		-->
+		{@html `<script defer src="${analytics.script}" data-website-id="${analytics.id}" data-do-not-track="true" data-domains="${analytics.host}"></script>`}
+	{/if}
 </svelte:head>
 
 <div class="site">
@@ -198,7 +207,15 @@
 			class="wrap flex flex-col gap-2 py-10 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-8"
 		>
 			<p class="label sm:whitespace-nowrap">© {new Date().getFullYear()} {site.name}</p>
-			<p class="label">SvelteKit in TypeScript. No tracking.</p>
+			<p class="label">
+				{#if analytics.id}
+					SvelteKit in TypeScript. No cookies. <a class="link" href="/privacy/">
+						What the counter notes
+					</a>.
+				{:else}
+					SvelteKit in TypeScript. No tracking.
+				{/if}
+			</p>
 			<p class="label sm:whitespace-nowrap">
 				<a class="link" href="mailto:{site.email}">Email</a>
 				<span aria-hidden="true"> · </span>
