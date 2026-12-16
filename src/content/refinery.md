@@ -99,16 +99,15 @@ seconds. The only C in the build is `ring` and the copy of SQLite that comes wit
 ## How it was built
 
 I started refinery in mid-September, after iterating on prototypes since July, and kept the
-repository private until it was usable. That is why the history is short. The first commit is
-the code arriving, and everything after it is the work since I opened it up. The account is new
-for the same reason.
+repository private until it was usable. That is why the history is short and the account is new.
+The first commit is the code arriving, and everything after it is the work since I opened it up.
 
 It was built with AI assistance, and I still write code in it by hand, less and less of it as the
-models get better. Pure vibe coding costs problem-solving capacity and coding ability. [A randomized
-trial of developers learning a new library](https://arxiv.org/abs/2601.20245) found that AI use
-impaired their conceptual understanding, code reading and debugging, and that the ones who
-delegated the whole task gained some speed and lost the learning. I would rather keep my
-skills and judgement sharp.
+models get better. [A randomized trial of developers learning a new library](https://arxiv.org/abs/2601.20245)
+found that AI use impaired their conceptual understanding, code reading and debugging, and that
+the ones who delegated the whole task gained some speed and lost the learning. Pure vibe coding
+costs problem-solving capacity and coding ability. I would rather keep my skills and judgement
+sharp.
 
 What I do is the part around the model: which tools exist, what each one is allowed to do, what a
 program has to check instead of a model's word, and what happens when a run goes wrong. The design
