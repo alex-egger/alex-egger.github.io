@@ -42,6 +42,8 @@
 	.film,
 	.statement .plate,
 	.clip,
+	/* The closing's film has a surface of its own, which would print as an empty box. */
+	.closing-film,
 	/* A clip's caption has nothing to caption on paper, so the figure goes with it. */
 	.writeup-opener {
 		display: none !important;
@@ -51,6 +53,10 @@
 	.statement,
 	.closing {
 		min-height: 0;
+	}
+	/* The closing's two columns are one on paper, its film being left out. */
+	.closing {
+		display: block;
 	}
 	/* Whatever the script had hold of, paper gets all of it. */
 	.js [data-in],

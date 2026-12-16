@@ -386,84 +386,109 @@
 	}
 
 	/*
-	 * The last card: what I'm looking for and how to reach me, over the plant film. It is a whole
-	 * screen, but it is the end of the page rather than the start of it, so the words stand in the
-	 * column.
+	 * The last screen: what I'm looking for and how to reach me, and the plant read three ways in a
+	 * surface of its own. From 64rem the words stand in the left half, on ink, and the film fills the
+	 * right half; below that the film is a band across the top and the words come under it. The film
+	 * used to stand behind the words, shaded until it was nearly gone, with a dark pool to keep them
+	 * readable; beside them it needs neither.
 	 */
 	.closing {
 		position: relative;
-		display: flex;
+		display: grid;
+		/* One column of the screen's own width, whatever the film's shape would ask for. */
+		grid-template-columns: minmax(0, 1fr);
 		overflow-x: clip;
 		min-height: calc(100vh - var(--header-h));
 		min-height: calc(100svh - var(--header-h));
 	}
 	/*
-	 * The shade keeps the header's band and the foot dark. Between them the words stand over the
-	 * plant itself, where the film is at its brightest, drawn as a plan in lime and then as 8-bit
-	 * in grey, so from 40rem they have a pool of their own under them, and under that width, where
-	 * they run across the whole screen, the shade is dark from a quarter of the way down.
+	 * The film's surface. Below 64rem a band of the wide film, sixteen to nine and no taller than
+	 * six tenths of the screen; on a phone the tall crop, which is nine to sixteen, in a band a
+	 * little shorter, placed so the column's top light stays in the frame. From 64rem the right half
+	 * of the screen, taller than it is wide: the film is cropped around the plant's lit column and
+	 * what stands around it, a little left of the middle of the picture, not to the middle itself.
+	 * The poster takes the same place, so the film comes up over the photograph it opens on.
 	 */
-	.closing-shade {
+	.closing-film {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 16 / 9;
+		max-height: 60svh;
+	}
+	.closing-film .film {
+		background-position: 40% 50%;
+	}
+	.closing-film video {
+		object-position: 40% 50%;
+	}
+	/*
+	 * Only the top is shaded, where the header's pill floats over the film and has to read over any
+	 * frame.
+	 */
+	.closing-film::after {
+		content: '';
 		position: absolute;
 		inset: 0;
 		pointer-events: none;
 		background: linear-gradient(
 			180deg,
 			var(--color-ink) 0%,
-			rgb(5 5 6 / 0.4) 9%,
-			rgb(5 5 6 / 0) 22%,
-			rgb(5 5 6 / 0) 62%,
-			rgb(5 5 6 / 0.82) 84%,
-			rgb(5 5 6 / 0.96) 100%
+			rgb(5 5 6 / 0.4) 4rem,
+			rgb(5 5 6 / 0) 9rem
 		);
+	}
+	@media (max-width: 39.99rem) {
+		.closing-film {
+			aspect-ratio: auto;
+			min-height: 58svh;
+		}
+		.closing-film .film {
+			background-position: 50% 18%;
+		}
+		.closing-film video {
+			object-position: 50% 18%;
+		}
+	}
+	@media (min-width: 64rem) {
+		.closing {
+			/* The words get a little more than the film: the lead is set large and wants its lines. */
+			grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		}
+		/*
+		 * The film comes first in the page, so that it stands above the words on a phone. Here it
+		 * takes the right and the words the left, which is where the page has kept its words.
+		 */
+		.closing-film {
+			grid-column: 2;
+			grid-row: 1;
+			width: auto;
+			aspect-ratio: auto;
+			min-height: calc(100vh - var(--header-h));
+			min-height: calc(100svh - var(--header-h));
+			max-height: none;
+			border-left: 1px solid var(--color-line);
+		}
+		.closing-card {
+			grid-column: 1;
+			grid-row: 1;
+			/*
+			 * The words stand clear of the page's own edge: the section's label, turned on its
+			 * side, and from 85rem the readout sit in the first two and a half rem.
+			 */
+			padding-left: clamp(var(--page-pad), 6vw, 6rem);
+		}
 	}
 	.closing-card {
 		position: relative;
-		/* So that the pool under the card is painted behind its words and over the film. */
-		isolation: isolate;
 		display: flex;
 		flex-direction: column;
 		justify-content: flex-end;
 		gap: 1.25rem;
-		padding-block: 4rem 2.5rem;
+		padding-block: 3rem 2.5rem;
 	}
 	@media (min-width: 40rem) {
 		.closing-card {
 			padding-block: 5rem 3.5rem;
-		}
-	}
-	/*
-	 * The pool: from the left edge of the screen to fourteen rem past the longest line, fading out
-	 * over those. Dark enough that the muted paragraph reads over a lime line of the plan. It
-	 * starts above the card and comes up to full strength over its first five rem, so the plant
-	 * above it, and all of the right of the screen, stays as clear as the film is.
-	 */
-	@media (min-width: 40rem) {
-		.closing-card::before {
-			content: '';
-			position: absolute;
-			z-index: -1;
-			inset: -5rem calc(100% - 64rem) 0 -50vw;
-			background: linear-gradient(
-				90deg,
-				rgb(5 5 6 / 0.92) 0%,
-				rgb(5 5 6 / 0.9) calc(100% - 14rem),
-				rgb(5 5 6 / 0) 100%
-			);
-			mask-image: linear-gradient(180deg, rgb(0 0 0 / 0), #000 5rem);
-			pointer-events: none;
-		}
-	}
-	@media (max-width: 39.99rem) {
-		.closing-shade {
-			background: linear-gradient(
-				180deg,
-				rgb(5 5 6 / 0.55) 0%,
-				rgb(5 5 6 / 0.35) 10%,
-				rgb(5 5 6 / 0.8) 26%,
-				rgb(5 5 6 / 0.9) 46%,
-				rgb(5 5 6 / 0.96) 100%
-			);
 		}
 	}
 	.closing-lead {
