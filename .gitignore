@@ -28,3 +28,5 @@ film/.work/
 
 # ignore internal docs
 docs/
+README.md
+*.md
