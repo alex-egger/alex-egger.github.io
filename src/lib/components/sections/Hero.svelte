@@ -44,8 +44,8 @@
 	// should be able to stop.
 	let held = $state(false);
 
-	// Whether the card has stepped aside: the reel is past the ship, and is running. Held, the
-	// screen is a still again and the card belongs on it.
+	// Whether the card has stepped aside: the reel is nearly through the ship, and is running. Held,
+	// the screen is a still again and the card belongs on it.
 	const cleared = $derived(seconds >= heroCard.clearsAt && !held);
 
 	// The same function for the film's whole life, so that nothing downstream rebinds per frame.

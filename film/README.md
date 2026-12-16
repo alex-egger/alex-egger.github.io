@@ -574,7 +574,7 @@ a safe area gets them too.
 
 ## The reels
 
-`film/reels/` holds the reel files. `hero.json` is the cut the home page opens on, 84.4 seconds in
+`film/reels/` holds the reel files. `hero.json` is the cut the home page opens on, 83.4 seconds in
 23 parts, in the order of the chain. Each chapter opens straight into its picture: the flight along
 the terminal and the ship; the sense chapter (the chart of the whole basin, the radar dish, the
 radar scope, the coast feed, the chart of the coast); the plan chapter (the plan as a table, the
@@ -587,8 +587,13 @@ One 8-bit tile is in it, the animated swarm tile, and only as a transition: it c
 real terminal and out into the drone formation, `"dissolve": 0.5` at each seam, so the reel is
 1.5 seconds longer than the cut without it. The owner chose this cut on 2026-12-15, for the
 variety the tile gives and for that transition; a still tile hard-cut into every chapter, in the
-first cut, broke the flow for him. `hero-no-tile.json` is the same cut with the tile left out, 82.9
-seconds in 22 parts.
+first cut, broke the flow for him. Two more seams dissolve the same half second, his choice the
+same evening after watching two and three more on the review page: the ship into the chart, where
+the title card has just stepped aside, and the bench card into the plant at night. With the tile's
+two that is three dissolve moments across the reel, one to a third of it. His word on the number
+was that the rarity is what makes it pop, and he did not take the cut with one more, the ring
+picture into the picture over the warehouse robots, which lands six seconds after the tile goes
+out. `hero-no-tile.json` is the same cut with the tile left out, 81.9 seconds in 22 parts.
 
 `phone.json` is the footage alone, eight shots whose centre holds in a tall frame, since the
 screens drawn over the wide reel would be cut to nothing in a tall one.
@@ -604,10 +609,10 @@ The home page's four files are made from the two builds:
     npm run film -- encode phone-tall.mp4 hero-reel 48 30 --tall
 
 The plain build is for the review page and for looking at the whole cut; the framed build is the
-one the site serves. The title card stands over the first two shots and steps aside at 6.8
-seconds (`heroCard` in `src/lib/media.ts`), so the chart arrives at 7.5 seconds with the card
-already gone, and nothing that has to be read is drawn in the first two shots beyond what the
-card's shade covers.
+one the site serves. The title card stands over the first two shots and steps aside at 6.3
+seconds, gone at 6.8 (`heroCard` in `src/lib/media.ts`), a beat before the chart begins to cross
+in at 7.0, and nothing that has to be read is drawn in the first two shots beyond what the card's
+shade covers.
 
 ## Where the footage lives
 

@@ -212,7 +212,8 @@ two were generated for the site on 2026-12-14. `refinery-signal` was MiniMax's H
 `refinery-at-dusk` as first frame and last frame alike and asked for the plant's lamps to come on
 in turn, and its last third of a second was crossed into its first so that the loop has no seam;
 the file it was cut from is not kept in the repository. `hero-reel`, the film behind the home page's first screen, is the site's reel: the shots, the
-screens drawn over them and one 8-bit tile crossed in and out of its neighbours, cut and joined by
+screens drawn over them, one 8-bit tile crossed in and out of its neighbours and two more half-second dissolves (the ship into the chart as the title
+steps aside, the bench card into the plant), cut and joined by
 the film system in `film/` (its
 README says how), from masters that are not kept in the repository either. Its phone file is not
 the wide reel made small but another cut, the footage alone, eight shots, 30 seconds, because the

@@ -15,7 +15,8 @@
 		},
 		{
 			"scene": "map",
-			"cue": "cues/map/north-sea.json"
+			"cue": "cues/map/north-sea.json",
+			"dissolve": 0.5
 		},
 		{
 			"scene": "overlay",
@@ -107,7 +108,8 @@
 			"cue": "cues/card/card-2.lines.json"
 		},
 		{
-			"shot": "reel/close/shots/close-1-plant-dawn.mp4"
+			"shot": "reel/close/shots/close-1-plant-dawn.mp4",
+			"dissolve": 0.5
 		},
 		{
 			"scene": "overlay",

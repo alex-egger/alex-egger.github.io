@@ -125,7 +125,9 @@ export const heroReel: Take = [
 
 /**
  * When the title card steps aside for the reel, in seconds from its start: the card stands over
- * the flight and the ship, and is gone by the time the first drawn screen arrives. It comes back
- * when the reel loops, and while the film is held, when the screen is a still again.
+ * the flight and the ship, and fades over half a second, so it is gone at 6.8, a beat before the
+ * ship dissolves into the first drawn screen at 7.0. Any later and the outgoing title would cross
+ * the incoming chart. It comes back when the reel loops, and while the film is held, when the
+ * screen is a still again.
  */
-export const heroCard = { clearsAt: 6.8 };
+export const heroCard = { clearsAt: 6.3 };
