@@ -95,3 +95,25 @@ It starts in about five milliseconds and peaks at 13.2 MiB,
 [both measured](https://github.com/alex-egger/refinery/blob/main/docs/BENCHMARKS.md). The release binary is 59 MB. The model on the machine
 writes at 44 to 59 tokens a second, and SD-Turbo draws a 512-pixel picture in about thirteen
 seconds. The only C in the build is `ring` and the copy of SQLite that comes with sqlx.
+
+## How it was built
+
+I started refinery in mid-September, after iterating on prototypes since July, and kept the
+repository private until it was usable. That is why the history is short. The first commit is
+the code arriving, and everything after it is the work since I opened it up. The account is new
+for the same reason.
+
+It was built with AI assistance, and I still write code in it by hand, less and less of it as the
+models get better. Pure vibe coding costs problem-solving capacity and coding ability. [A randomized
+trial of developers learning a new library](https://arxiv.org/abs/2601.20245) found that AI use
+impaired their conceptual understanding, code reading and debugging, and that the ones who
+delegated the whole task gained some speed and lost the learning. I would rather keep my
+skills and judgement sharp.
+
+What I do is the part around the model: which tools exist, what each one is allowed to do, what a
+program has to check instead of a model's word, and what happens when a run goes wrong. The design
+decisions are in
+[docs/ARCHITECTURE.md](https://github.com/alex-egger/refinery/blob/main/docs/ARCHITECTURE.md),
+the measurements are in
+[docs/BENCHMARKS.md](https://github.com/alex-egger/refinery/blob/main/docs/BENCHMARKS.md), and
+the list of what still fails open is above.
