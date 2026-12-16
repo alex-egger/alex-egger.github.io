@@ -168,7 +168,7 @@
 			display: flex;
 			align-items: center;
 			height: 4rem;
-			gap: 0 2rem;
+			gap: 0 1rem;
 			padding-block: 0;
 		}
 		/* The pages stand back in among the line, and Email me closes it at the right end. */
@@ -183,6 +183,33 @@
 			width: auto;
 			justify-content: flex-start;
 			margin-left: auto;
+			gap: 0 0.75rem;
+		}
+		/*
+		 * The name and the button keep one line each and take no squeeze. Should the row ever be
+		 * longer than the pill, it is the pages that give, the last of them passing to a second row
+		 * inside the pill, and not the name breaking in two and the button losing its line, which
+		 * is what a tablet in portrait showed before the widths below were counted.
+		 */
+		.chrome-nav > a,
+		.chrome-cta {
+			flex-shrink: 0;
+			white-space: nowrap;
+		}
+	}
+	/*
+	 * The wide gaps stand from 51rem, where the row has room for them. Counted at the pill's
+	 * padding, the name, the five links with their gaps and Email me come to 683px at a desk and
+	 * 723px on a touchscreen, where the button wears its word and not its key, and the pill has
+	 * that room from 747 and 787. Below, with the gaps of the rule above and the button standing
+	 * back under 46rem (its rule is below), the row fits from the small breakpoint up: 626px of it
+	 * under 46rem, 667 with the key from there, and 707 with the word.
+	 */
+	@media (min-width: 51rem) {
+		.chrome-nav {
+			gap: 0 2rem;
+		}
+		.chrome-pages {
 			gap: 0 1.5rem;
 		}
 	}
@@ -230,15 +257,13 @@
 	}
 	/*
 	 * The command button's word. At a desk the key is the hint and the sr-only span beside it is
-	 * the name, so the word stands hidden. Where there is no keyboard to hint at, the first query
-	 * below swaps the two, so a touchscreen tablet gets the word in the key's place. A phone gets
-	 * no button at all: the palette only goes where its first screen already goes, and answering
-	 * it means typing.
+	 * the name, so the word stands hidden. Where there is no keyboard to hint at, the query below
+	 * swaps the two, so a touchscreen gets the word in the key's place.
 	 */
 	.chrome-commands-word {
 		display: none;
 	}
-	@media (pointer: coarse), (max-width: 39.99rem) {
+	@media (pointer: coarse) {
 		.chrome-commands kbd {
 			display: none;
 		}
@@ -246,7 +271,12 @@
 			display: inline;
 		}
 	}
-	@media (max-width: 39.99rem) {
+	/*
+	 * A phone gets no button at all: the palette only goes where its first screen already goes,
+	 * and answering it means typing. Under 46rem it stands back on every screen, since the row has
+	 * no room for it there, whichever hint it wears.
+	 */
+	@media (max-width: 45.99rem) {
 		.chrome-commands {
 			display: none;
 		}
@@ -647,17 +677,12 @@
 		.chrome-nav {
 			gap: 0 0.75rem;
 		}
-		.chrome-nav > a {
-			/* The name is a flex item here, and the row would squeeze it onto two lines. */
-			white-space: nowrap;
-		}
 		.chrome-pages {
 			flex-wrap: nowrap;
 			gap: 0 0.625rem;
 		}
 		.chrome-cta {
 			padding-inline: 0.625rem;
-			white-space: nowrap;
 		}
 		.hero-card {
 			padding-top: calc(var(--header-h) + 0.75rem);

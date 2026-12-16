@@ -179,7 +179,8 @@
 					The command's own word stands beside the key, hidden by the stylesheet, so that a
 					screen without a keyboard can show the word instead of a key it cannot press. On a
 					phone the stylesheet leaves the button out altogether: every place the palette goes
-					is on the first screen already, and answering it means typing. The word is
+					is on the first screen already, and answering it means typing. It stands back under
+					46rem on every screen too, where the row has no room for it. The word is
 					aria-hidden: the sr-only span is the button's name at every width.
 				-->
 				<li class="chrome-commands">
