@@ -177,6 +177,7 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.site-header,
+	.site-header::before,
 	.progress,
 	.js [data-in],
 	.js [data-in-children] > *,
@@ -188,8 +189,11 @@
 		opacity: 1;
 		translate: -50% 0;
 	}
-	.site-header {
-		border-bottom-color: var(--color-line-dark);
+	/* The pill never condenses here, so it keeps its glass and its edge for the whole scroll. */
+	.site-header::before {
+		border-color: var(--chrome-ring);
+	}
+	.site-header:not(.site-header-overlay) {
 		background-color: var(--glass);
 	}
 	/* Nothing waits, nothing is held. */

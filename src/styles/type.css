@@ -38,8 +38,16 @@
 	/*
 	 * Monumental headings: Geist at size, in medium, set tight. Small enough on a phone to
 	 * keep its lines, large enough on a desktop to carry a screen. Balanced, so that a headline
-	 * does not leave one word alone on its last line.
+	 * does not leave one word alone on its last line. The first is the home page's title card,
+	 * which stands over a film in a measure wider than the column.
 	 */
+	.display-xl {
+		font-size: clamp(2.5rem, 1rem + 6.1vw, 6.5rem);
+		font-weight: 500;
+		line-height: 1.02;
+		letter-spacing: -0.04em;
+		text-wrap: balance;
+	}
 	.display {
 		font-size: clamp(2.5rem, 1.05rem + 5.2vw, 5.75rem);
 		font-weight: 500;

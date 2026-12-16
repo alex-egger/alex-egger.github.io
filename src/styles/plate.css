@@ -1,29 +1,15 @@
 @layer components {
 	/*
-	 * The plate behind the hero: a square survey plate stood in the top right corner, so that its
-	 * subject is never cropped however narrow the window is. It is masked away from the left and
-	 * the bottom, where the words and the terminal are. The names it writes are the paragraph's
-	 * own words a second time, so the paragraph says them for it: the plate is taken as a
-	 * picture, hidden from assistive technology, and takes no pointer.
+	 * The survey plate: rings drawn the way a survey draws a hill, a fix at their centre, and a sweep
+	 * that finds three contacts on them. It stands behind the statement whose sentence names the
+	 * three, and where it stands is said further down. It is a picture and not a statement: the
+	 * sentence says what its contacts are called, so the plate is hidden from assistive technology
+	 * and takes no pointer.
 	 */
 	.plate {
 		position: absolute;
-		/*
-		 * Stood a little off the top, not flush with it. The plate's centre is the fix, and the
-		 * headline's last line runs to within a few pixels of it between 1280 and 1700 wide: at
-		 * 1600 the ring touched the full stop. This is the room the mark needs to stay clear of
-		 * the type at every width the mark is drawn at.
-		 */
-		top: 1.75rem;
-		right: 0;
-		width: min(46rem, 96vw);
 		aspect-ratio: 1;
 		pointer-events: none;
-		/*
-		 * Strong in the corner and behind the tail of the headline, the way a photograph sits behind
-		 * type, and gone by the time it reaches the paragraph and the screen.
-		 */
-		mask-image: radial-gradient(140% 120% at 100% 0%, #000 0%, #000 55%, transparent 92%);
 	}
 	.plate svg {
 		display: block;
@@ -79,25 +65,15 @@
 		vector-effect: non-scaling-stroke;
 	}
 	/*
-	 * Where the plate's centre falls depends on the window, and a mark on the type is a mistake
-	 * rather than a detail. The centre stands level with the paragraph, so it has to wait for
-	 * the width at which the paragraph's longest line stops short of it: every width short of
-	 * that puts it on a line somewhere, on a tablet inside the paragraph and on a small laptop
-	 * just inside its last word. The linework stays, and the mark and its dial wait for room.
+	 * The fix is drawn at every width. Nothing is written over the plate's centre: where the window
+	 * is too narrow for that, the plate stands above the words instead of beside them.
 	 */
 	.plate .fix,
-	.plate .fix-ring,
-	.plate .dial {
-		display: none;
+	.plate .fix-ring {
+		display: block;
 	}
-	@media (min-width: 80rem) {
-		.plate .fix,
-		.plate .fix-ring {
-			display: block;
-		}
-		.plate .dial {
-			display: flex;
-		}
+	.plate .dial {
+		display: flex;
 	}
 
 	/*
@@ -349,16 +325,49 @@
 		}
 	}
 	/*
-	 * A mark on the type is a mistake rather than a detail, so the contacts wait for more room
-	 * than the fix does: at the widths below this the headline's longest line runs past the
-	 * plate's centre, and the contacts stand further in than the line does.
+	 * A mark on the type is a mistake rather than a detail, so the contacts wait for more room than
+	 * the plate does: below this the statement runs under the part of the plate they stand in.
 	 */
-	.plate .contacts {
+	.statement .plate .contacts {
 		display: none;
 	}
 	@media (min-width: 72rem) {
-		.plate .contacts {
+		.statement .plate .contacts {
 			display: block;
+		}
+	}
+	/*
+	 * Where the plate stands: the whole of the statement's screen, on the right, where its contacts
+	 * are. It is a square as tall as the screen or as wide as the window, whichever is less, so its
+	 * subject is never cropped however narrow the window is.
+	 */
+	.statement .plate {
+		top: 50%;
+		right: 0;
+		width: min(calc(100svh - var(--header-h)), 100%);
+		translate: 0 -50%;
+		/* Out towards the words on its left and out under the figures above it. */
+		mask-image:
+			linear-gradient(90deg, transparent 0%, #000 24%),
+			linear-gradient(180deg, transparent 0%, transparent 3%, #000 17%);
+		mask-composite: intersect;
+	}
+	/*
+	 * Where its centre would fall on the words it stands above them instead, as wide as a figure and
+	 * held to the right, where its contacts are. That is a phone, a tablet held upright, and any
+	 * window less than four to three: the sentence keeps to the left half of such a window, and the
+	 * plate is as tall as the window, so the two would meet.
+	 */
+	@media (max-width: 47.99rem), (max-aspect-ratio: 4 / 3) {
+		.statement .plate {
+			position: relative;
+			top: auto;
+			right: auto;
+			width: min(100%, 40rem);
+			translate: none;
+			margin-left: auto;
+			mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+			mask-composite: add;
 		}
 	}
 	/*
@@ -371,7 +380,7 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.plate .sweep,
-		.plate .contacts,
+		.statement .plate .contacts,
 		.plate .dial {
 			display: none;
 		}

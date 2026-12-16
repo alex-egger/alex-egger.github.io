@@ -1,0 +1,136 @@
+{
+	"seconds": 3.7,
+	"caption": "THE YARD",
+	"chain": {
+		"steps": ["SENSE", "PLAN", "EFFECT", "VERIFY"],
+		"at": [0.3, 0.8, 1.9, 3.2]
+	},
+	"units": [
+		{
+			"id": "T1",
+			"kind": "truck",
+			"glyph": "none",
+			"labelSide": "right",
+			"path": [
+				[0, 0.5075, 0.463],
+				[1, 0.4955, 0.518],
+				[2, 0.4785, 0.6065],
+				[3, 0.456, 0.752],
+				[3.7, 0.444, 0.88]
+			],
+			"lockBox": [
+				[0, 64, 76],
+				[2, 120, 150],
+				[3.7, 190, 240]
+			]
+		},
+		{
+			"id": "T2",
+			"kind": "truck",
+			"glyph": "none",
+			"labelSide": "left",
+			"path": [
+				[0, 0.4715, 0.348],
+				[1, 0.467, 0.371],
+				[2, 0.461, 0.399],
+				[3, 0.454, 0.435],
+				[3.7, 0.4495, 0.462]
+			],
+			"lockBox": [
+				[0, 56, 56],
+				[2, 68, 70],
+				[3.7, 88, 92]
+			]
+		}
+	],
+	"routes": [
+		{
+			"id": "line-1",
+			"points": [
+				[0.532, 0.26],
+				[0.516, 0.42],
+				[0.5075, 0.502],
+				[0.4955, 0.572],
+				[0.4785, 0.6755],
+				[0.456, 0.836],
+				[0.438, 0.98]
+			],
+			"draw": [0.3, 1.0],
+			"fadeAt": 2.4
+		},
+		{
+			"id": "line-2",
+			"points": [
+				[0.522, 0.26],
+				[0.49, 0.33],
+				[0.4715, 0.36],
+				[0.461, 0.412],
+				[0.4505, 0.469],
+				[0.432, 0.6]
+			],
+			"draw": [1.0, 1.8],
+			"fadeAt": 2.8
+		}
+	],
+	"selection": {
+		"units": ["T1", "T2"],
+		"marquee": {
+			"corner": [0.42, 0.3],
+			"to": [0.55, 0.53],
+			"start": 0.25,
+			"end": 0.7
+		},
+		"lock": {
+			"at": 0.7,
+			"box": [56, 56]
+		}
+	},
+	"ask": {
+		"at": 1.2,
+		"anchor": "T2",
+		"place": "left",
+		"query": "run?",
+		"keys": "[y/N]",
+		"answer": "y",
+		"result": "T1 to bay 7, T2 holds"
+	},
+	"commandBar": {
+		"items": ["MOVE", "HOLD", "REROUTE", "PRIORITY"],
+		"current": "MOVE"
+	},
+	"trace": {
+		"x": 0.655,
+		"y": 0.13,
+		"width": 0.3,
+		"order": ["SENSE", "PLAN", "ASK", "EFFECT", "DONE"],
+		"rows": [
+			{
+				"id": "T1",
+				"steps": {
+					"SENSE": 0.3,
+					"PLAN": 0.8,
+					"ASK": 1.2,
+					"ANSWER": 1.9,
+					"EFFECT": 2.3,
+					"DONE": 3.6
+				}
+			},
+			{
+				"id": "T2",
+				"steps": {
+					"SENSE": 0.3,
+					"PLAN": 0.8,
+					"ASK": 1.2,
+					"ANSWER": 1.9,
+					"EFFECT": 2.3,
+					"DONE": 3.66
+				}
+			}
+		]
+	},
+	"readout": {
+		"units": 42,
+		"held": 1,
+		"task": [58, 63]
+	}
+}

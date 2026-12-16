@@ -8,9 +8,11 @@
 	}
 
 	/*
-	 * The chrome. Every page opens in the terminal: a sticky bar in ink, over whatever scrolls
-	 * beneath it. On a reading page it is solid, so that it and the title band are one surface;
-	 * the dark home makes it glass. A hairline in the state colour tracks how far down the page is.
+	 * The chrome. Every page opens under a pill: a rounded glass surface behind the nav, standing
+	 * 0.75rem in from the top and both sides of the window. On the home page it floats over the
+	 * film from the first pixel; on every other page nothing is visible at the top and it
+	 * condenses into glass as the page scrolls. A hairline in the state colour tracks how far
+	 * down the page is.
 	 */
 	.site {
 		position: relative;
@@ -25,17 +27,32 @@
 		/* The nav over it: ink, mostly opaque, so that what scrolls under is only a blur. */
 		--glass: color-mix(in oklab, var(--color-ink) 86%, transparent);
 		/*
+		 * The pill over the film on the home page, which is warm and much lighter: the film is the
+		 * picture, and the pill is only a breath of glass over it.
+		 */
+		--glass-film: rgb(64 60 54 / 0.3);
+		/* The pill's own edge, a hairline of white. */
+		--chrome-ring: rgb(255 255 255 / 0.08);
+		/*
 		 * How far in from the edge of the window the frame stands. On a phone it is drawn in a
 		 * little, since the edge of the glass is not a margin; from 40rem it sits on the edge of
 		 * the text column itself.
 		 */
 		--frame-inset: 0.5rem;
+		/*
+		 * How tall the header is when it is stuck, which the full screens further down the home page
+		 * need to know so that they end exactly under it: the pill, plus the 0.75rem it stands from
+		 * the top of the window. It is written here and checked against the rendered header by
+		 * measurement, since the pill is two rows on a phone and one from the small breakpoint up.
+		 */
+		--header-h: 7.125rem;
 		background: var(--color-ink);
 		color: var(--color-paper);
 	}
 	@media (min-width: 40rem) {
 		.site {
 			--frame-inset: 0rem;
+			--header-h: 4.75rem;
 		}
 	}
 	/*
@@ -55,18 +72,143 @@
 		pointer-events: none;
 	}
 
+	/*
+	 * The header is a strip at the top of the window, 0.75rem tall plus the pill it carries, and
+	 * the nav inside it stays a plain column-aligned row. The pill is the strip's own glass: its
+	 * ground and its blur are the header's, and the strip is clipped to the pill's shape, which
+	 * stands 0.75rem in from the top and both sides of the window. The glass has to be the
+	 * element's own and not a layer put behind the nav: a layer there does not blur what scrolls
+	 * under it, and this does. The page scrolls beneath the whole strip, in the gaps around the
+	 * pill as well as under it.
+	 */
 	.site-header {
 		position: sticky;
 		top: 0;
 		z-index: 50;
+		padding: 0.75rem 0.75rem 0;
+		clip-path: inset(0.75rem 0.75rem 0 round 0.75rem);
+		background-color: var(--glass);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
 		color: var(--color-paper);
-		background: var(--color-ink);
-		border-bottom: 1px solid var(--color-line-dark);
+	}
+	/* The pill's edge, behind the nav, which is static and would otherwise be painted under it. */
+	.site-header::before {
+		content: '';
+		position: absolute;
+		inset: 0.75rem 0.75rem 0;
+		z-index: -1;
+		border: 1px solid var(--chrome-ring);
+		border-radius: 0.75rem;
+	}
+	/*
+	 * The home page opens under the header, so there the header is fixed rather than stuck in
+	 * flow: it takes no room from the page, and the film runs to the very top and both sides of
+	 * the window beneath it. Its pill carries the film glass from the first pixel, since the film
+	 * moves under it and it can never be bare links.
+	 */
+	.site-header-overlay {
+		position: fixed;
+		inset: 0 0 auto 0;
+		background-color: var(--glass-film);
+		-webkit-backdrop-filter: blur(22px) saturate(1.3);
+		backdrop-filter: blur(22px) saturate(1.3);
 	}
 	/* The page you are on is the one link in the nav at full white, with its rule in the state colour. */
 	.site-header a[aria-current='page'] {
 		color: var(--color-paper);
 		text-decoration-color: var(--color-accent);
+	}
+	/*
+	 * The nav inside the pill, kept aligned with the text column. Below the page's cap the wrap is
+	 * only the pill's width, so its padding is drawn in by the 0.75rem the pill stands in from the
+	 * window, and the nav lands on the text column's own padding; at the cap and above, the wrap
+	 * centres into the column's box and keeps the full padding, which lands it on the column
+	 * exactly. On a phone it is two rows: the name, the GitHub link and Email me on the first, the
+	 * pages and the commands key spread across the second. From the small breakpoint up it is one
+	 * line: the name on the left of the column, the pages and the commands key on the right, Email
+	 * me at the end.
+	 */
+	@media (max-width: 64rem) {
+		.chrome-nav.wrap {
+			padding-inline: calc(var(--page-pad) - 0.75rem);
+		}
+	}
+	.chrome-nav {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		align-items: center;
+		gap: 0.125rem 0.75rem;
+		padding-block: 0.375rem;
+	}
+	.chrome-nav .chrome-github {
+		grid-row: 1;
+		grid-column: 2;
+		justify-self: end;
+	}
+	.chrome-nav .chrome-cta {
+		grid-row: 1;
+		grid-column: 3;
+		justify-self: end;
+	}
+	.chrome-pages {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		grid-column: 1 / -1;
+		width: 100%;
+		gap: 0.25rem 0.75rem;
+	}
+	/* The line's own GitHub link waits for the small breakpoint, where the rows become one line. */
+	.chrome-github-late {
+		display: none;
+	}
+	@media (min-width: 40rem) {
+		.chrome-nav {
+			display: flex;
+			align-items: center;
+			height: 4rem;
+			gap: 0 2rem;
+			padding-block: 0;
+		}
+		/* The pages stand back in among the line, and Email me closes it at the right end. */
+		.chrome-nav .chrome-github {
+			display: none;
+		}
+		.chrome-github-late {
+			display: block;
+		}
+		.chrome-pages {
+			grid-column: auto;
+			width: auto;
+			justify-content: flex-start;
+			margin-left: auto;
+			gap: 0 1.5rem;
+		}
+	}
+	@media (min-width: 80rem) {
+		.chrome-pages {
+			gap: 0 2rem;
+		}
+	}
+	/*
+	 * Email me, at the end of the pill: the one action the chrome offers, given the weight of a
+	 * button rather than a link. It is the page's own address, so it is white ground and ink words
+	 * and takes no state colour.
+	 */
+	.chrome-cta {
+		display: inline-flex;
+		align-items: center;
+		height: 2.625rem;
+		padding-inline: 1.25rem;
+		border-radius: 4px;
+		background: var(--color-paper);
+		color: var(--color-ink);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		letter-spacing: normal;
+		text-transform: none;
+		text-decoration: none;
 	}
 	/*
 	 * A key, the way the TUI draws one: the command key in the header, and esc in the palette. The
@@ -86,6 +228,28 @@
 		color: var(--color-paper);
 		border-color: var(--color-muted-dark);
 	}
+	/*
+	 * The command button's word. At a desk the key is the hint and the sr-only span beside it is
+	 * the name, so the word stands hidden. Where there is no keyboard to hint at, the query below
+	 * swaps the two; on the smallest phones the row is the three pages already, and the button
+	 * leaves it to them.
+	 */
+	.chrome-commands-word {
+		display: none;
+	}
+	@media (pointer: coarse), (max-width: 39.99rem) {
+		.chrome-commands kbd {
+			display: none;
+		}
+		.chrome-commands-word {
+			display: inline;
+		}
+	}
+	@media (max-width: 22.5rem) {
+		.chrome-commands {
+			display: none;
+		}
+	}
 	.progress {
 		position: absolute;
 		inset: auto 0 0 0;
@@ -96,14 +260,35 @@
 		transform-origin: 0 50%;
 	}
 	@supports (animation-timeline: scroll()) {
-		/* The bar has no edge of its own until something scrolls under it. */
-		.site-header {
-			border-bottom-color: transparent;
-			animation-name: rule-in;
+		/*
+		 * On every page but the home one, the pill isn't there at the top of the page at all: it
+		 * condenses out of the page as it starts to move, taking its glass and its edge with it.
+		 * The home pill stands on the film from the first pixel and keeps the film glass only
+		 * while the film can be under it: by the time the first half of the screen has scrolled
+		 * away it has the page glass, so that the words of the page do not read through the nav.
+		 */
+		.site-header:not(.site-header-overlay) {
+			background-color: transparent;
+			animation-name: glass-in;
 			animation-timing-function: linear;
 			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 			animation-range: 0 3rem;
+		}
+		.site-header:not(.site-header-overlay)::before {
+			border-color: transparent;
+			animation-name: edge-in;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+			animation-range: 0 3rem;
+		}
+		.site-header-overlay {
+			animation-name: film-out;
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: scroll(root);
+			animation-range: 0 55svh;
 		}
 		.progress {
 			animation-name: progress;
@@ -111,26 +296,20 @@
 			animation-fill-mode: both;
 			animation-timeline: scroll(root);
 		}
-		/*
-		 * At the very top of the page the bar isn't there at all: it condenses out of the page
-		 * as it starts to move, and is glass from then on.
-		 */
-		.site-header {
-			background-color: transparent;
-			-webkit-backdrop-filter: blur(14px);
-			backdrop-filter: blur(14px);
-			animation-name: glass-in;
-		}
-	}
-	@keyframes rule-in {
-		to {
-			border-bottom-color: var(--color-line-dark);
-		}
 	}
 	@keyframes glass-in {
 		to {
 			background-color: var(--glass);
-			border-bottom-color: var(--color-line-dark);
+		}
+	}
+	@keyframes edge-in {
+		to {
+			border-color: var(--chrome-ring);
+		}
+	}
+	@keyframes film-out {
+		to {
+			background-color: var(--glass);
 		}
 	}
 	@keyframes progress {
@@ -138,14 +317,11 @@
 			transform: scaleX(1);
 		}
 	}
-	/* Browsers without a scroll timeline keep the glass for the whole scroll. */
-	@supports not (animation-timeline: scroll()) {
-		.site-header {
-			background-color: var(--glass);
-			-webkit-backdrop-filter: blur(14px);
-			backdrop-filter: blur(14px);
-		}
-	}
+	/*
+	 * Browsers without a scroll timeline have no moment to condense in, so the pill keeps the
+	 * glass for the whole scroll: the base rules already show it, the page glass on every page
+	 * but the home one and the film glass there.
+	 */
 
 	/*
 	 * A reading page opens with its title in a band. The whole site is one black surface now,
@@ -177,23 +353,370 @@
 		color: var(--muted);
 	}
 
-	/* Where the home page opens, and where the screen stands. Its light is clipped at the edges. */
-	.hero {
-		position: relative;
-		overflow-x: clip;
+	/* A screen wider than the column, for a section whose pictures want the room. */
+	.wrap-wide {
+		margin-inline: auto;
+		width: 100%;
+		max-width: 80rem;
+		padding-inline: var(--page-pad);
 	}
 
 	/*
-	 * The facts under the hero's status line: where, what may be cleared, how long, and in what.
-	 * They are short sentences rather than labels, so they take the mono face at a reading size,
-	 * in sentence case, and the hairline grey the section labels have.
+	 * Where the home page opens: one whole screen, a title card over a film. The header is fixed
+	 * on this page and takes no room from it, so the screen is the whole viewport and the film
+	 * runs beneath the pill to the very top and both sides of the window. The section after it
+	 * still begins exactly at the fold. The smaller of the viewport's two heights is used, so
+	 * that on a phone the card does not move when the browser's own bar goes.
+	 */
+	.hero {
+		position: relative;
+		overflow-x: clip;
+		display: flex;
+		min-height: 100vh;
+		min-height: 100svh;
+	}
+	/*
+	 * The shade keeps the card readable over any frame of the film: about half dark at the top,
+	 * where the pill stands, clear by a quarter and again until the middle, then dark at the foot,
+	 * darkest under the links and the facts, where the words stand over the water and the lamps
+	 * broken up in it.
+	 */
+	.hero-shade {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		/* It goes with the card, at the card's own pace. */
+		transition: opacity 0.5s linear;
+		background: linear-gradient(
+			180deg,
+			rgb(5 5 6 / 0.5) 0%,
+			rgb(5 5 6 / 0) 24%,
+			rgb(5 5 6 / 0) 50%,
+			rgb(5 5 6 / 0.62) 74%,
+			rgb(5 5 6 / 0.95) 100%
+		);
+	}
+	.hero-shade.is-cleared {
+		opacity: 0;
+	}
+	/*
+	 * The veil stays while the page is open: dark enough under the pill for its links, and above
+	 * the two round controls at the foot, and clear between, where the reel draws.
+	 */
+	.hero-veil {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			180deg,
+			rgb(5 5 6 / 0.42) 0%,
+			rgb(5 5 6 / 0) 13%,
+			rgb(5 5 6 / 0) 87%,
+			rgb(5 5 6 / 0.6) 100%
+		);
+	}
+	/*
+	 * On a phone the card is most of the screen, so the film is shaded all the way down: the words
+	 * stand where the plant is drawn, and the top of the frame, the lamp and the steam, is left as
+	 * clear as it can be.
+	 */
+	@media (max-width: 39.99rem) {
+		.hero-shade {
+			background: linear-gradient(
+				180deg,
+				rgb(5 5 6 / 0.5) 0%,
+				rgb(5 5 6 / 0.25) 16%,
+				rgb(5 5 6 / 0.55) 34%,
+				rgb(5 5 6 / 0.88) 56%,
+				rgb(5 5 6 / 0.97) 100%
+			);
+		}
+	}
+	/*
+	 * The card stands wider than the text column, because a title this large needs the room to keep
+	 * each of its two sentences on a line. The tag row stands at its top and the words at its foot,
+	 * centred, so the headline sits near the bottom of the screen the way a title card does. The
+	 * column's hairlines run behind the film, and are only seen below the first screen.
+	 */
+	.hero-card {
+		position: relative;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 100%;
+		max-width: 110rem;
+		margin-inline: auto;
+		/* It steps aside for the reel and comes back, by fading and nothing else. */
+		transition: opacity 0.5s linear;
+		/*
+		 * The tags start under the pill: the header's own height, plus a row's breathing room, so
+		 * that nothing on the card is ever behind the glass.
+		 */
+		padding: calc(var(--header-h) + 1.5rem) clamp(1.25rem, 5vw, 6rem) 1.5rem;
+		text-align: center;
+	}
+	/*
+	 * Stepped aside, the card is out of sight and out of the pointer's way, and still in the page:
+	 * a link in it that takes the focus brings it back. Under reduced motion it is simply there or
+	 * not.
+	 */
+	.hero-card.is-cleared {
+		opacity: 0;
+		pointer-events: none;
+	}
+	.hero-card.is-cleared:focus-within {
+		opacity: 1;
+		pointer-events: auto;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hero-card,
+		.hero-shade {
+			transition: none;
+		}
+	}
+	@media (min-width: 40rem) {
+		.hero-card {
+			/*
+			 * And a clear tenth of the screen under the foot, which also keeps the last row of the
+			 * card above the two round controls at the corners. What stands in the last few percent
+			 * of the first screen is below where the page's reveals begin, and would wait for a
+			 * scroll that a reader who stops at the title card never makes.
+			 */
+			padding-block: calc(var(--header-h) + 1.5rem) max(2rem, 10vh);
+		}
+	}
+	@media (max-width: 39.99rem) {
+		.hero-card {
+			/* On a phone the hold control stands at the foot right corner: the card clears it. */
+			padding-bottom: max(4.25rem, 10vh);
+		}
+	}
+	.hero-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 2rem;
+	}
+	.hero-words {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		/* Close on a phone, where a small one has only just the room for the whole card. */
+		gap: 1.5rem;
+		margin-top: 1.5rem;
+	}
+	@media (min-width: 40rem) {
+		.hero-words {
+			gap: 2.5rem;
+			margin-top: 3rem;
+		}
+	}
+	/*
+	 * The foot of the card, centred: the "open to" line, then the links, then the facts, one after
+	 * the other down the middle of the screen.
+	 */
+	.hero-foot {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+	}
+	/*
+	 * The lamp before the line is the one thing on the card that is state: the page is open. It is
+	 * part of the first line rather than a thing beside the paragraph, so that on a phone, where
+	 * the line wraps, it travels with the words instead of standing alone at the margin.
+	 */
+	.hero-open {
+		font-size: 1.0625rem;
+		line-height: 1.5;
+		text-align: center;
+	}
+	@media (min-width: 40rem) {
+		.hero-open {
+			font-size: 1.25rem;
+		}
+	}
+	.hero-open > span {
+		display: inline-block;
+		margin-right: 0.375rem;
+	}
+	.hero-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: center;
+		gap: 0.5rem 1.75rem;
+	}
+	.hero-links ul {
+		justify-content: center;
+	}
+	/*
+	 * On a phone the gaps between the words give a little back, so that on the small screens the
+	 * row of links is still on the first screen under the taller pill.
+	 */
+	@media (max-width: 39.99rem) {
+		.hero-words {
+			margin-top: 1rem;
+		}
+		.hero-foot {
+			gap: 0.75rem;
+		}
+	}
+
+	/*
+	 * The facts at the foot of the card: where, what may be cleared, how long, and in what. They
+	 * are short sentences rather than labels, so they take the mono face at a reading size, in
+	 * sentence case, and the hairline grey the section labels have. The row's layout is written
+	 * here rather than in the markup, so that the queries below can hide the line whole on a
+	 * screen that has not the height for it.
 	 */
 	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.25rem 0.75rem;
 		font-family: var(--font-mono);
 		font-size: 0.8125rem;
 		line-height: 1.6;
 		letter-spacing: 0.01em;
 		color: var(--muted);
+	}
+
+	/*
+	 * The two round controls of the first screen, at the corners of the window: the cue at the
+	 * bottom centre, which follows the fold down to the proof, and the film's hold at the bottom
+	 * right. Both are 2.375rem with a white rule at nearly half; on a coarse pointer they grow to
+	 * the forty-four pixels the other touch targets keep. The card's own padding keeps its words
+	 * above them.
+	 */
+	.hero-cue,
+	.hero-hold {
+		position: absolute;
+		right: 1.375rem;
+		bottom: 1.375rem;
+		z-index: 10;
+		display: grid;
+		place-items: center;
+		width: 2.375rem;
+		height: 2.375rem;
+		border: 1px solid rgb(255 255 255 / 0.45);
+		border-radius: 50%;
+		color: var(--color-paper);
+		text-decoration: none;
+	}
+	/*
+	 * The cue is a phone's worth of extra scrolling that the card's links already end at, so it
+	 * shows from the small breakpoint up and leaves the phone alone.
+	 */
+	.hero-cue {
+		right: auto;
+		left: 50%;
+		translate: -50% 0;
+		display: none;
+		font-size: 1rem;
+	}
+	@media (min-width: 40rem) {
+		.hero-cue {
+			display: grid;
+		}
+	}
+	.hero-hold {
+		font-size: 0.6875rem;
+		letter-spacing: 0.125em;
+	}
+	@media (pointer: coarse) {
+		.hero-cue,
+		.hero-hold {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+	}
+
+	/*
+	 * A phone on its side is wide enough to take the pill's one-row nav and far too short for
+	 * the card's desktop air: the header, a margin of words and a tenth of the screen of padding
+	 * stood between a 390px-tall screen and its own fold. These two queries draw the card in so
+	 * the whole of it stands above the fold, and keep to the widths and heights a phone is made
+	 * in, so no tablet or desk ever meets them.
+	 */
+	@media (max-width: 58.25rem) and (max-height: 27rem) {
+		/* One row of nav: the desktop gaps wrapped the pages onto a second row inside the pill. */
+		.chrome-nav {
+			gap: 0 0.75rem;
+		}
+		.chrome-nav > a {
+			/* The name is a flex item here, and the row would squeeze it onto two lines. */
+			white-space: nowrap;
+		}
+		.chrome-pages {
+			flex-wrap: nowrap;
+			gap: 0 0.625rem;
+		}
+		.chrome-cta {
+			padding-inline: 0.625rem;
+			white-space: nowrap;
+		}
+		.hero-card {
+			padding-top: calc(var(--header-h) + 0.75rem);
+			padding-bottom: 1.25rem;
+		}
+		/*
+		 * The title's fluid size knows the width alone, so a wide, short screen set it larger
+		 * than the screen had height for. Clamped against the height, each sentence still holds
+		 * one line.
+		 */
+		.hero-card .display-xl {
+			font-size: max(2.5rem, min(1rem + 6.1vw, 11vh));
+		}
+		.hero-words {
+			margin-top: 0.5rem;
+			gap: 1.25rem;
+		}
+		.hero-foot {
+			gap: 0.75rem;
+		}
+		/* The open line takes the phone's own size again; at the desktop size it wrapped to two. */
+		.hero-open {
+			font-size: 1.0625rem;
+		}
+		/*
+		 * The cue has no business on a phone on its side either: the card ends at the fold, and
+		 * the cue landed on the words of the place line.
+		 */
+		.hero-cue {
+			display: none;
+		}
+	}
+	/* The shortest of them give the place line up before the title gives up a line. */
+	@media (max-width: 58.25rem) and (max-height: 23.75rem) {
+		.facts {
+			display: none;
+		}
+	}
+
+	/*
+	 * A short phone upright: the card keeps every line but the place line, the first thing it
+	 * gives up when the screen has not the height for all of them.
+	 */
+	@media (max-width: 39.99rem) and (max-height: 40.5rem) {
+		.facts {
+			display: none;
+		}
+	}
+	/* Below that the tag goes too, and the card draws in what air it can around the rest. */
+	@media (max-width: 39.99rem) and (max-height: 36rem) {
+		.hero-head {
+			display: none;
+		}
+		.hero-card {
+			padding-top: calc(var(--header-h) + 0.75rem);
+		}
+		.hero-words {
+			margin-top: 0.5rem;
+			gap: 0.75rem;
+		}
 	}
 
 	/*
@@ -227,7 +750,13 @@
 	.readout[data-over-sheet] .label.text-accent {
 		color: var(--color-sheet-signal);
 	}
-	@media (min-width: 80rem) {
+	/*
+	 * From 85rem: below that the wide column fills the window and its words begin two rem from the
+	 * edge, under the readout (counted: between 80rem and about 83rem the first letters of the
+	 * drawings' rows stood under it). The column is 80rem wide, and leaves the readout its room
+	 * at the edge only once the window is wider than that by both of its margins.
+	 */
+	@media (min-width: 85rem) {
 		.motion .readout {
 			display: block;
 		}
@@ -264,6 +793,10 @@
 	@media (min-width: 48rem) {
 		.row {
 			grid-template-columns: 11rem 1fr;
+		}
+		/* Said again, since the rule above would give a wide row its label column back. */
+		.row-wide {
+			grid-template-columns: 1fr;
 		}
 	}
 	.row-label {
@@ -381,7 +914,8 @@
 	 * move: only the area that answers the touch does. A link inside a sentence is left alone,
 	 * since it is already as tall as the line it sits in. The one button that stands alone under a
 	 * figure, which asks for the picture to be drawn again, is among them: it stood on its own line
-	 * and was less than thirty pixels tall.
+	 * and was less than thirty pixels tall. The two round controls of the first screen are sized
+	 * where they are drawn, since a circle grows outward and not downward.
 	 */
 	@media (pointer: coarse) {
 		.site-header a,
@@ -393,6 +927,18 @@
 			display: inline-flex;
 			align-items: center;
 			min-height: 2.75rem;
+		}
+	}
+	/*
+	 * A word as short as Email or RSS is a target narrower than it is tall, so wherever the
+	 * visitor taps rather than clicks it takes a hit area as wide as the rest and centres its
+	 * word in it. A desk with a mouse sees the words where they were.
+	 */
+	@media (pointer: coarse) {
+		.hero-links a,
+		.site-footer a {
+			min-width: 2.75rem;
+			justify-content: center;
 		}
 	}
 }

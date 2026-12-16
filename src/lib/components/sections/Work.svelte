@@ -1,81 +1,135 @@
 <script lang="ts">
-	import Denoise from '#lib/components/figures/Denoise.svelte';
-	import Pipeline from '#lib/components/figures/Pipeline.svelte';
-	import LinkList from '#lib/components/ui/LinkList.svelte';
-	import { refinery } from '#lib/refinery.js';
+	import Row from '#lib/components/ui/Row.svelte';
+	import { site } from '#lib/site.js';
 
-	// The two pieces of work that have a write-up of their own, each with what it is and where to
-	// read more. What refinery can do is in its README, and it runs at the top of the page; this
-	// says only what it is. lembas and istari have sections further down the page, so that nothing
-	// here is said twice.
-	const refineryLinks = [
-		{ label: 'How refinery works →', href: '/refinery/' },
-		{ label: 'refinery on GitHub ↗', href: refinery.repo },
-		{ label: 'What it can do ↗', href: `${refinery.repo}#local-first` }
+	// The four tiles of the work section, in the order they are read. Two of them have a page of
+	// their own, and those put the picture, the name and the line inside one link to that page,
+	// with the further links under it. lembas and istari have no page yet, so their name and line
+	// stand outside any link and GitHub leads the list instead. The styles live in tiles.css.
+	//
+	// Each tile opens on a picture drawn as pixel art on one grid, so that the four read as a set:
+	// the last three were drawn with the first as their style reference and then set on its grid.
+	type TileLink = { label: string; href: string };
+
+	type Tile = {
+		name: string;
+		line: string;
+		// Where the tile's one big link goes. Left out for the two tiles that have no page of
+		// their own yet.
+		href?: string;
+		// The picture above the words, in the sizes it is kept in.
+		picture: {
+			src: string;
+			srcset?: string;
+			sizes?: string;
+			width: number;
+			height: number;
+			alt: string;
+		};
+		links: TileLink[];
+	};
+
+	// The files a tile's picture is kept in: every one is 16 to 10 and comes 800 and 1280 wide.
+	const picture = (name: string) => ({
+		src: `/media/tile-${name}-1280.webp`,
+		srcset: `/media/tile-${name}-800.webp 800w, /media/tile-${name}-1280.webp 1280w`,
+		sizes: '(min-width: 40rem) 50vw, 100vw',
+		width: 1280,
+		height: 800
+	});
+
+	const tiles: Tile[] = [
+		{
+			name: 'refinery',
+			line: 'An open-source coding agent in Rust that runs in your terminal.',
+			href: '/refinery/',
+			picture: {
+				...picture('refinery'),
+				alt: 'Illustration: a refinery at night drawn as a pixel-art skyline, its warm yellow windows lit and reflected in the water.'
+			},
+			links: [
+				{ label: 'How it works →', href: '/refinery/' },
+				{ label: 'GitHub ↗', href: site.refinery }
+			]
+		},
+		{
+			name: 'PlanSmart',
+			line: 'A platform for building plans, from review through permitting.',
+			href: '/plansmart/',
+			picture: {
+				...picture('plansmart'),
+				alt: 'Illustration: a tower crane over the steel frame of a building at night, drawn as pixel art, its work lamps lit and reflected in the water.'
+			},
+			links: [{ label: 'How it worked →', href: '/plansmart/' }]
+		},
+		{
+			name: 'lembas',
+			line: 'MCP servers in Rust that tell a model about the machine it runs on.',
+			picture: {
+				...picture('lembas'),
+				alt: 'Illustration: an open computer tower drawn as pixel art, one green lamp lit inside it and reflected on the floor.'
+			},
+			links: [
+				{ label: 'GitHub ↗', href: site.lembas },
+				{ label: 'What an answer costs ↗', href: `${site.lembas}#what-an-answer-costs` }
+			]
+		},
+		{
+			name: 'istari',
+			line: 'Local agents on llama.cpp, built to measure what a machine can actually serve.',
+			picture: {
+				...picture('istari'),
+				alt: 'Illustration: a graphics card rig on a workbench drawn as pixel art, three green terminals beside it and a llama standing in the doorway.'
+			},
+			links: [
+				{ label: 'GitHub ↗', href: site.istari },
+				{ label: 'The measurements ↗', href: `${site.istari}/tree/main/bench-results` }
+			]
+		}
 	];
 </script>
 
-<div class="work">
-	<article class="entry">
-		<header data-in>
-			<div class="entry-head">
-				<h3 class="entry-title">
-					refinery <span class="org">· an open-source coding-agent harness in Rust</span>
-				</h3>
-				<span class="entry-when">2026</span>
-			</div>
-			<div class="prose mt-3">
-				<p>
-					A coding agent that runs in your terminal, on your own machine. It works with no API key.
-					A small model on your CPU does the thinking. It draws too: a 512-pixel picture takes about
-					thirteen seconds on a laptop, and nothing leaves the machine. What I care about most is
-					keeping it honest. No tool runs until you say yes. A run stops when it hits its budget. A
-					swarm’s work only lands once the tests pass. I’ve built it on my own so far. Issues and
-					pull requests are welcome.
-				</p>
-			</div>
-			<div class="mt-5">
-				<LinkList links={refineryLinks} />
-			</div>
-		</header>
+<!--
+	The face of a tile: the picture, the name and the one line, in that order. It is the same
+	whether or not the tile has a page of its own to open.
+-->
+{#snippet face(tile: Tile)}
+	<img
+		class="tile-picture"
+		src={tile.picture.src}
+		srcset={tile.picture.srcset}
+		sizes={tile.picture.sizes}
+		alt={tile.picture.alt}
+		width={tile.picture.width}
+		height={tile.picture.height}
+		loading="lazy"
+		decoding="async"
+	/>
+	<h3 class="tile-name">{tile.name}</h3>
+	<p class="tile-line">{tile.line}</p>
+{/snippet}
 
-		<Denoise
-			src="/media/refinery-lighthouse.webp"
-			alt="A lighthouse with its lamp lit, painted in soft brush strokes against a dusk sky of grey, pink and orange cloud."
-			caption="A lighthouse at dusk, asked of refinery with no API key anywhere: the model on the machine called the tool, SD-Turbo drew it on a laptop’s CPU, and nothing left the machine. The caption was the model’s own."
-			again="Draw it again, from noise"
-		/>
-	</article>
-
-	<article class="entry">
-		<header data-in>
-			<div class="entry-head">
-				<h3 class="entry-title">
-					PlanSmart <span class="org">
-						· a platform for building plans, from review through permitting
-					</span>
-				</h3>
-				<span class="entry-when">2025 – 2026</span>
-			</div>
-			<div class="prose mt-3">
-				<p>
-					PlanSmart read building plans and sent back a compliance report, with every finding tied
-					to its page. It reviewed residential and commercial work, from a Chick-fil-A and a Holiday
-					Inn to a skyscraper whose drawings came to 1.1 GB. A commercial building’s drawings,
-					800-plus megabytes of them, went through the site in about four hours. I never timed the
-					same review by hand.
-				</p>
-				<p>
-					I built the validation and permitting rules, the CAD work and the automation that carried
-					a set of drawings through review. I was the founding engineer. For most of its life I was
-					the only engineer, until I hired and onboarded a second one. A defense contractor used it
-					for military work. It ended when the company ran out of funding. The code was the
-					company’s. The write-up doesn’t need it.
-				</p>
-				<p><a class="link" href="/plansmart/">How PlanSmart worked →</a></p>
-			</div>
-		</header>
-
-		<Pipeline />
-	</article>
-</div>
+<Row label="The work" index="03" wide>
+	<!--
+		The reveal flag goes on the list's items rather than on the articles: it staggers by
+		sibling order, and the items are the siblings. The article comes with it.
+	-->
+	<ul class="tiles">
+		{#each tiles as tile (tile.name)}
+			<li data-in>
+				<article class="tile">
+					{#if tile.href}
+						<a class="tile-open" href={tile.href}>{@render face(tile)}</a>
+					{:else}
+						{@render face(tile)}
+					{/if}
+					<ul class="tile-links label">
+						{#each tile.links as link (link.href)}
+							<li><a class="link" href={link.href}>{link.label}</a></li>
+						{/each}
+					</ul>
+				</article>
+			</li>
+		{/each}
+	</ul>
+</Row>

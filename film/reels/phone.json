@@ -1,0 +1,13 @@
+{
+	"name": "phone",
+	"parts": [
+		{ "shot": "reel/air/shots/air-1-fpv-terminal.mp4" },
+		{ "shot": "reel/air/shots/air-2-coast.mp4" },
+		{ "shot": "reel/ground/shots/ground-3-port-above.mp4" },
+		{ "shot": "reel/air/shots/air-4-fab-hall.mp4" },
+		{ "shot": "reel/welding/shots/04-legs.mp4" },
+		{ "shot": "reel/close/shots/close-3-formation.mp4" },
+		{ "shot": "reel/ground/shots/ground-4-hangar.mp4" },
+		{ "shot": "reel/close/shots/close-4-sunrise.mp4" }
+	]
+}

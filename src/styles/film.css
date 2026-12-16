@@ -1,0 +1,39 @@
+@layer components {
+	/*
+	 * A film that fills the surface behind a section. The poster is the ground of the box, and the
+	 * film is laid over it and brought up once it has played a frame, so the screen is never an
+	 * empty box and never waits on a file: without script, on a slow line, and for a visitor who has
+	 * asked for less movement, it is the photograph the film opens on. A film that is paused keeps
+	 * its frame, as any film does, rather than going back to the photograph.
+	 */
+	.film {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+		background: var(--poster) center / cover no-repeat;
+	}
+	/* A phone is given the tall framing, so it is given the tall poster. */
+	@media (max-width: 39.99rem) {
+		.film {
+			background-image: var(--poster-tall);
+		}
+	}
+	.film video {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		opacity: 0;
+		transition: opacity 1.2s var(--ease-out);
+	}
+	.film-live video {
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.film video {
+			transition: none;
+		}
+	}
+}

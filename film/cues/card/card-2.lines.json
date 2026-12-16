@@ -1,0 +1,23 @@
+[
+	{
+		"at": 0.25,
+		"text": "refinery bench",
+		"prompt": true,
+		"type": true
+	},
+	{
+		"at": 1.15,
+		"text": "mount 76 tools",
+		"lime": true
+	},
+	{
+		"at": 1.4,
+		"text": "start 5 ms \u00b7 memory 14 MB",
+		"lime": true
+	},
+	{
+		"at": 1.7,
+		"text": "refinery \u00b7 counted 10 December 2026",
+		"dim": true
+	}
+]

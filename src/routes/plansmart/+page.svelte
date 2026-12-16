@@ -32,9 +32,9 @@
 		sources={planRead}
 		poster="/media/plans-read-by-a-lime-light-poster.webp"
 	/>
-	<figcaption class="label mt-3 text-(--muted)">
-		Illustration · a plan set being read, line by line
-	</figcaption>
+	<!-- The clip itself is hidden from assistive technology, so this is the figure's only words
+		there, and they are shown to nobody else. -->
+	<figcaption class="sr-only">Illustration · a plan set being read, line by line</figcaption>
 </figure>
 
 <article class="wrap pb-16">
@@ -42,6 +42,6 @@
 		<Writeup />
 	</div>
 	<p class="label">
-		<a class="link" href="/">← Home</a>
+		<a class="link inline-block py-3 -my-3" href="/">← Home</a>
 	</p>
 </article>

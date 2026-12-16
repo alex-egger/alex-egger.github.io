@@ -1,0 +1,31 @@
+[
+	{
+		"from": 0.3,
+		"to": 3.7,
+		"box": [0.11, 0.35, 0.86, 0.4],
+		"label": "target \u00b7 vessel"
+	},
+	{
+		"from": 0.7,
+		"to": 2.0,
+		"box": [0.35, 0.39, 0.07, 0.12],
+		"label": "effector \u00b7 crane 2",
+		"ask": {
+			"at": 1.0,
+			"answer": "y",
+			"result": "lowering"
+		}
+	},
+	{
+		"from": 2.1,
+		"to": 3.7,
+		"box": [0.33, 0.5, 0.1, 0.12],
+		"label": "effect \u00b7 crane 2"
+	},
+	{
+		"from": 0.9,
+		"to": 3.7,
+		"box": [0.61, 0.65, 0.14, 0.19],
+		"label": "tracks \u00b7 2 carriers"
+	}
+]

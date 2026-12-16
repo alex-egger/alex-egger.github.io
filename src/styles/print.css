@@ -33,13 +33,24 @@
 	.site-footer,
 	.no-print,
 	.grain::after,
-	.hero-field,
+	/* A dark film is only ink on paper, so the screen it fills prints as its words alone. */
+	.hero-shade,
+	.hero-veil,
+	/* The two round controls of the first screen answer the pointer, which paper has none of. */
+	.hero-cue,
+	.hero-hold,
+	.film,
+	.statement .plate,
 	.clip,
 	/* A clip's caption has nothing to caption on paper, so the figure goes with it. */
-	.writeup-opener,
-	/* A dark photograph is only ink on paper, so the band goes with the clips. */
-	.why-band {
+	.writeup-opener {
 		display: none !important;
+	}
+	/* A screen that is one shot on a monitor is only as tall as its words on paper. */
+	.hero,
+	.statement,
+	.closing {
+		min-height: 0;
 	}
 	/* Whatever the script had hold of, paper gets all of it. */
 	.js [data-in],
@@ -57,11 +68,6 @@
 	}
 	.js [data-draw] {
 		border-top-color: var(--rule);
-	}
-	.js .pipeline:not(.in) li::before {
-		background: var(--color-accent);
-		outline: 0;
-		box-shadow: none;
 	}
 	/* On paper the diagram is whole, lit, and on one page: one row, as on a wide screen. */
 	.diagram ol {

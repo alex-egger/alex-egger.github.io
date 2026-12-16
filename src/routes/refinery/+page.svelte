@@ -29,7 +29,9 @@
 
 <figure class="wrap writeup-opener mt-10 sm:mt-14">
 	<Clip class="writeup-clip" sources={signal} poster="/media/refinery-signal-poster.webp" />
-	<figcaption class="label mt-3 text-(--muted)">
+	<!-- The clip itself is hidden from assistive technology, so this is the figure's only words
+		there, and they are shown to nobody else. -->
+	<figcaption class="sr-only">
 		Illustration · the plant at night, its lamps coming on in turn
 	</figcaption>
 </figure>
@@ -39,6 +41,6 @@
 		<Writeup />
 	</div>
 	<p class="label">
-		<a class="link" href="/">← Home</a>
+		<a class="link inline-block py-3 -my-3" href="/">← Home</a>
 	</p>
 </article>

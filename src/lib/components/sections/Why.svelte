@@ -6,7 +6,7 @@
 	// first version ran twice as long and opened the page.
 </script>
 
-<Row label="Why" index="04">
+<Row label="Why" index="06">
 	<div class="prose">
 		<p>
 			I started out in finance, building volatility models and an analytics platform for trading

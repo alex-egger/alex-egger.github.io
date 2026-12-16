@@ -1,0 +1,16 @@
+{
+	"caption": "[ UAS 1 ]",
+	"from": 0,
+	"to": 3.75,
+	"corners": true,
+	"reticle": true,
+	"telemetry": {
+		"alt": [5, 7],
+		"gs": [74, 81],
+		"hdg": [188, 193],
+		"gimbal": [-8, -6],
+		"lat": [51.31, 51.33],
+		"lon": [3.2, 3.22],
+		"timecode": "06:12:40:00"
+	}
+}

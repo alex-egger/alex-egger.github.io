@@ -1,0 +1,115 @@
+@layer components {
+	/*
+	 * The work section as four tiles. One column below 40rem, two above it, and never four
+	 * across: a pair keeps each picture near the size it was drawn at, whatever the window. The
+	 * hairlines are the gaps: the grid carries a one-pixel gap over the line colour and each
+	 * tile paints the page's ink over the rest of it, so no tile has a border and nothing has a
+	 * radius.
+	 */
+	.tiles {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 1px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		background: var(--color-line);
+	}
+	@media (min-width: 40rem) {
+		.tiles {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	/*
+	 * One tile. It stretches to its row, so that the ink reaches the hairlines however tall the
+	 * tile beside it is. The words sit --pad in from the edges; the picture alone is full bleed
+	 * and touches the hairlines on three sides.
+	 */
+	.tile {
+		--pad: 1.25rem;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding-block-end: var(--pad);
+		background: var(--color-ink);
+	}
+	@media (min-width: 40rem) {
+		.tile {
+			--pad: 1.5rem;
+		}
+	}
+
+	/*
+	 * The one link of a picture tile: picture, name and line together, so the tile answers as a
+	 * single thing. It is quiet: nothing in it is underlined, since the links that matter stand
+	 * in the list under it. The outline is left alone, so the keyboard keeps the site's ring.
+	 */
+	.tile-open {
+		display: block;
+		text-decoration: none;
+	}
+
+	/*
+	 * The picture stands 16 to 10. The four are pixel art set on one grid, 160 by 100, so their
+	 * blocks are the same size wherever they are shown. It waits a little dimmed, and comes up
+	 * when its tile is the one under the pointer or holding the keyboard: the tile is what
+	 * answers, not the picture alone.
+	 */
+	.tile-picture {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		filter: brightness(0.85);
+		transition: filter 0.4s var(--ease-out);
+	}
+	.tile:hover .tile-picture,
+	.tile:focus-within .tile-picture {
+		filter: none;
+	}
+
+	/* The name on a picture tile: white, directly under the picture. */
+	.tile-name {
+		margin-block-start: 1.25rem;
+		padding-inline: var(--pad);
+		font-size: 1.75rem;
+		font-weight: 500;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+		color: var(--color-paper);
+	}
+
+	/*
+	 * The one line under a name. Its grey is read from --muted rather than straight from the
+	 * palette, which holds the same colour here: the token is the one the sheet band re-maps, so
+	 * the tile would follow if it ever stood in that band.
+	 */
+	.tile-line {
+		max-width: 34rem;
+		margin-block-start: 0.375rem;
+		padding-inline: var(--pad);
+		font-size: clamp(1.0625rem, 1.0125rem + 0.25vw, 1.125rem);
+		line-height: 1.6;
+		color: var(--muted);
+	}
+
+	/* The links under the line: the small mono list, wrapping, a rem apart. */
+	.tile-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		margin-block-start: 1.25rem;
+		padding-inline: var(--pad);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		/*
+		 * Nothing travels. The picture still comes up to full brightness when its tile is
+		 * answered, but it does so at once rather than on a transition.
+		 */
+		.tile-picture {
+			transition: none;
+		}
+	}
+}

@@ -10,8 +10,12 @@
 @import './base.css';
 @import './type.css';
 @import './chrome.css';
+@import './film.css';
 @import './prose.css';
 @import './work.css';
+@import './shots.css';
+@import './tiles.css';
+@import './chain.css';
 @import './table.css';
 @import './paper.css';
 @import './plate.css';

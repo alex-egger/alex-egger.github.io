@@ -1,0 +1,161 @@
+{
+	"seconds": 3.75,
+	"window": {
+		"lon": [-12.5, 17.5],
+		"lat": [48, 57]
+	},
+	"caption": "THE COAST",
+	"graticule": {
+		"step": 2
+	},
+	"sites": [
+		{
+			"id": "SITE 1",
+			"at": [-2.42, 56.44],
+			"kind": "radar",
+			"labelDx": -124,
+			"labelDy": 0
+		},
+		{
+			"id": "PORT",
+			"at": [8.1, 55.8],
+			"kind": "port",
+			"labelDx": 14,
+			"labelDy": 26
+		},
+		{
+			"id": "YARD",
+			"at": [7.3, 52.4],
+			"kind": "yard",
+			"labelDx": 20,
+			"labelDy": 0
+		}
+	],
+	"areas": [
+		{
+			"label": "AREA B",
+			"box": [
+				[3.4, 56.0],
+				[5.4, 56.7]
+			]
+		}
+	],
+	"sweep": {
+		"site": "SITE 1",
+		"radius": 340,
+		"period": 4
+	},
+	"tracks": [
+		{
+			"id": "A01",
+			"kind": "ship",
+			"from": [-4.6, 55.6],
+			"to": [-1.9, 54.6],
+			"start": 0.1,
+			"end": 3.7
+		},
+		{
+			"id": "A02",
+			"kind": "ship",
+			"from": [0.9, 52.5],
+			"to": [3.2, 53.1],
+			"start": 0.0,
+			"end": 3.6
+		},
+		{
+			"id": "A03",
+			"kind": "ship",
+			"from": [-0.3, 53.4],
+			"to": [2.0, 54.2],
+			"start": 0.15,
+			"end": 3.75
+		},
+		{
+			"id": "A04",
+			"kind": "ship",
+			"from": [2.0, 51.4],
+			"to": [3.0, 52.0],
+			"start": 0.2,
+			"end": 3.65
+		},
+		{
+			"id": "A05",
+			"kind": "ship",
+			"from": [-5.6, 49.8],
+			"to": [-1.2, 50.6],
+			"start": 0.25,
+			"end": 3.7
+		},
+		{
+			"id": "A06",
+			"kind": "ship",
+			"from": [8.2, 56.2],
+			"to": [6.4, 55.4],
+			"start": 0.3,
+			"end": 3.6
+		},
+		{
+			"id": "A07",
+			"kind": "ship",
+			"from": [-0.8, 56.6],
+			"to": [1.6, 56.05],
+			"start": 0.35,
+			"end": 3.7
+		},
+		{
+			"id": "A08",
+			"kind": "ship",
+			"from": [-1.2, 56.3],
+			"to": [2.0, 55.5],
+			"start": 0.05,
+			"end": 3.65
+		},
+		{
+			"id": "A09",
+			"kind": "air",
+			"from": [-2.42, 56.44],
+			"to": [1.9, 55.0],
+			"start": 1.2,
+			"end": 3.55
+		},
+		{
+			"id": "A10",
+			"kind": "air",
+			"from": [-1.6, 55.85],
+			"to": [2.0, 55.12],
+			"start": 1.25,
+			"end": 3.6
+		}
+	],
+	"target": {
+		"track": "A03",
+		"at": 2.2,
+		"range": [4.9, 4.1]
+	},
+	"effectors": [
+		{
+			"id": "E1",
+			"at": [4.0, 54.6],
+			"labelDx": -100,
+			"labelDy": -95,
+			"ask": {
+				"at": 1.6,
+				"answer": "y",
+				"result": "escort",
+				"side": "right"
+			}
+		}
+	],
+	"chain": {
+		"steps": ["SENSE", "PLAN", "EFFECT", "VERIFY"],
+		"at": [0.3, 1.1, 2.0, 2.9]
+	},
+	"readout": {
+		"tracks": 10,
+		"sensors": 6,
+		"effectors": 2,
+		"task": [29, 47]
+	},
+	"labels": "collapse",
+	"collapseRadius": 24
+}

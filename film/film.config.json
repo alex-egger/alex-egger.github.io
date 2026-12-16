@@ -1,0 +1,8 @@
+{
+	"footage": "/home/seneca/Videos/site-film",
+	"work": "film/.work",
+	"media": "static/media",
+	"width": 1920,
+	"height": 1080,
+	"fps": 24
+}

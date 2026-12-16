@@ -1,0 +1,110 @@
+{
+	"seconds": 3.625,
+	"caption": "THE QUAY",
+	"chain": {
+		"steps": ["SENSE", "PLAN", "EFFECT", "VERIFY"],
+		"at": [0.3, 0.7, 1.9, 3.1]
+	},
+	"units": [
+		{
+			"id": "V1",
+			"kind": "drone",
+			"glyph": "none",
+			"labelSide": "above",
+			"at": [0.493, 0.426],
+			"lockBox": [150, 620]
+		},
+		{
+			"id": "X1",
+			"kind": "truck",
+			"glyph": "none",
+			"labelSide": "right",
+			"at": [0.7097, 0.607],
+			"lockBox": [190, 90]
+		},
+		{
+			"id": "X2",
+			"kind": "truck",
+			"glyph": "none",
+			"labelSide": "left",
+			"at": [0.9007, 0.469],
+			"lockBox": [235, 90]
+		},
+		{
+			"id": "X3",
+			"kind": "truck",
+			"glyph": "none",
+			"labelSide": "left",
+			"at": [0.9688, 0.673],
+			"lockBox": [150, 90]
+		}
+	],
+	"routes": [
+		{
+			"id": "lane",
+			"points": [
+				[0.7, 0.95],
+				[0.7, 0.6],
+				[0.7, 0.3],
+				[0.7, 0.06]
+			],
+			"draw": [0.3, 1.2],
+			"fadeAt": 2.6
+		}
+	],
+	"selection": {
+		"units": ["V1", "X1", "X2"],
+		"lock": {
+			"at": 0.7,
+			"box": [80, 80]
+		}
+	},
+	"ask": {
+		"at": 1.1,
+		"anchor": "X1",
+		"place": "below",
+		"query": "run?",
+		"keys": "[y/N]",
+		"answer": "y",
+		"result": "X1 to bay 4"
+	},
+	"commandBar": {
+		"items": ["MOVE", "LOAD", "STACK", "HOLD"],
+		"current": "MOVE"
+	},
+	"trace": {
+		"x": 0.03,
+		"y": 0.12,
+		"width": 0.3,
+		"order": ["SENSE", "PLAN", "ASK", "EFFECT", "DONE"],
+		"rows": [
+			{
+				"id": "X1",
+				"steps": {
+					"SENSE": 0.3,
+					"PLAN": 0.7,
+					"ASK": 1.1,
+					"ANSWER": 1.7,
+					"EFFECT": 2.1,
+					"DONE": 3.5
+				}
+			},
+			{
+				"id": "X2",
+				"steps": {
+					"SENSE": 0.3,
+					"PLAN": 0.7,
+					"ASK": 1.1,
+					"ANSWER": 1.7,
+					"EFFECT": 2.1,
+					"DONE": 3.55
+				}
+			}
+		]
+	},
+	"readout": {
+		"units": 18,
+		"held": 0,
+		"task": [64, 70]
+	}
+}

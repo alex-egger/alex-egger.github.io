@@ -1,0 +1,23 @@
+{
+	"caption": "[ UAS 2 ]",
+	"from": 0,
+	"to": 3.75,
+	"corners": true,
+	"reticle": true,
+	"telemetry": {
+		"alt": [120, 118],
+		"gs": [62, 64],
+		"hdg": [214, 216],
+		"gimbal": [-38, -40],
+		"lat": [51.02, 51.04],
+		"lon": [3.88, 3.91],
+		"timecode": "14:02:11:00"
+	},
+	"track": {
+		"from": 0.3,
+		"to": 3.7,
+		"box": [0.27, 0.19, 0.5, 0.67],
+		"label": "A01 · vessel",
+		"range": [4.9, 4.1]
+	}
+}

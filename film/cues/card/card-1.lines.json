@@ -1,0 +1,18 @@
+[
+	{
+		"at": 0.25,
+		"text": "cargo test --workspace --locked",
+		"prompt": true,
+		"type": true
+	},
+	{
+		"at": 1.75,
+		"text": "1366 passed \u00b7 0 failed",
+		"lime": true
+	},
+	{
+		"at": 2.05,
+		"text": "refinery \u00b7 counted 10 December 2026",
+		"dim": true
+	}
+]

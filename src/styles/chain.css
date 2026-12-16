@@ -1,0 +1,57 @@
+@layer components {
+	/*
+	 * The chain, drawn: the four moves of a harness in the order they run, sense, plan, effect,
+	 * verify, under the paragraph that defines one. They are the tiles' pixel art, on the same
+	 * grid, and are kept as one strip so that they read as a sequence and not as four more
+	 * projects: a pair on a narrow window, and four across only where each keeps the size it was
+	 * drawn at. The hairlines are the gaps, as in the tiles: the grid carries a one-pixel gap over
+	 * the line colour and each pane paints the page's ink over the rest of it.
+	 */
+	.chain {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1px;
+		margin: 3rem 0 0;
+		padding: 0;
+		list-style: none;
+		background: var(--color-line);
+	}
+	@media (min-width: 80rem) {
+		.chain {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* One pane: the picture alone is full bleed, and the word and the line sit --pad in from it. */
+	.chain-step {
+		--pad: 1rem;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		margin: 0;
+		background: var(--color-ink);
+	}
+
+	/* The picture stands 16 to 10, like a tile's. */
+	.chain-picture {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+	}
+
+	.chain-caption {
+		display: grid;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0.75rem var(--pad) 1rem;
+		font-size: 0.9375rem;
+		line-height: 1.45;
+		color: var(--muted);
+	}
+
+	/* The move's name: the small mono label, in white since it names the pane. */
+	.chain-word {
+		color: var(--color-paper);
+	}
+}

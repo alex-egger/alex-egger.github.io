@@ -48,4 +48,17 @@
 		background: var(--color-sheet-type);
 		color: var(--color-sheet);
 	}
+
+	/*
+	 * A thumb needs more room than a pointer does, as the chrome's rule says for the links it
+	 * owns. This answers for the one link of the sheet that stands on a line of its own: padding
+	 * grows its hit area to forty-four pixels, and an inline link carries padding without moving
+	 * the line it sits in, so the sheet's reading does not shift. A link inside a sentence is
+	 * left alone, since it is already as tall as the line it sits in.
+	 */
+	@media (pointer: coarse) {
+		.paper p > a.link {
+			padding-block: 0.75rem;
+		}
+	}
 }

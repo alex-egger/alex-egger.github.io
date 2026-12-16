@@ -1,0 +1,110 @@
+{
+	"seconds": 4,
+	"caption": "the plan",
+	"chain": {
+		"steps": ["SENSE", "PLAN", "EFFECT", "VERIFY"],
+		"at": [0, 0, 999, 999]
+	},
+	"readout": {
+		"left": [
+			["TRACKS", 10],
+			["ROUTE", 1],
+			["STEPS", 4]
+		],
+		"task": [46, 58]
+	},
+	"command": "refinery plan --tracks north-sea",
+	"lanes": [
+		{
+			"id": "A01",
+			"kind": "ship",
+			"from": [7.6, 56.7],
+			"to": [7.1, 55.6],
+			"lane": "lane 1",
+			"eta": "00:14",
+			"status": "tracked"
+		},
+		{
+			"id": "A02",
+			"kind": "ship",
+			"from": [5.6, 54.2],
+			"to": [3.7, 52.7],
+			"lane": "lane 1",
+			"eta": "00:09",
+			"status": "tracked"
+		},
+		{
+			"id": "A03",
+			"kind": "ship",
+			"from": [1.5, 53.05],
+			"to": [3.25, 52.3],
+			"lane": "off lane",
+			"eta": "00:06",
+			"status": "of interest"
+		},
+		{
+			"id": "A04",
+			"kind": "ship",
+			"from": [0.3, 53.45],
+			"to": [3.9, 52.05],
+			"lane": "lane 2",
+			"eta": "00:07",
+			"status": "tracked"
+		},
+		{
+			"id": "A05",
+			"kind": "ship",
+			"from": [1.4, 51.75],
+			"to": [3.1, 51.65],
+			"eta": "00:11",
+			"status": "tracked"
+		},
+		{
+			"id": "A06",
+			"kind": "ship",
+			"from": [3.5, 52.6],
+			"to": [3.8, 53.8],
+			"eta": "00:12",
+			"status": "tracked"
+		},
+		{
+			"id": "A07",
+			"kind": "ship",
+			"from": [-1.2, 55.4],
+			"to": [0.2, 54.6],
+			"eta": "00:13",
+			"status": "tracked"
+		},
+		{
+			"id": "A08",
+			"kind": "ship",
+			"from": [4.2, 53.2],
+			"to": [6.6, 55.0],
+			"lane": "lane 1",
+			"eta": "00:15",
+			"status": "tracked"
+		},
+		{
+			"id": "A09",
+			"kind": "air",
+			"from": [-0.1, 54.12],
+			"to": [4.6, 54.6],
+			"eta": "00:04",
+			"status": "on station"
+		},
+		{
+			"id": "A10",
+			"kind": "air",
+			"from": [-0.9, 55.9],
+			"to": [0.9, 55.4],
+			"eta": "00:05",
+			"status": "on station"
+		}
+	],
+	"target": "A03",
+	"effector": { "id": "E1", "at": [3.6, 52.15] },
+	"route": { "verb": "meet by", "asks": ["run the plan"] },
+	"steps": ["track", "close", "escort", "hand over"],
+	"ask": { "at": 2.2, "answer": "y", "result": "plan accepted · 4 steps · 1 ask" },
+	"at": { "prompt": 0.2, "table": 0.5, "rowGap": 0.12, "route": 2.2, "routeGap": 0.2 }
+}

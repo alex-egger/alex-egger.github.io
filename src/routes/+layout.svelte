@@ -140,30 +140,30 @@
 		Skip to content
 	</a>
 
-	<header class="site-header grain">
-		<nav
-			aria-label="Main"
-			class="wrap grid grid-cols-[1fr_auto] items-center gap-x-8 gap-y-1 py-3 sm:flex sm:items-center sm:justify-between sm:py-4"
-		>
+	<!--
+		The chrome is a pill: a rounded glass surface behind the nav, standing 0.75rem in from the top
+		and both sides of the window at every width. On the home page the page opens under it, so the
+		class below lifts the header out of the flow; on every other page the header keeps its place
+		at the top of the document and the pill condenses out of nothing as the page scrolls.
+	-->
+	<header class="site-header grain" class:site-header-overlay={page.url.pathname === '/'}>
+		<nav aria-label="Main" class="chrome-nav wrap">
 			<a href="/" class="label link text-paper/90 hover:text-paper">Alexander Egger</a>
 			<!--
-				On a phone the name and the GitHub link share the first row and the pages share the
-				second, spread across the width: the five links do not fit on one row, and a list left
-				to wrap for itself leaves the last link alone on a row of its own. From the small size
-				up the GitHub link stands back in among the others, so it is in the markup twice and
-				only one of the two is ever showing. Each is where it is read: the focus order follows
-				the rows on a phone and the one line on a wider page.
+				On a phone the pill holds two rows: the name, the GitHub link and Email me on the first,
+				the pages and the commands key on the second. From the small size up it is one line, and
+				the GitHub link stands back in among the pages, so it is in the markup twice and only one
+				of the two is ever showing. Each is where it is read: the focus order follows the rows on
+				a phone and the one line on a wider page.
 			-->
 			<a
 				href={site.github}
 				rel="me"
-				class="label link text-muted-dark hover:text-paper col-start-2 row-start-1 justify-self-end sm:hidden"
+				class="chrome-github label link text-muted-dark hover:text-paper"
 			>
 				GitHub <span aria-hidden="true">↗</span>
 			</a>
-			<ul
-				class="col-span-2 row-start-2 flex w-full flex-wrap justify-between gap-x-3 gap-y-1 sm:w-auto sm:justify-start sm:gap-x-6 lg:gap-x-8"
-			>
+			<ul class="chrome-pages">
 				{#each nav as item (item.href)}
 					<li>
 						<a
@@ -175,7 +175,12 @@
 						</a>
 					</li>
 				{/each}
-				<li>
+				<!--
+					The command's own word stands beside the key, hidden by the stylesheet, so that a
+					screen without a keyboard can show the word instead of a key it cannot press. It is
+					aria-hidden: the sr-only span is the button's name at every width.
+				-->
+				<li class="chrome-commands">
 					<button
 						class="label link text-muted-dark hover:text-paper"
 						onclick={() => (palette.open = true)}
@@ -183,15 +188,17 @@
 						title="Commands: press / anywhere"
 					>
 						<kbd>/</kbd>
+						<span class="chrome-commands-word" aria-hidden="true">Commands</span>
 						<span class="sr-only">Commands</span>
 					</button>
 				</li>
-				<li class="hidden sm:block">
+				<li class="chrome-github-late">
 					<a href={site.github} rel="me" class="label link text-muted-dark hover:text-paper">
 						GitHub <span aria-hidden="true">↗</span>
 					</a>
 				</li>
 			</ul>
+			<a href="mailto:{site.email}" class="chrome-cta">Email me</a>
 		</nav>
 		<div class="progress" aria-hidden="true"></div>
 	</header>

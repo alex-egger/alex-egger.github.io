@@ -1,0 +1,19 @@
+[
+	{
+		"from": 0.3,
+		"to": 2.0,
+		"box": [0.35, 0.52, 0.13, 0.17],
+		"label": "sense \u00b7 seam 4 of 9"
+	},
+	{
+		"from": 2.1,
+		"to": 4.4,
+		"box": [0.42, 0.54, 0.13, 0.17],
+		"label": "effect \u00b7 weld arm 1",
+		"ask": {
+			"at": 2.2,
+			"answer": "y",
+			"result": "in progress"
+		}
+	}
+]

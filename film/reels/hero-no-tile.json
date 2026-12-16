@@ -1,0 +1,119 @@
+{
+	"name": "hero-no-tile",
+	"parts": [
+		{
+			"scene": "osd",
+			"cue": "cues/osd/air-1-fpv-terminal.osd.json",
+			"shot": "reel/air/shots/air-1-fpv-terminal.mp4",
+			"keep": true
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/01-ship.cues.json",
+			"shot": "reel/clip-1/shots/01-ship.mp4",
+			"keep": true
+		},
+		{
+			"scene": "map",
+			"cue": "cues/map/north-sea.json"
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/close-2-radar-dish.cues.json",
+			"shot": "reel/close/shots-clean/close-2-radar-dish.mp4",
+			"keep": true
+		},
+		{
+			"scene": "scope",
+			"cue": "cues/scope/north-sea.json"
+		},
+		{
+			"scene": "osd",
+			"cue": "cues/osd/air-2-coast.osd.json",
+			"shot": "reel/air/shots/air-2-coast.mp4",
+			"keep": true
+		},
+		{
+			"scene": "map",
+			"cue": "cues/map/coast.json"
+		},
+		{
+			"scene": "plan",
+			"cue": "cues/plan/north-sea.json"
+		},
+		{
+			"scene": "rts",
+			"cue": "cues/rts/air-3-rail-yard.rts.json",
+			"shot": "reel/air/shots/air-3-rail-yard.mp4",
+			"keep": true
+		},
+		{
+			"scene": "rts",
+			"cue": "cues/rts/ground-3-port-above.rts.json",
+			"shot": "reel/ground/shots/ground-3-port-above.mp4",
+			"keep": true
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/air-4-fab-hall.cues.json",
+			"shot": "reel/air/shots/air-4-fab-hall.mp4",
+			"keep": true
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/04-legs.cues.json",
+			"shot": "reel/welding/shots/04-legs.mp4",
+			"keep": true
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/terminal.cues.json",
+			"shot": "reel/demo/shots/terminal.mp4",
+			"keep": true
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/close-3-formation.cues.json",
+			"shot": "reel/close/shots/close-3-formation.mp4",
+			"keep": true
+		},
+		{
+			"scene": "picture",
+			"cue": "cues/picture/interlude.picture.json"
+		},
+		{
+			"scene": "picture",
+			"cue": "cues/picture/05-warehouse.picture.json",
+			"shot": "reel/swarm/shots/05-warehouse.mp4"
+		},
+		{
+			"scene": "trace",
+			"cue": "cues/trace/fan-out.json"
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/ground-2-radar-dome.cues.json",
+			"shot": "reel/ground/shots/ground-2-radar-dome.mp4",
+			"keep": true
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/ground-4-hangar.cues.json",
+			"shot": "reel/ground/shots/ground-4-hangar.mp4",
+			"keep": true
+		},
+		{
+			"scene": "card",
+			"cue": "cues/card/card-2.lines.json"
+		},
+		{
+			"shot": "reel/close/shots/close-1-plant-dawn.mp4"
+		},
+		{
+			"scene": "overlay",
+			"cue": "cues/overlay/close-4-sunrise.cues.json",
+			"shot": "reel/close/shots/close-4-sunrise.mp4",
+			"keep": true
+		}
+	]
+}

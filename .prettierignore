@@ -9,3 +9,6 @@ static/
 
 # Not source.
 docs/
+
+# Coastlines and the like, read by the film system's scenes as they are.
+film/**/data/

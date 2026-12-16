@@ -1,0 +1,58 @@
+{
+	"seconds": 4,
+	"caption": "the trace",
+	"chain": ["sense", "plan", "effect", "verify"],
+	"phases": { "sense": 0, "plan": 0.9, "effect": 1.5, "verify": 3.3 },
+	"agents": [
+		{
+			"name": "orch",
+			"steps": [
+				{ "kind": "run", "label": "read", "from": 0, "to": 0.5 },
+				{ "kind": "run", "label": "plan", "from": 0.5, "to": 0.9 },
+				{ "kind": "run", "label": "verify", "from": 3.3, "to": 3.8 },
+				{ "kind": "tick", "label": "done", "from": 3.8, "to": 3.8 }
+			]
+		},
+		{
+			"name": "agent 1",
+			"steps": [
+				{ "kind": "run", "label": "read", "from": 0.9, "to": 1.4 },
+				{ "kind": "run", "label": "edit", "from": 1.5, "to": 2.3 },
+				{ "kind": "run", "label": "test", "from": 2.3, "to": 3 },
+				{ "kind": "run", "label": "report", "from": 3, "to": 3.2 }
+			]
+		},
+		{
+			"name": "agent 2",
+			"steps": [
+				{ "kind": "run", "label": "read", "from": 0.9, "to": 1.6 },
+				{
+					"kind": "ask",
+					"label": "ask: run tests?",
+					"from": 1.7,
+					"to": 2.3,
+					"answer": "y",
+					"answerAt": 2.1
+				},
+				{ "kind": "run", "label": "test", "from": 2.3, "to": 3.1 },
+				{ "kind": "run", "label": "report", "from": 3.1, "to": 3.3 }
+			]
+		},
+		{
+			"name": "agent 3",
+			"steps": [
+				{ "kind": "run", "label": "read", "from": 0.9, "to": 1.5 },
+				{ "kind": "run", "label": "edit", "from": 1.6, "to": 2.6 },
+				{
+					"kind": "ask",
+					"label": "ask: push?",
+					"from": 2.6,
+					"to": 3,
+					"answer": "n",
+					"answerAt": 3
+				},
+				{ "kind": "run", "label": "report", "from": 3.1, "to": 3.3 }
+			]
+		}
+	]
+}

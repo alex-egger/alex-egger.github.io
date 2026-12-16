@@ -19,13 +19,14 @@
 		width: 100%;
 	}
 	/*
-	 * At the top of the page it gets more of the width than the text column does, since the room
-	 * is for it, and it is capped by the viewport's height so that it can be seen whole.
+	 * On the home page it is the product shot, right after the title card, and gets nearly the whole
+	 * width, since the room is for it. It is still capped by the viewport's height, so that it can
+	 * be seen whole.
 	 */
 	.terminal-wide {
-		max-width: 74.5rem;
+		max-width: 90rem;
 		margin-inline: auto;
-		padding-inline: var(--page-pad);
+		padding-inline: clamp(var(--page-pad), 5vw, 6rem);
 	}
 	.terminal-wide .screen-col {
 		width: min(100%, calc(78dvh * 1100 / 496));
@@ -127,6 +128,19 @@
 		display: none;
 	}
 	@media (max-width: 39.99rem) {
+		/*
+		 * The take goes edge to edge: under this breakpoint the column's padding is room the film
+		 * needs more than the margins do, and the frame keeps its corners and its notch, so the
+		 * screen still reads as the page's own. The width wins over the height cap the wide screens
+		 * keep, since a take at a phone's full width stands less than half as tall as it is wide and
+		 * never outgrows the screen it sits in.
+		 */
+		.terminal-wide {
+			padding-inline: 0;
+		}
+		.terminal-wide .screen-col {
+			width: 100%;
+		}
 		.pane {
 			width: 100%;
 		}
@@ -135,15 +149,25 @@
 			inset: 0;
 			display: flex;
 			align-items: flex-end;
-			padding: 0.5rem;
+			padding: 0;
 			color: var(--color-paper);
 			background: none;
 			border: 0;
 			cursor: pointer;
 		}
+		/*
+		 * The ask is a bar along the whole lower edge, not a strip at a corner: it spans the film
+		 * and stands at least a finger tall, so the one thing to do to see the take properly is
+		 * named where the eye lands and answered where the thumb lands.
+		 */
 		.pane-open > span {
-			padding: 0.3rem 0.55rem;
-			background: rgb(5 5 6 / 0.78);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 100%;
+			min-height: 2.75rem;
+			padding: 0.5rem 0.75rem;
+			background: rgb(5 5 6 / 0.82);
 			border: 1px solid var(--color-line-dark);
 		}
 	}

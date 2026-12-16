@@ -73,7 +73,7 @@ export default ts.config(
 			'src/routes/resume/+page.svelte',
 			'src/routes/refinery/+page.svelte',
 			'src/routes/plansmart/+page.svelte',
-			'src/lib/components/hero/Plate.svelte'
+			'src/lib/components/figures/Plate.svelte'
 		],
 		rules: { 'svelte/no-at-html-tags': 'off' }
 	},

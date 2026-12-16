@@ -11,6 +11,7 @@
 		"build": "vite build && node scripts/postbuild.ts",
 		"preview": "vite preview",
 		"cards": "node scripts/link-cards.ts",
+		"film": "node film/bin/film.mjs",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",

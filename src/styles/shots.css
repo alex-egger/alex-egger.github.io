@@ -1,0 +1,484 @@
+@layer components {
+	/*
+	 * The screens of the home page that are one shot each: the product, the statement and the last
+	 * card. Each is a whole picture with a few words over it or beside it, and none of them is a
+	 * section of the column: the column begins after them.
+	 */
+
+	/*
+	 * The product: refinery as it was recorded, given nearly the whole width. It is the proof, and
+	 * it is the first thing after the claim, so it is the one place the page leaves the column for
+	 * something that is not a film.
+	 */
+	.product {
+		padding-block: 2.5rem 3.5rem;
+	}
+	@media (min-width: 40rem) {
+		.product {
+			padding-block: 4rem 5rem;
+		}
+	}
+	/* The notes under the take: what a harness is, and where to read more. */
+	.product-notes {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+		margin-top: 2rem;
+	}
+	@media (min-width: 64rem) {
+		.product-notes {
+			grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+			column-gap: 5rem;
+			margin-top: 3rem;
+		}
+	}
+	/*
+	 * The one definition the page needs, since its headline names a harness without saying what one
+	 * is. It stood in the first screen's paragraph; it reads better as the caption of the thing.
+	 */
+	.product-lead {
+		max-width: 40rem;
+		font-size: clamp(1.375rem, 1rem + 1.1vw, 1.75rem);
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		text-wrap: pretty;
+	}
+	@media (min-width: 64rem) {
+		.product-side {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
+			gap: 2rem;
+		}
+	}
+	/*
+	 * The other thing the recording cannot show: a drawing the agent made on its own machine. It is
+	 * kept small, as a plate beside the text rather than a figure of the page.
+	 */
+	.product-side .denoise {
+		width: min(100%, 22rem);
+	}
+	/*
+	 * The iPad on its side is the one shape where this row keeps its columns and still wastes them:
+	 * the page column stops at 64rem either way, so the picture's column is as tall as its caption
+	 * is long, and under the definition's few lines stands a band of nothing. There the links come
+	 * out from over the picture and stand under the words instead, the drawing takes the whole of
+	 * the right column, and the row comes down to the height of its taller column. The aspect says
+	 * this, not the width, because the desks that show the wide layout are all wider than four to
+	 * three, and a portrait tablet is narrower than the width this starts at. It stands after the
+	 * rules above, since it overrides them at the one shape they share.
+	 */
+	@media (min-width: 52rem) and (max-aspect-ratio: 4 / 3) {
+		.product-notes {
+			grid-template-columns: minmax(0, 32rem) minmax(0, 1fr);
+			grid-template-areas:
+				'lead side'
+				'links side';
+			column-gap: 2.5rem;
+		}
+		.product-lead {
+			grid-area: lead;
+			max-width: 32rem;
+		}
+		.product-side {
+			display: contents;
+		}
+		.product-side > ul {
+			grid-area: links;
+		}
+		.product-side .denoise {
+			grid-area: side;
+			width: 100%;
+		}
+		.product-side .denoise-stage {
+			width: 14rem;
+		}
+	}
+
+	/*
+	 * The draws: what refinery made when it was asked in plain words, an instrument of its own under
+	 * the definition. The transcript is a pane of the same terminal the take shows, and the picture
+	 * is the one bright thing on it. Lime marks only what is state: the call's mark, the seconds it
+	 * took, the chooser's chosen button, the keyboard's ring.
+	 */
+	.draws {
+		margin-block-start: 1rem;
+	}
+	.draws-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 2rem;
+	}
+	.draws-intro {
+		max-width: 68ch;
+		margin-block-start: 1.25rem;
+		color: var(--color-paper);
+	}
+	.draws-intro code,
+	.draws-clause-shown code {
+		font-family: var(--font-mono);
+		font-size: 0.86em;
+		padding: 0.12em 0.36em;
+		border-radius: 3px;
+		background: color-mix(in oklab, currentcolor 8%, transparent);
+	}
+	.draws-body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2rem;
+		margin-block-start: 2.5rem;
+		align-items: start;
+	}
+	@media (min-width: 48rem) {
+		.draws-body {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+			column-gap: 3rem;
+		}
+	}
+
+	/* The transcript: the terminal's own ink and hairline, its type a step down from reading size. */
+	.draws-tag {
+		margin-block-end: 0.5rem;
+	}
+	.draws-pane {
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--color-line-dark);
+		background: #171717;
+		font-family: var(--font-mono);
+		font-size: 0.9rem;
+		line-height: 1.6;
+	}
+	@media (max-width: 47.99rem) {
+		.draws-pane {
+			padding: 1rem 1.1rem;
+			font-size: 0.8rem;
+		}
+	}
+	/*
+	 * One block per line, wrapping under its own start: the marks (the prompt's and the call's) and
+	 * the record's indent are given as padding, and the first line is pulled back over them.
+	 * anywhere lets a path longer than the pane break rather than push the page wide.
+	 */
+	.draws-line {
+		display: block;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+	}
+	.draws-line-ask,
+	.draws-line-call {
+		padding-inline-start: 2ch;
+		text-indent: -2ch;
+	}
+	.draws-line-record,
+	.draws-line-took {
+		padding-inline-start: 2ch;
+	}
+	.draws-line-record {
+		color: var(--muted);
+	}
+	.draws-line-took,
+	.draws-line-reply {
+		color: var(--color-paper);
+	}
+	.draws-group + .draws-group {
+		margin-block-start: 0.75em;
+	}
+	.draws-mark {
+		color: var(--color-accent);
+	}
+
+	/* The picture, the one bright thing: sized to its column, clear of the pane's rule. */
+	.draws-picture {
+		width: min(100%, 18rem);
+	}
+	.draws-picture .denoise {
+		margin-block-start: 0;
+	}
+	.draws-picture .denoise-stage {
+		width: 100%;
+	}
+	.draws-picture-note {
+		margin-block-start: 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		line-height: 1.6;
+		color: var(--muted);
+	}
+	/*
+	 * From 40rem the picture is the size the two-column layouts give it, since the column it sits
+	 * in under 48rem is wider still and 18rem left it a stamp in a half-empty row.
+	 */
+	@media (min-width: 40rem) {
+		.draws-picture {
+			width: min(100%, 24rem);
+		}
+	}
+
+	/*
+	 * The chooser: twelve small copies of the pictures in rows under the transcript and the picture,
+	 * three, six or twelve to a row, the chosen one ticked in the state colour. It is the session as
+	 * a contact sheet, so the rows are even: twelve divides by all three. Three is the floor, since
+	 * four across a 320 pane left every copy under sixty pixels wide.
+	 */
+	.draws-chooser {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-column: 1 / -1;
+		gap: 1.1rem 0.9rem;
+		margin-block-start: 2.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
+	}
+	.draws-choice {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+	}
+	@media (min-width: 40rem) {
+		.draws-chooser {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 64rem) {
+		.draws-chooser {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+	}
+	.draws-pick {
+		position: relative;
+		display: block;
+		width: 100%;
+		aspect-ratio: 1;
+		padding: 0;
+		border: 1px solid var(--color-line-dark);
+		background: none;
+	}
+	button.draws-pick {
+		cursor: pointer;
+	}
+	.draws-pick img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	.draws-pick[aria-pressed='true'] {
+		border-color: var(--color-accent);
+	}
+	/* The chosen one's tick: a corner of the state colour, and not a word. */
+	.draws-pick[aria-pressed='true']::after {
+		content: '';
+		position: absolute;
+		top: 3px;
+		right: 3px;
+		width: 0.45rem;
+		height: 0.45rem;
+		border-top: 2px solid var(--color-accent);
+		border-right: 2px solid var(--color-accent);
+	}
+	.draws-pick[aria-pressed='true'] + .draws-choice-name {
+		color: var(--color-paper);
+	}
+	.draws-choice-name {
+		font-family: var(--font-mono);
+		/*
+		 * The smallest type on the page, and so the one that sets the floor: raised to the size the
+		 * rest of the small captions keep, since eleven point two was below what a phone reads. The
+		 * leading is held a touch tight so the rows it sits under keep the height they had.
+		 */
+		font-size: 0.75rem;
+		line-height: 1.3;
+		color: var(--muted);
+	}
+
+	/* The four clauses, each on its own rule the way the figures at the top of the page are. */
+	.draws-clauses {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
+		margin-block-start: 2.5rem;
+		padding: 0;
+		list-style: none;
+	}
+	@media (min-width: 40rem) {
+		.draws-clauses {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1.5rem 2rem;
+		}
+	}
+	@media (min-width: 64rem) {
+		.draws-clauses {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	.draws-clause {
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--rule);
+	}
+	.draws-clause-text {
+		margin-block-start: 0.6rem;
+		font-size: 1.0625rem;
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+	.draws-clause-shown {
+		margin-block-start: 0.5rem;
+		font-size: 0.9375rem;
+		line-height: 1.55;
+		color: var(--muted);
+		text-wrap: pretty;
+	}
+
+	/*
+	 * The statement: one sentence over the plate whose three contacts come from it. A whole screen,
+	 * like the first, so that it is a cut in the page: the films stop, and the instrument is what
+	 * moves. The card keeps to the left of the plate's centre, which the rules in plate.css put on
+	 * the right.
+	 */
+	.statement {
+		position: relative;
+		display: flex;
+		overflow-x: clip;
+		min-height: calc(100vh - var(--header-h));
+		min-height: calc(100svh - var(--header-h));
+	}
+	.statement-card {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 1.5rem;
+		padding-block: 4rem;
+	}
+	.statement-claim {
+		/* Never further right than the middle of the window, which is clear of the plate's centre. */
+		max-width: min(38rem, 50vw);
+		font-size: clamp(2.25rem, 1rem + 3.6vw, 4.5rem);
+		font-weight: 500;
+		line-height: 1.05;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+	.statement-list {
+		max-width: 32rem;
+		font-size: 1.375rem;
+		line-height: 1.45;
+		text-wrap: pretty;
+		color: var(--muted);
+	}
+	/*
+	 * Where the plate stands above the words rather than beside them (the widths are said in
+	 * plate.css, with the reason), the screen is only as tall as the two of them and the sentence
+	 * takes the whole column.
+	 */
+	@media (max-width: 47.99rem), (max-aspect-ratio: 4 / 3) {
+		.statement {
+			flex-direction: column;
+			min-height: 0;
+		}
+		.statement-card {
+			padding-top: 0;
+		}
+		.statement-claim {
+			max-width: none;
+		}
+	}
+
+	/*
+	 * The last card: what I'm looking for and how to reach me, over the plant film. It is a whole
+	 * screen, but it is the end of the page rather than the start of it, so the words stand in the
+	 * column.
+	 */
+	.closing {
+		position: relative;
+		display: flex;
+		overflow-x: clip;
+		min-height: calc(100vh - var(--header-h));
+		min-height: calc(100svh - var(--header-h));
+	}
+	/*
+	 * The shade keeps the header's band and the foot dark. Between them the words stand over the
+	 * plant itself, where the film is at its brightest, drawn as a plan in lime and then as 8-bit
+	 * in grey, so from 40rem they have a pool of their own under them, and under that width, where
+	 * they run across the whole screen, the shade is dark from a quarter of the way down.
+	 */
+	.closing-shade {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			180deg,
+			var(--color-ink) 0%,
+			rgb(5 5 6 / 0.4) 9%,
+			rgb(5 5 6 / 0) 22%,
+			rgb(5 5 6 / 0) 62%,
+			rgb(5 5 6 / 0.82) 84%,
+			rgb(5 5 6 / 0.96) 100%
+		);
+	}
+	.closing-card {
+		position: relative;
+		/* So that the pool under the card is painted behind its words and over the film. */
+		isolation: isolate;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		gap: 1.25rem;
+		padding-block: 4rem 2.5rem;
+	}
+	@media (min-width: 40rem) {
+		.closing-card {
+			padding-block: 5rem 3.5rem;
+		}
+	}
+	/*
+	 * The pool: from the left edge of the screen to fourteen rem past the longest line, fading out
+	 * over those. Dark enough that the muted paragraph reads over a lime line of the plan. It
+	 * starts above the card and comes up to full strength over its first five rem, so the plant
+	 * above it, and all of the right of the screen, stays as clear as the film is.
+	 */
+	@media (min-width: 40rem) {
+		.closing-card::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset: -5rem calc(100% - 64rem) 0 -50vw;
+			background: linear-gradient(
+				90deg,
+				rgb(5 5 6 / 0.92) 0%,
+				rgb(5 5 6 / 0.9) calc(100% - 14rem),
+				rgb(5 5 6 / 0) 100%
+			);
+			mask-image: linear-gradient(180deg, rgb(0 0 0 / 0), #000 5rem);
+			pointer-events: none;
+		}
+	}
+	@media (max-width: 39.99rem) {
+		.closing-shade {
+			background: linear-gradient(
+				180deg,
+				rgb(5 5 6 / 0.55) 0%,
+				rgb(5 5 6 / 0.35) 10%,
+				rgb(5 5 6 / 0.8) 26%,
+				rgb(5 5 6 / 0.9) 46%,
+				rgb(5 5 6 / 0.96) 100%
+			);
+		}
+	}
+	.closing-lead {
+		max-width: 44rem;
+		font-size: clamp(1.75rem, 1rem + 2.2vw, 3rem);
+		font-weight: 500;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+	.closing-rest {
+		max-width: 40rem;
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		text-wrap: pretty;
+		color: var(--muted);
+	}
+}

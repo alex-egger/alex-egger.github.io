@@ -1,0 +1,19 @@
+[
+	{
+		"from": 0.35,
+		"to": 3.7,
+		"box": [0.693, 0.278, 0.14, 0.4],
+		"label": "effect · weld arm 2",
+		"ask": {
+			"at": 0.9,
+			"answer": "y",
+			"result": "in progress"
+		}
+	},
+	{
+		"from": 1.9,
+		"to": 3.7,
+		"box": [0.022, 0.345, 0.125, 0.265],
+		"label": "weld arm 3 · next"
+	}
+]
