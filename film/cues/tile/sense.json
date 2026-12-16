@@ -1,6 +1,6 @@
 {
-	"seconds": 1.25,
+	"seconds": 2.5,
 	"step": 0,
 	"caption": "sense · the mast sweeps the plant",
-	"still": "reel/tiles/masters/chain-sense-1280.png"
+	"clip": "reel/tiles/sense/happyhorse-sense-1214x758.mp4"
 }

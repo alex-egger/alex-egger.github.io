@@ -320,9 +320,10 @@ the curve `make-strip.py` gave them (`curveTable` asks ffmpeg for that same spli
 blur of the same width in cells (1.125), screened over the blocks at the same opacity (0.6). The
 grain lies under the tile, so the tile is as clean on the ink as it is on the site.
 
-The masters of the four tiles and the one clip are under `reel/tiles/` in the footage root, with
-a note on how the clip was made. The three cues under `film/cues/tile/` that are stills are
-placeholders for clips of their own.
+The masters of the four tiles and their four clips are under `reel/tiles/` in the footage root,
+one folder per tile holding its clip and the prompt it was sent with, and `how-it-was-made.txt`
+there says how each was made. All four cues under `film/cues/tile/` play their clip for 2.5
+seconds; `still` is still what a tile without a clip takes, its own master.
 
 ### osd: the drone camera's own display (ported from `osd/osd.mjs`)
 
