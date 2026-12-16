@@ -253,7 +253,9 @@ own header, the `av1C` or `avcC` box, level included.
 ## The command palette
 
 `/` or Ctrl/Cmd+K, as in the TUI. The palette lists the pages and two links, and the letters of a
-query match in order. It only goes where the site already goes. What the commands are is `src/lib/palette/commands.ts`, how a query is
+query match in order. It only goes where the site already goes, which is why the header's button
+is not shown on a phone: every place it goes is on the first screen, and answering it means typing.
+The key still works wherever there is a keyboard. What the commands are is `src/lib/palette/commands.ts`, how a query is
 matched is `src/lib/palette/search.ts`, and `src/lib/components/palette/Palette.svelte` is the
 window: that it is open, what has been typed, and which row is chosen.
 

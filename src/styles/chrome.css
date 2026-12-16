@@ -230,9 +230,10 @@
 	}
 	/*
 	 * The command button's word. At a desk the key is the hint and the sr-only span beside it is
-	 * the name, so the word stands hidden. Where there is no keyboard to hint at, the query below
-	 * swaps the two; on the smallest phones the row is the three pages already, and the button
-	 * leaves it to them.
+	 * the name, so the word stands hidden. Where there is no keyboard to hint at, the first query
+	 * below swaps the two, so a touchscreen tablet gets the word in the key's place. A phone gets
+	 * no button at all: the palette only goes where its first screen already goes, and answering
+	 * it means typing.
 	 */
 	.chrome-commands-word {
 		display: none;
@@ -245,7 +246,7 @@
 			display: inline;
 		}
 	}
-	@media (max-width: 22.5rem) {
+	@media (max-width: 39.99rem) {
 		.chrome-commands {
 			display: none;
 		}
