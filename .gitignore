@@ -25,3 +25,6 @@ vite.config.ts.timestamp-*
 
 # The film system's rendered parts and scratch (see film/README.md).
 film/.work/
+
+# ignore internal docs
+docs/
